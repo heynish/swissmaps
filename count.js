@@ -1,7 +1,7 @@
 // Counts visits with Google Analytics. Switzerland asks for a clear note and a way to say no, the EU asks for a yes before any cookie.
 // So people in Switzerland see one short note, people in the rest of Europe are not counted, and everybody can switch it off on the front page.
 (() => {
-  const ID = '', KEY = 'count'; // ID from Google Analytics, property Swiss Maps. Empty means nobody is counted
+  const ID = 'G-RKQ4CP148N', KEY = 'count'; // ID from Google Analytics, property Swiss Maps. Empty means nobody is counted
   const get = () => { try { return localStorage.getItem(KEY) } catch { return 'no' } }, put = v => { try { localStorage.setItem(KEY, v) } catch { } };
   const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || '', swiss = zone === 'Europe/Zurich';
   const europe = /^(Europe|Arctic)\/|^Atlantic\/(Azores|Madeira|Canary|Faroe|Faeroe|Reykjavik)|^Asia\/(Nicosia|Famagusta)/.test(zone);
