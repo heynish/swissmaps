@@ -7,6 +7,9 @@
 <meta name="description" content="Is there a queue at the Gotthard? A live 3D map of every Swiss motorway with the cars that are on it now, all queues, closed roads and the next trains to Ticino.">
 <meta name="live" content="https://data-production-e0570fcf.up.railway.app/">
 <meta name="packed" content="yes">
+<link rel="alternate" hreflang="en" href="https://swissmaps.org/roads/">
+<link rel="alternate" hreflang="de" href="https://swissmaps.org/de/gotthard-stau/">
+<link rel="alternate" hreflang="x-default" href="https://swissmaps.org/roads/">
 <link rel="canonical" href="https://swissmaps.org/roads/">
 <meta property="og:site_name" content="Swiss Maps">
 <meta property="og:title" content="Gotthard and Swiss roads right now">
@@ -157,7 +160,7 @@ h1{margin:0;font-size:33px;font-weight:600;line-height:1.09;letter-spacing:-.024
 #load p{left:10px;right:10px;bottom:22px}}
 @media (prefers-reduced-motion:reduce){#load,#load .b{transition:none}}
 </style>
-<style>#allmaps{display:block;width:max-content;order:-4;position:relative;pointer-events:auto;margin:-8px 0 2px;padding:8px 0;font-size:16px;line-height:1.2;font-weight:500;letter-spacing:0;color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}</style>
+<style>#allmaps{display:flex;flex-wrap:wrap;gap:0 20px;order:-4;position:relative;pointer-events:auto;margin:-8px 0 2px;padding:0;font-size:16px;line-height:1.2;font-weight:500;letter-spacing:0;color:inherit}#allmaps a{display:block;padding:8px 0;color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}</style>
 <script src="/count.js" defer></script>
 </head>
 <body>
@@ -165,7 +168,7 @@ h1{margin:0;font-size:33px;font-weight:600;line-height:1.09;letter-spacing:-.024
 <button id="out2" hidden>Whole country</button>
 <div id="key"><p id="lights"></p><canvas id="kc" width="300" height="1" aria-hidden="true"></canvas><div><span>Standing</span><span>Slow</span><span>Flowing</span></div></div><div id="load"><picture><source media="(max-width:820px)" srcset="start-phone.webp"><img src="start.webp" alt="" fetchpriority="high"></picture><p role="status"><span class="w">The map is loading</span> <span class="n"></span><i><b class="b"></b></i></p></div></div>
 <div id="panel">
-  <div id="top"><a id="allmaps" href="/">All Swiss maps</a><p id="when">Swiss roads right now</p><h1 id="h">Is there a queue at the Gotthard?</h1><div id="tabs" role="tablist"></div></div>
+  <div id="top"><nav id="allmaps" aria-label="Swiss Maps"><a href="/">All Swiss maps</a><a href="/about/">About</a><a href="/de/gotthard-stau/" lang="de" hreflang="de" onclick="this.hash=location.hash">Deutsch</a></nav><p id="when">Swiss roads right now</p><h1 id="h">Is there a queue at the Gotthard?</h1><div id="tabs" role="tablist"></div></div>
   <div id="out" role="tabpanel"><p>The map shows every queue and every closed road on the Swiss motorways right now, and the next trains to Ticino.</p></div>
 </div>
 <script>(() => {
@@ -180,6 +183,6 @@ h1{margin:0;font-size:33px;font-weight:600;line-height:1.09;letter-spacing:-.024
   for (const k of ['ready', 'loaded']) Object.defineProperty(window, k, { configurable: true, get: () => val[k], set(v) { val[k] = v; if (v) end() } });
   window.noMap = () => { if (on) { say('The map could not load. Reload the page to try again.'); $('.n').textContent = ''; $('i').remove() } };
 })();</script>
-<script type="module" src="app.js?my4isul3"></script>
+<script type="module" src="app.js?my4pbgwf"></script>
 </body>
 </html>

@@ -81,14 +81,14 @@ a:hover{text-decoration-color:#ffd400}
 a:focus-visible,button:focus-visible,#time:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:10px}
 @media(prefers-reduced-motion:reduce){.lb{transition:none}}
 </style>
-<style>#allmaps{display:block;width:max-content;order:-4;position:relative;pointer-events:auto;margin:-8px 0 2px;padding:8px 0;font-size:16px;line-height:1.2;font-weight:500;letter-spacing:0;color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}</style>
+<style>#allmaps{display:flex;flex-wrap:wrap;gap:0 20px;order:-4;position:relative;pointer-events:auto;margin:-8px 0 2px;padding:0;font-size:16px;line-height:1.2;font-weight:500;letter-spacing:0;color:inherit}#allmaps a{display:block;padding:8px 0;color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}</style>
 <script src="/count.js" defer></script>
 </head>
 <body>
 <section id="stage" data-play="off" aria-label="All 26 Swiss cantons growing from 1850 to 2025, on a 3D map and in a list">
 <canvas id="c"></canvas>
 <div id="labels" aria-hidden="true"></div>
-<div id="head"><a id="allmaps" href="/">All Swiss maps</a><h1>Which Swiss canton has the most people?</h1><div class="now"><div id="slot"></div><div class="total">Switzerland total <b id="sum"></b></div></div></div>
+<div id="head"><nav id="allmaps" aria-label="Swiss Maps"><a href="/">All Swiss maps</a><a href="/about/">About</a></nav><h1>Which Swiss canton has the most people?</h1><div class="now"><div id="slot"></div><div class="total">Switzerland total <b id="sum"></b></div></div></div>
 <div id="year"></div>
 <ol id="list"></ol>
 <div id="foot">

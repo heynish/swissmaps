@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zurich in 3D, live, by bike, on foot or by car</title>
+<meta name="description" content="Walk, ride a bike or drive through the real streets of Zurich in 3D. The weather and the light are the ones outside right now. Free, in your browser.">
+<link rel="canonical" href="https://swissmaps.org/zurich/">
+<meta property="og:site_name" content="Swiss Maps">
+<meta property="og:title" content="Zurich in 3D, live">
+<meta property="og:description" content="Walk, ride a bike or drive through the real streets of Zurich in 3D. The weather and the light are the ones outside right now. Free, in your browser.">
+<meta property="og:image" content="https://swissmaps.org/zurich/share.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://swissmaps.org/zurich/">
+<meta name="theme-color" content="#0c1530">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23e3000f'/%3E%3Cpath d='M5 23l7-11 5 7 3-4 7 8z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="/icon.png">
+<style>
+@font-face{font-family:Geologica;src:url(/geologica.woff2) format("woff2");font-weight:300 700;font-style:oblique 0deg 12deg;font-display:swap}
+*{box-sizing:border-box;margin:0}
+body{background:#0c1530;color:#f3f6ff;font:400 18px/1.55 Geologica,system-ui,sans-serif;padding:clamp(24px,4vw,52px) clamp(18px,5vw,72px) 56px;-webkit-font-smoothing:antialiased}
+header,main,footer{max-width:1240px;margin:auto}
+a{color:inherit}
+h1{font-size:clamp(38px,5.6vw,72px);line-height:1.05;font-weight:600;letter-spacing:-.022em;text-wrap:balance}
+#name{display:inline-flex;align-items:center;gap:11px;margin-bottom:clamp(22px,2.6vw,34px);font-size:21px;font-weight:600;text-decoration:none}
+header p{margin:16px 0 clamp(28px,3.6vw,46px);max-width:60ch;font-size:clamp(18px,1.6vw,21px);color:#cbd5f0}
+#first{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:clamp(24px,3.4vw,48px);align-items:center;text-decoration:none}
+#first strong{display:block;font-size:clamp(27px,3vw,42px);line-height:1.14;font-weight:600;letter-spacing:-.012em;margin-bottom:12px;text-wrap:balance}
+#first span{color:#cbd5f0;font-size:clamp(17px,1.5vw,20px)}
+#first b{display:inline-block;margin-top:22px;background:#ffd400;color:#0c1530;font-weight:600;font-size:18px;line-height:1;padding:15px 20px;border-radius:9px}
+section{margin-top:clamp(48px,6vw,84px)}
+h2{font-size:clamp(25px,2.4vw,33px);line-height:1.2;font-weight:600;margin:0 0 22px;letter-spacing:-.01em}
+ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:clamp(30px,3.4vw,48px)}
+li a{display:block;text-decoration:none}
+img{display:block;width:100%;height:auto;aspect-ratio:1000/525;object-fit:cover;border-radius:12px;transition:transform .25s}
+li a:hover img,#first:hover img{transform:translateY(-4px)}
+a:focus-visible,button:focus-visible{outline:3px solid #ffd400;outline-offset:6px;border-radius:12px}
+h3{font-size:22px;line-height:1.25;font-weight:600;margin:17px 0 5px}
+li p{color:#cbd5f0;font-size:17px;max-width:52ch}
+footer{margin-top:clamp(52px,6vw,92px);color:#cbd5f0;font-size:17px}
+footer p{max-width:76ch}footer p+p{margin-top:12px}
+#legal{display:flex;flex-wrap:wrap;gap:6px 24px;max-width:none}
+@media(max-width:820px){#first{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){img{transition:none}}
+main p,main li{color:#cbd5f0;max-width:68ch;margin-top:12px}h2{margin-top:clamp(40px,4.4vw,60px);margin-bottom:0}main h3{margin-top:26px;font-size:20px}main h3+p{margin-top:6px}
+#choice b{color:#f3f6ff;font-weight:600;margin-right:14px}#sw{font:600 17px/1.2 Geologica,system-ui,sans-serif;background:#ffd400;color:#0c1530;border:0;border-radius:9px;padding:13px 17px;cursor:pointer;margin-top:6px}
+#first img{aspect-ratio:1200/630}
+</style>
+<script src="/count.js" defer></script>
+</head>
+<body>
+<header>
+<a id="name" href="/"><svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#e3000f"/><path d="M5 23l7-11 5 7 3-4 7 8z" fill="#fff"/></svg>Swiss Maps</a>
+<h1>Zurich in 3D, live</h1>
+<p>Walk, ride a bike or drive through the real streets of Zurich. The weather and the light are the ones outside right now.</p>
+</header>
+<main>
+<a id="first" href="https://heynish.github.io/zurich-live/" target="_blank" rel="noopener"><img src="share.jpg" width="1200" height="630" fetchpriority="high" alt="A bike ride over the Münsterbrücke in Zurich, with the Grossmünster in front"><div><strong>Go for a ride</strong><span>Follow the trams, cross the Limmat and ring the bells at the sights to collect points. It runs in your browser and is free.</span><br><b>Open Zurich</b></div></a>
+<h2>How it works</h2>
+<p>Zurich opens in a new tab. On a computer you steer with the keys and the mouse, on a phone with your thumbs. You can also change the hour and the weather, and send friends a link to the place where you stand.</p>
+<h2>Where the city comes from</h2>
+<p>The streets, houses, trees and tram lines are built from public data, most of it from the City and the Canton of Zurich. It isn't an official page of the city, and it isn't made for finding your way outside.</p>
+</main>
+<footer><p id="legal"><a href="/">All Swiss maps</a> <a href="/about/">About</a></p></footer>
+</body>
+</html>

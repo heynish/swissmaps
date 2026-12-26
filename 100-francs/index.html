@@ -113,12 +113,12 @@ svg{display:block;width:100%;overflow:visible}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
-<style>@media(max-width:820px){#sign #allmaps{grid-column:1/-1}}#allmaps{display:block;width:max-content;order:-4;position:relative;pointer-events:auto;margin:-8px 0 2px;padding:8px 0;font-size:16px;line-height:1.2;font-weight:500;letter-spacing:0;color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}</style>
+<style>@media(max-width:820px){#sign #allmaps{grid-column:1/-1}}#allmaps{display:flex;flex-wrap:wrap;gap:0 20px;order:-4;position:relative;pointer-events:auto;margin:-8px 0 2px;padding:0;font-size:16px;line-height:1.2;font-weight:500;letter-spacing:0;color:inherit}#allmaps a{display:block;padding:8px 0;color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}</style>
 <script src="/count.js" defer></script>
 </head>
 <body>
 <main id="shop">
-<header id="sign"><div id="yr">1914</div><div id="words"><a id="allmaps" href="/">All Swiss maps</a><h1 id="t1">What could 100 francs buy?</h1><p id="say">The shop is opening.</p></div>
+<header id="sign"><div id="yr">1914</div><div id="words"><nav id="allmaps" aria-label="Swiss Maps"><a href="/">All Swiss maps</a><a href="/about/">About</a></nav><h1 id="t1">What could 100 francs buy?</h1><p id="say">The shop is opening.</p></div>
 <div id="mode"><button data-m="0" aria-pressed="true">100 francs</button><button data-m="1" aria-pressed="false">A day of work</button></div></header>
 <div id="wall"><canvas id="c" aria-hidden="true"></canvas><div id="grid"></div><div id="one" hidden></div></div>
 <div id="time"><button id="run" aria-label="Play"></button><div id="track"><div id="ticks"></div><div id="hand" role="slider" tabindex="0" aria-label="Year" aria-valuemin="1914" aria-valuemax="2025"><span></span></div></div></div>
