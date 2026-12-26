@@ -1,23 +1,17 @@
-// Counts visits with Google Analytics. Switzerland asks for a clear note and a way to say no, the EU asks for a yes before any cookie.
-// So people in Switzerland see one short note, people in the rest of Europe are not counted, and everybody can switch it off on the front page.
+// Google Analytics, on the public address only. In Europe visitors get a question first, and nothing is loaded until they say yes (same as easypanchang.com).
+// The answer is kept in the browser as "count", yes or no. The About page can change it, for everybody.
 (() => {
-  const ID = 'G-RKQ4CP148N', KEY = 'count'; // ID from Google Analytics, property Swiss Maps. Empty means nobody is counted
-  const get = () => { try { return localStorage.getItem(KEY) } catch { return 'no' } }, put = v => { try { localStorage.setItem(KEY, v) } catch { } };
-  const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || '', swiss = zone === 'Europe/Zurich';
-  const europe = /^(Europe|Arctic)\/|^Atlantic\/(Azores|Madeira|Canary|Faroe|Faeroe|Reykjavik)|^Asia\/(Nicosia|Famagusta)/.test(zone);
-  const off = document.getElementById('count'); // the switch on the front page
-  if (off) { const say = () => { off.textContent = get() === 'no' ? 'Your visits are not counted.' : 'Do not count my visits' }; if (!ID) off.parentElement.hidden = true; else { say(); off.onclick = () => { put('no'); window['ga-disable-' + ID] = true; say(); note?.remove() } } }
-  let note, on = false;
-  if (!ID || location.hostname !== 'swissmaps.org' || !zone || europe && !swiss || get() === 'no') return;
-  const start = () => { if (on || get() === 'no') return; on = true; window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments) };
-    gtag('js', new Date()); gtag('config', ID, { allow_google_signals: false, allow_ad_personalization_signals: false }); const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID; document.head.append(s) };
-  if (!swiss || get() === 'yes') return start();
-  note = document.createElement('div'); note.setAttribute('role', 'region'); note.setAttribute('aria-label', 'About counting visits');
-  note.style.cssText = 'position:fixed;z-index:9999;left:50%;bottom:16px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 24px);display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:12px 14px 12px 18px;border-radius:12px;background:#fff;color:#14203f;font:400 16px/1.4 system-ui,sans-serif;box-shadow:0 6px 30px rgba(0,0,0,.35)';
-  note.innerHTML = '<span style="flex:1 1 260px;max-width:400px">We count visits with Google Analytics, which uses cookies.</span><button>Do not count me</button><button>OK</button>';
-  const [no, ok] = note.querySelectorAll('button'), look = 'font:600 16px/1 system-ui,sans-serif;padding:12px 14px;border-radius:8px;border:0;cursor:pointer;margin:0;min-height:44px;width:auto;';
-  no.style.cssText = look + 'background:#e6eaf5;color:#14203f'; ok.style.cssText = look + 'background:#14203f;color:#fff';
-  no.onclick = () => { put('no'); note.remove() }; ok.onclick = () => { put('yes'); note.remove(); start() };
-  // time to read it and say no before anything is counted
-  document.body.append(note); setTimeout(() => { if (note.isConnected) start() }, 10000);
+  const ID = 'G-RKQ4CP148N', EUROPE = /^(Europe|Arctic)\/|^Atlantic\/(Azores|Madeira|Canary|Faroe|Faeroe|Reykjavik)|^Asia\/(Nicosia|Famagusta)/.test(Intl.DateTimeFormat().resolvedOptions().timeZone || 'Europe/');
+  const read = () => { try { return localStorage.getItem('count') } catch { } }, counted = () => read() === 'yes' || read() !== 'no' && !EUROPE; let on = false, ask;
+  const load = () => { window['ga-disable-' + ID] = false; if (on || location.hostname !== 'swissmaps.org') return; on = true; window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments) }; gtag('js', new Date()); gtag('config', ID, { allow_google_signals: false, allow_ad_personalization_signals: false });
+    const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID; document.head.append(s) };
+  const choose = yes => { try { localStorage.setItem('count', yes ? 'yes' : 'no') } catch { } ask?.remove(); if (yes) return load(); window['ga-disable-' + ID] = true;
+    for (const c of document.cookie.split('; ')) { const n = c.split('=')[0]; if (/^_ga/.test(n)) for (const d of ['', '; domain=' + location.hostname, '; domain=.' + location.hostname]) document.cookie = `${n}=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT${d}` } };
+  const is = document.getElementById('is'), sw = document.getElementById('sw'); // the switch on the About page
+  const say = () => { if (sw) { is.textContent = counted() ? 'Your visits are counted.' : 'Your visits are not counted.'; sw.textContent = counted() ? 'Do not count my visits' : 'Count my visits'; sw.parentElement.hidden = false } };
+  if (sw) { sw.onclick = () => { choose(!counted()); say() }; say() }
+  if (counted()) return load(); if (read() || location.hostname !== 'swissmaps.org' && !/[?&]ask\b/.test(location.search)) return;
+  ask = document.createElement('section'); ask.id = 'ask-count'; ask.setAttribute('aria-label', 'Is it OK to count your visit?');
+  ask.innerHTML = '<style>#ask-count{all:initial;position:fixed;z-index:9999;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);box-sizing:border-box;width:max-content;max-width:calc(100vw - 24px);display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;padding:14px 16px 14px 20px;border-radius:12px;background:#fff;color:#14203f;font:400 16px/1.4 Geologica,system-ui,sans-serif;box-shadow:0 6px 34px rgba(0,0,0,.4)}#ask-count p{all:unset;display:block;flex:1 1 280px;max-width:430px}#ask-count b{font-weight:600}#ask-count a{color:inherit;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}#ask-count div{all:unset;display:flex;gap:10px;flex:0 0 auto}#ask-count button{all:unset;box-sizing:border-box;width:88px;padding:12px 0;border-radius:8px;background:#14203f;color:#fff;font-weight:600;line-height:1.25;text-align:center;cursor:pointer}#ask-count button:hover{background:#2a3a66}#ask-count button:focus-visible,#ask-count a:focus-visible{outline:3px solid #ffd400;outline-offset:3px}@media(max-width:560px){#ask-count{width:calc(100vw - 24px)}#ask-count div{width:100%}#ask-count button{flex:1}}</style><p><b>Is it OK to count your visit?</b> Google Analytics would save cookies in your browser for this. <a href="/about/#privacy">Learn more</a></p><div><button data-c="1">Yes</button><button data-c="">No</button></div>';
+  ask.onclick = e => { const b = e.target.closest('button'); if (b) { choose(!!b.dataset.c); say() } }; document.body.append(ask);
 })();

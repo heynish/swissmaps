@@ -41,7 +41,7 @@ h3{font-size:22px;line-height:1.25;font-weight:600;margin:17px 0 5px}
 li p{color:#cbd5f0;font-size:17px;max-width:52ch}
 footer{margin-top:clamp(52px,6vw,92px);color:#cbd5f0;font-size:17px}
 footer p{max-width:76ch}footer p+p{margin-top:12px}
-#count{font:inherit;color:inherit;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
+#legal{display:flex;flex-wrap:wrap;gap:6px 24px;max-width:none}
 @media(max-width:820px){#first{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){img{transition:none}}
 </style>
@@ -82,7 +82,7 @@ footer p{max-width:76ch}footer p+p{margin-top:12px}
 <footer>
 <p>The maps use public data, mostly from the Swiss federal offices. Each map names its sources. Swiss Maps is not an official site of the federal government.</p>
 <p>Made in Zurich by <a href="https://www.nishantmodi.com">Nishant Modi</a>, who also writes <a href="https://www.hellobuilder.ai">HelloBuilder</a>, a newsletter about robots and AI.</p>
-<p>We count visits with Google Analytics, which uses cookies. In the rest of Europe we count nobody. <button id="count" type="button">Do not count my visits</button></p>
+<p id="legal"><span>Visits are counted with Google Analytics. In Europe you are asked first.</span> <a href="about/">About Swiss Maps</a> <a href="about/#privacy">Privacy and cookies</a></p>
 </footer>
 </body>
 </html>
