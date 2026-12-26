@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Where does Swiss power come from? Every power plant and solar roof on a map</title>
+<meta name="description" content="A 3D map of every dam, nuclear plant and solar roof in Switzerland. Watch them appear year by year, and see how many houses in your village have solar.">
+<meta name="packed" content="yes">
+<link rel="canonical" href="https://swissmaps.org/power/">
+<meta property="og:site_name" content="Swiss Maps">
+<meta property="og:title" content="Where does Swiss power come from?">
+<meta property="og:description" content="A 3D map of every dam, nuclear plant and solar roof in Switzerland. Watch them appear year by year, and see how many houses in your village have solar.">
+<meta property="og:image" content="https://swissmaps.org/power/share.jpg">
+<meta property="og:url" content="https://swissmaps.org/power/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b3427">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b3427'/%3E%3Cpath d='M5 17h11v11H5z' fill='%2358c4ff'/%3E%3Cpath d='M18 20h8v8h-8z' fill='%23ff66b0'/%3E%3Cpath d='M12 5h10v10H12z' fill='%23ffd62b'/%3E%3C/svg%3E">
+<link rel="preload" href="geologica.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Geologica;src:url(geologica-ext.woff2) format("woff2");font-weight:300 700;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F}
+@font-face{font-family:Geologica;src:url(geologica.woff2) format("woff2");font-weight:300 700;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+2212}
+:root{--ink:#f2fff7;--bg:#0b3427;--soft:#a9d3bd;--line:#1d5a44;--lift:#134735;--sun:#ffd62b;--w:440px;--p:30px;--tl:142px}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0;color:var(--ink);font:400 16px/1.45 Geologica,"Helvetica Neue",Arial,sans-serif;font-feature-settings:"tnum";-webkit-font-smoothing:antialiased}
+body{overflow:hidden;background:var(--bg)}
+button,input{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;text-align:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:6px}
+#map{position:fixed;inset:0;overflow:hidden}
+#c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline:0}
+#c.drag{cursor:grabbing}
+#pins{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#pins>*{position:absolute;left:0;top:0;will-change:transform}
+#pins span{position:absolute;left:0;top:-9px;transform:translateX(-50%);white-space:nowrap;font-size:14px;line-height:18px;font-weight:500;text-shadow:0 0 2px #06281d,0 0 3px #06281d,0 0 6px #06281d,0 0 9px #06281d,0 0 12px #06281d}
+#pins .town span{color:#d5f2e2}
+#pins .plant span{top:auto;bottom:3px;font-weight:600;font-size:15px}
+#pins .me span{font-weight:700;font-size:17px;color:var(--ink)}
+#pins .here span{top:auto;bottom:22px;background:#fff;color:#06281d;padding:7px 12px 8px;border-radius:7px;font-size:16px;font-weight:600;line-height:1.2;text-shadow:none}
+#pins .here::after{content:"";position:absolute;left:-1px;bottom:0;width:2px;height:24px;background:#fff}
+#tip{position:absolute;left:0;top:0;pointer-events:none;background:#fff;color:#06281d;border-radius:8px;padding:8px 13px 9px;font-size:15px;line-height:1.38;white-space:nowrap;z-index:3}
+#tip b{display:block;font-weight:600}
+#all{position:absolute;right:20px;top:20px;height:44px;padding:0 18px;border-radius:10px;background:var(--bg);font-weight:500}
+#all:hover{background:var(--line)}
+#yr{position:absolute;left:calc(var(--w) + 28px);top:22px;pointer-events:none}
+#yr b{display:block;margin-left:-4px;font-size:76px;font-weight:600;letter-spacing:-.05em;line-height:.95}
+#yr span{display:block;font-size:17px;margin-top:4px;text-shadow:0 0 3px #0a3a2b,0 0 8px #0a3a2b}
+#yr .sun{color:var(--sun);margin-top:0}
+#yr em{display:block;font-style:normal;font-weight:600;font-size:20px;line-height:1.25;margin-top:8px;max-width:270px;text-wrap:balance;text-shadow:0 0 3px #0a3a2b,0 0 8px #0a3a2b}
+#tline{position:absolute;left:var(--w);right:0;bottom:0;height:var(--tl);background:linear-gradient(rgba(8,42,31,0),rgba(8,42,31,.9) 34%);padding:0 24px 12px 96px}
+#play{position:absolute;left:22px;bottom:34px;width:54px;height:54px;border-radius:10px;background:var(--sun);display:grid;place-items:center}
+#play:hover{background:#ffe572}
+#play svg{width:20px;height:20px;fill:#0b3427}
+#play .p{display:none}
+#play.on .p{display:block}
+#play.on .g{display:none}
+#bars{position:relative;height:100%}
+#years{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;touch-action:pan-y}
+#k{position:absolute;left:-1px;top:28px;bottom:24px;width:2px;background:#fff;pointer-events:none}
+
+#panel{position:fixed;left:0;top:0;bottom:0;width:var(--w);background:var(--bg);display:flex;flex-direction:column;z-index:2}
+#top{padding:28px var(--p) 0;position:relative;z-index:2}
+h1{margin:0;font-size:43px;font-weight:600;line-height:1.03;letter-spacing:-.036em;text-wrap:balance}
+#top::after{content:'';position:absolute;left:0;right:12px;top:100%;height:18px;background:linear-gradient(var(--bg) 35%,transparent);pointer-events:none}
+#find{position:relative;z-index:1;margin-top:18px}
+#q{width:100%;height:54px;padding:0 48px 1px 16px;border:2px solid #6fae91;border-radius:10px;font-size:18px;font-weight:500;background:var(--lift)}
+#q::placeholder{color:#a9d3bd;font-weight:400;opacity:1}
+#q:focus{outline:0;border-color:#fff}
+#x{position:absolute;right:8px;top:7px;width:40px;height:40px;display:grid;place-items:center;border-radius:7px}
+#x:hover{background:var(--line)}
+#x svg{width:17px;height:17px;stroke:var(--ink);stroke-width:2.200;stroke-linecap:round}
+#sug{position:absolute;left:0;right:0;top:60px;margin:0;padding:6px;list-style:none;background:var(--lift);border-radius:10px;box-shadow:0 14px 44px rgba(0,0,0,.5),0 0 0 1px var(--line);max-height:min(430px,60vh);overflow:auto}
+#sug li{display:flex;justify-content:space-between;gap:14px;padding:9px 12px;border-radius:7px;cursor:pointer;font-weight:500;line-height:1.35}
+#sug li span{color:var(--soft);font-weight:400;white-space:nowrap}
+#sug li[aria-selected=true]{background:var(--line)}
+#sug li.none{cursor:default;color:var(--soft);font-weight:400}
+#out{flex:1;overflow:auto;overscroll-behavior:contain;padding:18px var(--p) 26px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+#out p{margin:0 0 12px;text-wrap:pretty}
+#out h2{margin:0 0 8px;font-size:29px;font-weight:600;line-height:1.08;letter-spacing:-.028em;text-wrap:balance}
+#out p+h2{margin-top:22px}
+#out h3{margin:24px 0 8px;font-size:18px;font-weight:600;line-height:1.3}
+/* a hundred lamps */
+#lamps{display:grid;grid-template-columns:repeat(20,1fr);gap:5px 0;margin:14px -2px 12px}
+#lamps svg{width:100%;height:21px;fill:var(--line);transition:fill .35s}
+.kinds{list-style:none;margin:0 -10px;padding:0}
+.kinds button{display:grid;grid-template-columns:18px 34px 1fr;gap:0 10px;align-items:center;width:100%;min-height:38px;padding:5px 10px;border-radius:8px}
+.kinds button:hover{background:var(--lift)}
+.kinds button[aria-pressed=true]{background:var(--line)}
+.kinds i{width:18px;height:18px;border-radius:3px;background:var(--c)}
+.kinds b{font-size:22px;font-weight:600;letter-spacing:-.02em;text-align:right}
+.kinds span{padding-left:4px}
+.kinds p{margin:8px 10px 14px 76px!important;color:var(--soft);font-size:15px}
+.list{list-style:none;margin:0 -10px;padding:0}
+.list button{display:grid;grid-template-columns:auto 1fr auto;gap:10px;width:100%;padding:7px 10px 8px;border-radius:8px;align-items:baseline}
+.list button:hover{background:var(--lift)}
+.list b{font-weight:600}
+.list b::before{content:"";display:inline-block;width:12px;height:12px;margin-right:10px;border-radius:2px;background:var(--c)}
+.list b:not([style])::before{display:none}
+.list span{color:var(--soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.list i{font-style:normal;white-space:nowrap}
+.big{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:14px 0 6px;align-items:baseline}
+.big b{font-size:28px;font-weight:600;line-height:1.15;letter-spacing:-.025em;text-align:right}
+#foot{margin:28px 0 0!important;font-size:13px;line-height:1.55;color:var(--soft)}
+#foot a{color:inherit;text-underline-offset:3px}
+
+@media (max-width:1100px) and (min-width:821px){:root{--w:380px;--p:22px}h1{font-size:36px}#yr b{font-size:58px}}
+@media (max-width:820px){
+  body{overflow:auto;height:auto}
+  :root{--p:18px;--tl:108px}
+  #map{position:relative;inset:auto;height:62svh;min-height:460px}
+  #c{touch-action:pan-y}
+  #panel{position:relative;width:auto;display:block}
+  #out{overflow:visible;padding-top:16px}
+  #top{padding-top:20px}
+  #top::after{display:none}
+  h1{font-size:36px}
+  #find{margin-top:14px}
+  #out h2{font-size:28px}
+  #tline{left:0;padding:0 12px 8px 66px}
+  #k{top:20px}
+  #play{left:12px;bottom:28px;width:44px;height:44px}
+  #yr{left:16px;top:12px}
+  #yr b{font-size:52px}
+  #yr span{font-size:15px;margin-top:2px}
+  #yr em{font-size:17px;margin-top:3px;max-width:none}
+  #all{right:10px;top:12px;height:40px;padding:0 13px;font-size:14px}
+  #pins span{font-size:12.500px}
+  #pins .plant span{font-size:13px}
+  #pins .here span{font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<style>
+#load{position:absolute;inset:0;z-index:9;background:linear-gradient(#0d372a,#0f3a2d,#103e2f,#114232,#134534,#144937,#164c39);color:#fff;transition:opacity .45s}
+#load.gone{opacity:0;pointer-events:none}
+#load img{position:absolute;object-fit:contain}
+#load img{left:calc(var(--w) + 11px);top:calc(-106.7px + 32.63vh);width:calc(100% - var(--w) - 27px);height:calc(100% - (-106.7px + 32.63vh) - (-57.7px + 32.63vh))}
+#load p{position:absolute;left:calc(var(--w) + 20px);right:20px;bottom:34px;margin:0;text-align:center;font-size:17px;font-weight:500;line-height:1.4}
+#load .n{font-variant-numeric:tabular-nums}
+#load i{display:block;position:relative;width:260px;max-width:80%;height:6px;margin:10px auto 0;border-radius:3px;overflow:hidden}
+#load i:before{content:'';position:absolute;inset:0;background:#fff;opacity:.25}
+#load .b{display:block;position:relative;width:3%;height:100%;border-radius:3px;background:#fff;transition:width .3s}
+@media (max-width:820px){#load{background:linear-gradient(#0d372a,#0f3a2d,#103e2f,#114232,#134534,#144937,#164c39)}
+#load img{left:calc(0px + 0px);top:calc(145px);width:calc(100% - 0px - 0px);height:calc(100% - (145px) - (160px))}
+#load p{left:10px;right:10px;bottom:22px}}
+@media (prefers-reduced-motion:reduce){#load,#load .b{transition:none}}
+</style>
+<style>#allmaps{display:block;width:max-content;order:-4;position:relative;pointer-events:auto;margin:-8px 0 2px;padding:8px 0;font-size:16px;line-height:1.2;font-weight:500;letter-spacing:0;color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}</style>
+<script src="/count.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="bulb" viewBox="0 0 16 22"><path d="M8 0a7 7 0 0 0-4.300 12.500c.9.800 1.300 1.600 1.300 2.500h6c0-.9.400-1.700 1.300-2.500A7 7 0 0 0 8 0zM5 16.500h6v2a3 3 0 0 1-6 0z"/></symbol></svg>
+<div id="map"><canvas id="c" tabindex="0" aria-label="3D map of Switzerland, every power plant is a coloured block and its size is its strength"></canvas><div id="pins"></div>
+<div id="yr"></div><button id="all" hidden>Whole country</button>
+<div id="tline"><button id="play" aria-label="Play the years"><svg class="g" viewBox="0 0 20 20"><path d="M4 1.500v17L18.500 10z"/></svg><svg class="p" viewBox="0 0 20 20"><path d="M3 2h5v16H3zM12 2h5v16h-5z"/></svg></button><div id="bars"><canvas id="years" tabindex="0" role="slider" aria-label="Year" aria-valuemin="1890" aria-valuemax="2026"></canvas><i id="k"></i></div></div><div id="tip" hidden></div><div id="load"><picture><source media="(max-width:820px)" srcset="start-phone.webp"><img src="start.webp" alt="" fetchpriority="high"></picture><p role="status"><span class="w">The map is loading</span> <span class="n"></span><i><b class="b"></b></i></p></div></div>
+<div id="panel">
+  <div id="top"><a id="allmaps" href="/">All Swiss maps</a><h1>Where does Swiss power come from?</h1>
+    <form id="find" role="search"><input id="q" type="text" placeholder="Your address or your village" aria-label="Address or village" autocomplete="off" spellcheck="false" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="sug"><button id="x" type="button" aria-label="Clear" hidden><svg viewBox="0 0 17 17"><path d="M2.500 2.500l12 12M14.500 2.500l-12 12"/></svg></button><ul id="sug" role="listbox" hidden></ul></form></div>
+  <div id="out" aria-live="polite"><p>Every block is a power plant or a solar roof. The bigger the block, the more electricity it can make. Enter your village to see how many houses there have solar.</p><h2>If Switzerland had 100 lamps</h2><p id="lampsay">This is what they ran on in 2025.</p><div id="lamps" aria-hidden="true"><svg viewBox="0 0 16 22" style="fill: rgb(88, 196, 255);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(88, 196, 255);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(88, 196, 255);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(88, 196, 255);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(88, 196, 255);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(88, 196, 255);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(88, 196, 255);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(88, 196, 255);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(88, 196, 255);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(88, 196, 255);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(88, 196, 255);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(88, 196, 255);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(88, 196, 255);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(88, 196, 255);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(88, 196, 255);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(88, 196, 255);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(88, 196, 255);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(88, 196, 255);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(88, 196, 255);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(88, 196, 255);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(88, 196, 255);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(88, 196, 255);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(88, 196, 255);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(88, 196, 255);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(88, 196, 255);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(88, 196, 255);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(88, 196, 255);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(88, 196, 255);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(88, 196, 255);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(88, 196, 255);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(88, 196, 255);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(88, 196, 255);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(88, 196, 255);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(88, 196, 255);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(88, 196, 255);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(88, 196, 255);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(88, 196, 255);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(88, 196, 255);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(88, 196, 255);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(88, 196, 255);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(88, 196, 255);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(88, 196, 255);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(88, 196, 255);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(88, 196, 255);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(88, 196, 255);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(88, 196, 255);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(88, 196, 255);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(88, 196, 255);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(88, 196, 255);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(88, 196, 255);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(88, 196, 255);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(88, 196, 255);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(88, 196, 255);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(88, 196, 255);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(88, 196, 255);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(88, 196, 255);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(255, 102, 176);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(255, 102, 176);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(255, 102, 176);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(255, 102, 176);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(255, 102, 176);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(255, 102, 176);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(255, 102, 176);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(255, 102, 176);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(255, 102, 176);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(255, 102, 176);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(255, 102, 176);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(255, 102, 176);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(255, 102, 176);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(255, 102, 176);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(255, 102, 176);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(255, 102, 176);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(255, 102, 176);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(255, 102, 176);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(255, 102, 176);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(255, 102, 176);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(255, 102, 176);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(255, 102, 176);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(255, 102, 176);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(255, 102, 176);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(255, 102, 176);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(255, 102, 176);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(255, 102, 176);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(255, 214, 43);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(255, 214, 43);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(255, 214, 43);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(255, 214, 43);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(255, 214, 43);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(255, 214, 43);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(255, 214, 43);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(255, 214, 43);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(255, 214, 43);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(255, 214, 43);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(255, 214, 43);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(255, 214, 43);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(255, 139, 61);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(255, 139, 61);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(255, 139, 61);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(255, 139, 61);"><use href="#bulb"></use></svg><svg viewBox="0 0 16 22" style="fill: rgb(255, 139, 61);"><use href="#bulb"></use></svg></div><ul class="kinds"><li><button data-k="0" aria-pressed="false" style="--c:#58c4ff"><i></i><b>56</b><span>Water</span></button></li><li><button data-k="1" aria-pressed="false" style="--c:#ff66b0"><i></i><b>27</b><span>Nuclear</span></button></li><li><button data-k="2" aria-pressed="false" style="--c:#ffd62b"><i></i><b>12</b><span>Sun</span></button></li><li><button data-k="3" aria-pressed="false" style="--c:#ff8b3d"><i></i><b>5</b><span>Waste, wood and gas</span></button></li><li><button data-k="4" aria-pressed="false" style="--c:#ffffff"><i></i><b>&lt;1</b><span>Wind</span></button></li></ul><h3>The strongest plants</h3><ul class="list"><li><button data-p="0"><b style="--c:#58c4ff">Bieudron</b><span>Nendaz</span><i>1,200 MW</i></button></li><li><button data-p="1"><b style="--c:#ff66b0">Leibstadt</b><span>AG</span><i>1,190 MW</i></button></li><li><button data-p="2"><b style="--c:#ff66b0">Gösgen</b><span>Däniken</span><i>1,010 MW</i></button></li><li><button data-p="3"><b style="--c:#58c4ff">Limmern</b><span>Glarus Süd</span><i>1,000 MW</i></button></li><li><button data-p="4"><b style="--c:#58c4ff">Nant de Drance</b><span>Finhaut</span><i>900 MW</i></button></li><li><button data-p="5"><b style="--c:#58c4ff">Veytaux</b><span>VD</span><i>420 MW</i></button></li></ul><p style="margin-top:10px">1 megawatt (MW) can run 500 kettles at the same time.</p><h3>Most houses with solar, among places with over 300 houses</h3><ul class="list"><li><button data-c="1813"><b>Servion</b><span>VD</span><i>47 of 100</i></button></li><li><button data-c="1028"><b>Häggenschwil</b><span>SG</span><i>44 of 100</i></button></li><li><button data-c="722"><b>Cottens</b><span>FR</span><i>42 of 100</i></button></li><li><button data-c="721"><b>Corminboeuf</b><span>FR</span><i>42 of 100</i></button></li><li><button data-c="1658"><b>Froideville</b><span>VD</span><i>42 of 100</i></button></li><li><button data-c="1715"><b>Denges</b><span>VD</span><i>41 of 100</i></button></li></ul><p id="foot">The size of a block shows what a plant can make at full strength, not what it makes in a year. The 100 lamps count electricity made in Switzerland, without what is bought from other countries. Plants that have closed are missing, except Mühleberg. Water plants from before 1890 appear in 1890. Plants on the border are shown in full, even when a part of their electricity belongs to the neighbours. Small solar roofs are only in the register if their owners signed them up. We match each roof to the nearest house. In a test with 240 roofs this was right for 99 of 100. The year 2026 runs until October. A household here uses 4,500 kilowatt hours a year, the <a href="https://www.elcom.admin.ch/">ElCom</a> example for a flat with five rooms. A kettle is counted with 2,000 watts.<br>Plants <a href="https://opendata.swiss/en/dataset/elektrizitatsproduktionsanlagen">register of electricity production plants</a>, dams <a href="https://opendata.swiss/en/dataset/statistik-der-wasserkraftanlagen-wasta">statistics on hydropower plants</a>, lamps <a href="https://opendata.swiss/en/dataset/enstat-elektrizitatsbilanz-der-schweiz-jahreswerte">yearly electricity balance</a>, all Swiss Federal Office of Energy. Houses <a href="https://www.housing-stat.ch/de/data/supply/public.html">Federal Register of Buildings and Dwellings</a>. Land and addresses <a href="https://www.swisstopo.admin.ch/en">swisstopo</a>.</p><script>if(location.hash.length>1)document.currentScript.parentNode.innerHTML="<p>Your place opens as soon as the map is here.</p>"</script></div>
+</div>
+<script>(() => {
+  const L = document.getElementById('load'), $ = s => L.querySelector(s), ALL = 2137259 || 4e6, F = window.fetch, val = {}; let got = 0, on = true, typed = null, hit = null;
+  const say = t => { $('.w').textContent = t }, key = b => b.id ? '#' + b.id : b.textContent.replace(/\s+/g, ' ').trim();
+  window.fetch = async (u, o) => { if (!on) return F(u, o); let r; for (let k = 0; ; k++) try { r = await F(u, o); break } catch (e) { if (k > 2 || o) throw e; await new Promise(r => setTimeout(r, 500 * (k + 1))) } if (!r.ok || !r.body || !on) return r; return new Response(r.body.pipeThrough(new TransformStream({ transform(c, k) { got += c.byteLength; if (on) { const p = Math.min(99, Math.round(got / ALL * 100)) + '%'; $('.b').style.width = p; $('.n').textContent = p } k.enqueue(c) } })), { status: r.status, headers: r.headers }) };
+  const inp = e => { if (on && e.target.id) typed = { id: e.target.id, v: e.target.value } }, sub = e => { if (on) { e.preventDefault(); e.stopPropagation(); say('The map is loading, then you can go on') } }, clk = e => { if (!on || !e.isTrusted) return; const b = e.target.closest('button'); if (!b || L.contains(b)) return; e.preventDefault(); e.stopPropagation(); hit = key(b); say('The map is loading, then this opens') };
+  addEventListener('input', inp, true); addEventListener('submit', sub, true); addEventListener('click', clk, true);
+  const end = () => { if (!on) return; on = false; window.fetch = F; removeEventListener('input', inp, true); removeEventListener('submit', sub, true); removeEventListener('click', clk, true); $('.b').style.width = '100%';
+    requestAnimationFrame(() => requestAnimationFrame(() => { L.classList.add('gone'); setTimeout(() => L.remove(), 600); if (typed?.v) { const e = document.getElementById(typed.id); if (e) { e.focus({ preventScroll: true }); e.value = typed.v; e.dispatchEvent(new Event('input', { bubbles: true })) } } else if (hit) [...document.querySelectorAll('button')].find(b => key(b) === hit)?.click() })) };
+  for (const k of ['ready', 'loaded']) Object.defineProperty(window, k, { configurable: true, get: () => val[k], set(v) { val[k] = v; if (v) end() } });
+  window.noMap = () => { if (on) { say('The map could not load. Reload the page to try again.'); $('.n').textContent = ''; $('i').remove() } };
+})();</script>
+<script type="module" src="app.js?my4i9tv2"></script>
+</body>
+</html>

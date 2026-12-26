@@ -1,1 +1,88 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Swiss Maps</title><style>body{margin:0;min-height:100vh;display:grid;place-content:center;background:#0c1530;color:#f3f6ff;font:400 20px/1.5 system-ui,sans-serif;text-align:center;padding:24px}h1{font-size:48px;margin:0 0 8px}</style><h1>Swiss Maps</h1><p>The maps are moving in. Please come back later today.</p></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swiss Maps, live 3D maps of Switzerland</title>
+<meta name="description" content="Free 3D maps of Switzerland. See the weather, snow and trains right now, find a day trip, name the mountains you can see and follow your rain to the sea.">
+<link rel="canonical" href="https://swissmaps.org/">
+<meta property="og:site_name" content="Swiss Maps">
+<meta property="og:title" content="Swiss Maps, live 3D maps of Switzerland">
+<meta property="og:description" content="Free 3D maps of Switzerland. See the weather, snow and trains right now, find a day trip, name the mountains you can see and follow your rain to the sea.">
+<meta property="og:image" content="https://swissmaps.org/share.jpg">
+<meta property="og:url" content="https://swissmaps.org/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0c1530">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23e3000f'/%3E%3Cpath d='M5 23l7-11 5 7 3-4 7 8z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="/icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Swiss Maps","alternateName":"swissmaps.org","url":"https://swissmaps.org/"}</script>
+<style>
+@font-face{font-family:Geologica;src:url(/geologica.woff2) format("woff2");font-weight:300 700;font-style:oblique 0deg 12deg;font-display:swap}
+*{box-sizing:border-box;margin:0}
+body{background:#0c1530;color:#f3f6ff;font:400 18px/1.55 Geologica,system-ui,sans-serif;padding:clamp(24px,4vw,52px) clamp(18px,5vw,72px) 56px;-webkit-font-smoothing:antialiased}
+header,main,footer{max-width:1240px;margin:auto}
+a{color:inherit}
+h1{font-size:clamp(38px,5.6vw,72px);line-height:1.05;font-weight:600;letter-spacing:-.022em;text-wrap:balance}
+#name{display:inline-flex;align-items:center;gap:11px;margin-bottom:clamp(22px,2.6vw,34px);font-size:21px;font-weight:600;text-decoration:none}
+header p{margin:16px 0 clamp(28px,3.6vw,46px);max-width:60ch;font-size:clamp(18px,1.6vw,21px);color:#cbd5f0}
+#first{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:clamp(24px,3.4vw,48px);align-items:center;text-decoration:none}
+#first strong{display:block;font-size:clamp(27px,3vw,42px);line-height:1.14;font-weight:600;letter-spacing:-.012em;margin-bottom:12px;text-wrap:balance}
+#first span{color:#cbd5f0;font-size:clamp(17px,1.5vw,20px)}
+#first b{display:inline-block;margin-top:22px;background:#ffd400;color:#0c1530;font-weight:600;font-size:18px;line-height:1;padding:15px 20px;border-radius:9px}
+section{margin-top:clamp(48px,6vw,84px)}
+h2{font-size:clamp(25px,2.4vw,33px);line-height:1.2;font-weight:600;margin:0 0 22px;letter-spacing:-.01em}
+ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:clamp(30px,3.4vw,48px)}
+li a{display:block;text-decoration:none}
+img{display:block;width:100%;height:auto;aspect-ratio:1000/525;object-fit:cover;border-radius:12px;transition:transform .25s}
+li a:hover img,#first:hover img{transform:translateY(-4px)}
+a:focus-visible,button:focus-visible{outline:3px solid #ffd400;outline-offset:6px;border-radius:12px}
+h3{font-size:22px;line-height:1.25;font-weight:600;margin:17px 0 5px}
+li p{color:#cbd5f0;font-size:17px;max-width:52ch}
+footer{margin-top:clamp(52px,6vw,92px);color:#cbd5f0;font-size:17px}
+footer p{max-width:76ch}footer p+p{margin-top:12px}
+#count{font:inherit;color:inherit;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
+@media(max-width:820px){#first{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){img{transition:none}}
+</style>
+<script src="/count.js" defer></script>
+</head>
+<body>
+<header>
+<a id="name" href="/"><svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#e3000f"/><path d="M5 23l7-11 5 7 3-4 7 8z" fill="#fff"/></svg>Swiss Maps</a>
+<h1>3D maps of Switzerland</h1>
+<p>See what the weather, the snow and the trains are doing right now, or find out something about the place where you live. The maps are free and open in your browser.</p>
+</header>
+<main>
+<a id="first" href="now/"><img src="now.jpg" width="1000" height="525" fetchpriority="high" alt="3D map of Switzerland with trains, planes, snow and temperatures"><div><strong>Switzerland right now</strong><span>A live 3D map of the whole country. See when the rain starts, how deep the snow is, where to ski and where the trains are.</span><br><b>Open the live map</b></div></a>
+<section aria-labelledby="today"><h2 id="today">Before you go out</h2>
+<ul>
+<li><a href="day-trips/"><img src="where.jpg" width="1000" height="525" loading=lazy alt="3D map of Switzerland with places for a day trip and the time it takes to get there"><h3>Where to go today</h3><p>Pick your station and find a day trip with sun or snow, and how you get there and back by train, bus, boat and lift.</p></a></li>
+<li><a href="roads/"><img src="roads.jpg" width="1000" height="525" loading=lazy alt="3D map of the Gotthard with cars as lights on the motorway"><h3>Gotthard and Swiss roads</h3><p>Is there a queue at the Gotthard? Every queue and closed road on the motorways, new every minute.</p></a></li>
+<li><a href="water/"><img src="water.jpg" width="1000" height="525" loading=lazy alt="3D map of Switzerland with the water temperature of the lakes in summer"><h3>How warm is the water?</h3><p>The temperature of 55 lakes and 82 places on rivers right now, and what is usual on any day of the year.</p></a></li>
+</ul></section>
+<section aria-labelledby="home"><h2 id="home">Around your home</h2>
+<ul>
+<li><a href="mountains/"><img src="mountains.jpg" width="1000" height="525" loading=lazy alt="3D map of Switzerland at dusk with lines of sight from one hill, and below it the horizon with the names of the mountains"><h3>Which mountains can you see?</h3><p>Enter your address and see the real horizon from there, with the name of every mountain.</p></a></li>
+<li><a href="rain/"><img src="rain.jpg" width="1000" height="525" loading=lazy alt="3D map of Switzerland in four colours, one for each sea its rain flows to"><h3>Where does your rain go?</h3><p>Tap anywhere and follow a raindrop down the mountain, through rivers and lakes, to one of four seas.</p></a></li>
+<li><a href="sun/"><img src="sun.jpg" width="1000" height="525" loading=lazy alt="A town from above, half in the sun and half in the shade of a mountain"><h3>When does the sun come back?</h3><p>Some villages get no sun for weeks in winter. Find the day it returns to yours.</p></a></li>
+<li><a href="houses/"><img src="houses.jpg" width="1000" height="525" loading=lazy alt="Houses at night, coloured by their age"><h3>How old are the houses around you?</h3><p>Every light on this night map is a home, and the colour shows its age.</p></a></li>
+<li><a href="names/"><img src="names.jpg" width="1000" height="525" loading=lazy alt="3D map of Switzerland written with surnames, each in the area where it is typical"><h3>Where does your name live?</h3><p>Type a surname and see where in Switzerland it lives.</p></a></li>
+<li><a href="earthquakes/"><img src="quakes.jpg" width="1000" height="525" loading=lazy alt="Switzerland drawn in white lines on black, with an earthquake wave running through"><h3>When Switzerland shakes</h3><p>Watch the strongest earthquakes since 1117 run across the country, and see how often the ground has shaken where you live.</p></a></li>
+</ul></section>
+<section aria-labelledby="country"><h2 id="country">The whole country</h2>
+<ul>
+<li><a href="power/"><img src="power.jpg" width="1000" height="525" loading=lazy alt="3D map of Switzerland with dams as blue blocks, nuclear plants as pink blocks and solar roofs in yellow"><h3>Where does Swiss power come from?</h3><p>Every dam, nuclear plant and solar roof, year by year since 1890.</p></a></li>
+<li><a href="votes/"><img src="votes.jpg" width="1000" height="525" loading=lazy alt="3D map of Switzerland with the communes that said yes in blue and those that said no in red"><h3>How Switzerland votes</h3><p>All 513 federal votes since 1960 as plain questions. Find the village that votes like you.</p></a></li>
+<li><a href="cantons/"><img src="cantons.jpg" width="1000" height="525" loading=lazy alt="3D map of the Swiss cantons with their number of people"><h3>Which canton has the most people?</h3><p>All 26 cantons grow from 1850 to 2025.</p></a></li>
+<li><a href="100-francs/"><img src="francs.jpg" width="1000" height="525" loading=lazy alt="Shop shelves full of bread, milk, potatoes, sugar, butter and cheese in 3D"><h3>What could 100 francs buy?</h3><p>In 1914 it was 270 kilos of bread, in 2025 it was 21. Watch the shelves empty and fill up again.</p></a></li>
+<li><a href="https://heynish.github.io/zurich-live/"><img src="zurich.jpg" width="1000" height="525" loading=lazy alt="Zurich from the air in 3D, with the lake and the river"><h3>Zurich, live</h3><p>Walk, ride a bike or drive through Zurich in 3D, in the weather that the city has right now.</p></a></li>
+</ul></section>
+</main>
+<footer>
+<p>The maps use public data, mostly from the Swiss federal offices. Each map names its sources. Swiss Maps is not an official site of the federal government.</p>
+<p>Made in Zurich by <a href="https://www.nishantmodi.com">Nishant Modi</a>, who also writes <a href="https://www.hellobuilder.ai">HelloBuilder</a>, a newsletter about robots and AI.</p>
+<p>We count visits with Google Analytics, which uses cookies. In the rest of Europe we count nobody. <button id="count" type="button">Do not count my visits</button></p>
+</footer>
+</body>
+</html>

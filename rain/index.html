@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Where does your rain go? Follow a raindrop from Switzerland to the sea</title>
+<meta name="description" content="Tap anywhere in Switzerland and follow a raindrop in 3D, down the mountain, through rivers and lakes, to one of four seas.">
+<meta name="theme-color" content="#f5f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232b50ea'/%3E%3Cpath d='M16 5c5 6 7.500 10 7.500 13.500a7.500 7.500 0 0 1-15 0C8.500 15 11 11 16 5z' fill='%23fff'/%3E%3C/svg%3E">
+<meta name="packed" content="2016582">
+<link rel="canonical" href="https://swissmaps.org/rain/">
+<meta property="og:site_name" content="Swiss Maps">
+<meta property="og:title" content="Where does your rain go?">
+<meta property="og:description" content="Tap anywhere in Switzerland and follow a raindrop in 3D, down the mountain, through rivers and lakes, to one of four seas.">
+<meta property="og:image" content="https://swissmaps.org/rain/share.jpg">
+<meta property="og:url" content="https://swissmaps.org/rain/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="funnel.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Funnel;src:url(funnel.woff2) format('woff2');font-weight:300 800;font-display:swap}
+@font-face{font-family:Funnel;src:url(funnel-ext.woff2) format('woff2');font-weight:300 800;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F}
+:root{--bg:#f5f8fa;--ink:#12162b;--soft:#4b5470;--lift:#fff;--line:#c4cedb;--hit:#e6edf3;--p:30px;--w:440px;--tl:138px}
+[data-sea="0"]{--bg:#1f3fd0;--ink:#fff;--soft:#d6dfff;--lift:#1731ab;--line:#6681f0;--hit:#1937bb}
+[data-sea="1"]{--bg:#c5301d;--ink:#fff;--soft:#ffe0da;--lift:#a22311;--line:#ee8a7b;--hit:#ae2917}
+[data-sea="2"]{--bg:#ffb92e;--ink:#1c1402;--soft:#4a3600;--lift:#ffd071;--line:#b57c00;--hit:#ffc655}
+[data-sea="3"]{--bg:#1c1925;--ink:#fff;--soft:#cdc8dc;--lift:#312c3d;--line:#69627c;--hit:#2b2736}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font:400 16.500px/1.45 Funnel,system-ui,sans-serif;color:var(--ink);background:#dbe4ec;overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer}
+input{font:inherit;color:inherit}
+a{color:inherit;text-underline-offset:2px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:6px}
+[hidden]{display:none!important}
+#map{position:fixed;inset:0;background:linear-gradient(#e0e9ef,#ccd8e3)}
+#load{position:absolute;inset:0;z-index:1;background:linear-gradient(#e0e9ef,#ccd8e3);transition:opacity .45s}
+#load.gone{opacity:0;pointer-events:none}
+#load img{position:absolute;left:calc(var(--w) + 30px);top:54px;width:calc(100% - var(--w) - 64px);height:calc(100% - 114px);object-fit:contain}
+#load p{position:absolute;left:calc(var(--w) + 30px);right:34px;bottom:34px;margin:0;text-align:center;font-weight:500}
+#load p span{font-variant-numeric:tabular-nums}
+#load p i{display:block;width:260px;max-width:80%;height:6px;margin:10px auto 0;border-radius:3px;background:#fff;overflow:hidden}
+#bar{display:block;width:3%;height:100%;border-radius:3px;background:var(--ink);transition:width .3s}
+#c{display:block;width:100%;height:100%;touch-action:none;cursor:pointer;outline:0}
+#c.drag{cursor:grabbing}
+#pins{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#pins>div{position:absolute;left:0;top:0;will-change:transform}
+#pins span{position:absolute;left:0;top:0;transform:translate(-50%,-50%);white-space:nowrap;font-weight:600;font-size:14.500px;line-height:1;color:#fff;text-shadow:0 0 5px rgba(8,10,30,.75),0 0 2px rgba(8,10,30,.7),0 1px 1px rgba(8,10,30,.5)}
+#pins .out span{color:#12162b;text-shadow:0 0 4px #fff,0 0 4px #fff,0 0 2px #fff}
+#pins .out:before{content:'';position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:#12162b;border:1.500px solid #fff}
+#pins .out span{top:-14px}
+#pins .sea span{color:var(--sea,#12162b);font-size:30px;font-weight:600;letter-spacing:-.02em;text-shadow:none}
+#pins .lake span{font-weight:500;font-style:normal;color:#12162b;text-shadow:0 0 4px rgba(255,255,255,.9),0 0 3px rgba(255,255,255,.9)}
+#drop{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;z-index:1}
+#drop svg{position:absolute;left:-17px;top:-41px;width:34px;height:44px;overflow:visible;filter:drop-shadow(0 3px 3px rgba(8,10,30,.4))}
+#drop path{fill:#fff;stroke:var(--sea);stroke-width:3}
+#drop i{position:absolute;left:-30px;top:-15px;width:60px;height:30px;border:3px solid #fff;border-radius:50%;opacity:0}
+#drop.fall svg{animation:fall .75s cubic-bezier(.5,0,.9,.6) both}
+#drop.fall i{animation:ring .9s .7s ease-out both}
+#drop.fall i+i{animation-delay:.86s}
+@keyframes fall{from{transform:translateY(-62vh) scaleY(1.25)}to{transform:none}}
+@keyframes ring{from{transform:scale(.1);opacity:1}to{transform:scale(1.700);opacity:0}}
+#all{position:absolute;right:20px;top:20px;height:44px;padding:0 18px;border-radius:9px;background:var(--ink);color:var(--bg);font-weight:600;font-size:15.500px;transition:background .5s}
+#all:hover{opacity:.88}
+#tline{position:absolute;left:var(--w);right:0;bottom:0;height:var(--tl);background:var(--bg);color:var(--ink);display:grid;grid-template-columns:auto 176px 1fr;gap:0 20px;align-items:center;padding:14px 26px 12px 6px;transition:background .5s}
+#play{width:56px;height:56px;border-radius:50%;background:var(--ink);display:grid;place-items:center}
+#play svg{width:20px;height:20px;fill:var(--bg)}
+#play .p{display:none}
+#play.on .p{display:block}
+#play.on .g{display:none}
+#now b{display:block;font-size:25px;font-weight:600;line-height:1.05;letter-spacing:-.025em;margin-bottom:5px;overflow:hidden;text-overflow:ellipsis}
+#now span{display:block;font-size:14.500px;line-height:1.35;color:var(--soft);font-variant-numeric:tabular-nums}
+#prof{position:relative;height:100%}
+#line{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;touch-action:pan-y}
+#tip{position:absolute;left:0;top:0;max-width:260px;padding:8px 12px;border-radius:8px;background:#12162b;color:#fff;font-size:14.500px;line-height:1.3;pointer-events:none;z-index:1}
+#tip b{display:block;font-weight:600}
+#panel{position:fixed;left:0;top:0;bottom:0;width:var(--w);background:var(--bg);display:flex;flex-direction:column;z-index:2;transition:background .5s}
+#top{padding:28px var(--p) 0;position:relative;z-index:2}
+#top::after{content:'';position:absolute;left:0;right:12px;top:100%;height:18px;background:linear-gradient(var(--bg) 35%,transparent);pointer-events:none}
+h1{margin:0;font-size:47px;font-weight:600;line-height:.98;letter-spacing:-.04em;text-wrap:balance}
+#find{position:relative;z-index:1;margin-top:20px}
+#q{width:100%;height:54px;padding:0 48px 1px 16px;border:2px solid var(--ink);border-radius:9px;font-size:18px;font-weight:500;background:var(--lift)}
+#q::placeholder{color:var(--soft);font-weight:400;opacity:1}
+#q:focus{outline:3px solid var(--line);outline-offset:0}
+#x{position:absolute;right:8px;top:7px;width:40px;height:40px;display:grid;place-items:center;border-radius:7px}
+#x:hover{background:var(--hit)}
+#x svg{width:17px;height:17px;stroke:var(--ink);stroke-width:2.200;stroke-linecap:round}
+#sug{position:absolute;left:0;right:0;top:60px;margin:0;padding:6px;list-style:none;background:#fff;color:#12162b;border-radius:9px;box-shadow:0 14px 44px rgba(10,14,40,.3);max-height:min(430px,60vh);overflow:auto}
+#sug li{display:flex;justify-content:space-between;gap:14px;padding:9px 12px;border-radius:7px;cursor:pointer;font-weight:500;line-height:1.35}
+#sug li span{color:#4b5470;font-weight:400;white-space:nowrap}
+#sug li[aria-selected=true]{background:#e6edf3}
+#sug li.none{cursor:default;color:#4b5470;font-weight:400}
+#out{flex:1;overflow:auto;overscroll-behavior:contain;padding:20px var(--p) 28px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+#out p{margin:0 0 12px;text-wrap:pretty}
+#out h2{margin:0 0 10px;font-size:31px;font-weight:600;line-height:1.04;letter-spacing:-.032em;text-wrap:balance}
+#out p+h2{margin-top:26px}
+#out h3{margin:26px 0 6px;font-size:18.500px;font-weight:600;line-height:1.3;letter-spacing:-.01em}
+.seas{margin:14px 0 0;padding:0;list-style:none;border-radius:10px;overflow:hidden}
+.seas button{display:grid;grid-template-columns:74px 1fr;align-items:center;width:100%;padding:0 18px;background:var(--c);color:var(--t)}
+.seas b{font-size:44px;font-weight:600;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums}
+.seas strong{display:block;font-weight:600;font-size:18.500px;line-height:1.2}
+.seas span span{display:block;font-size:15px;line-height:1.35}
+.seas button:hover b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+.seas button:focus-visible{outline-offset:-5px;outline-color:var(--t)}
+.list{margin:0;padding:0;list-style:none}
+.list button{display:block;width:calc(100% + 20px);margin:0 -10px;padding:9px 10px;border-radius:8px}
+.list button:hover{background:var(--hit)}
+.list b{display:block;font-weight:600}
+.list span{display:block;color:var(--soft);font-size:15.500px;line-height:1.38}
+.big{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:baseline;margin:14px 0 14px}
+.big b{font-size:33px;font-weight:600;letter-spacing:-.035em;line-height:1.1;font-variant-numeric:tabular-nums}
+.big span{line-height:1.3}
+#stops{margin:4px 0 0;padding:0;list-style:none;position:relative}
+#stops button{display:grid;grid-template-columns:22px 1fr auto;gap:0 10px;align-items:center;width:calc(100% + 20px);margin:0 -10px;padding:6px 10px;border-radius:8px;position:relative}
+#stops button:hover{background:var(--hit)}
+#stops button:before{content:'';position:absolute;left:19.500px;top:0;bottom:0;width:3px;background:var(--line)}
+#stops li:first-child button:before{top:50%}
+#stops li:last-child button:before{bottom:50%}
+#stops i{position:relative;width:12px;height:12px;margin-left:5px;border-radius:50%;background:var(--bg);border:3px solid var(--line);transition:background .2s,border-color .2s}
+#stops .r i{width:18px;height:18px;margin-left:2px}
+#stops .past i{background:var(--ink);border-color:var(--ink)}
+#stops .past:has(+.past) button:before,#stops .past:last-child button:before{background:var(--ink)}
+#stops b{font-weight:400;line-height:1.35}
+#stops .r b{font-weight:600;font-size:18px}
+#stops em{font-style:normal;font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums;white-space:nowrap}
+#foot{margin-top:28px!important;font-size:13.500px;line-height:1.5;color:var(--soft)}
+@media (max-width:1100px) and (min-width:821px){:root{--w:380px;--p:22px}h1{font-size:39px}#tline{grid-template-columns:auto 140px 1fr}}
+@media (max-width:820px){
+  body{overflow:auto;height:auto;background:var(--bg)}
+  :root{--p:18px;--tl:128px}
+  #map{position:relative;inset:auto;height:58svh;min-height:440px}
+  #load img{left:8px;top:40px;width:calc(100% - 16px);height:calc(100% - 70px)}
+  #load p{left:10px;right:10px;bottom:22px}
+  #c{touch-action:pan-y}
+  #panel{position:relative;width:auto;display:block}
+  #out{overflow:visible;padding-top:16px}
+  #top{padding-top:22px}
+  #top::after{display:none}
+  h1{font-size:41px}
+  #find{margin-top:15px}
+  #tline{left:0;padding:10px 14px 6px;grid-template-columns:auto 1fr;grid-template-rows:46px 1fr;gap:4px 12px}
+  #play{width:46px;height:46px}
+  #now{display:grid;grid-template-columns:auto 1fr;gap:0 12px;align-items:center}
+  #now b{font-size:22px;margin:0;grid-row:1/3;white-space:nowrap;max-width:48vw}
+  #now span{font-size:13.500px;line-height:1.25}
+  #prof{grid-column:1/3;height:100%}
+  #all{right:10px;top:10px;height:42px;padding:0 14px;font-size:14.500px}
+  #pins span{font-size:13px}
+  #pins .sea span{font-size:21px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<style>#allmaps{display:block;width:max-content;order:-4;position:relative;pointer-events:auto;margin:-8px 0 2px;padding:8px 0;font-size:16px;line-height:1.2;font-weight:500;letter-spacing:0;color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}</style>
+<script src="/count.js" defer></script>
+</head>
+<body>
+<div id="map"><canvas id="c" tabindex="0" aria-label="3D map of Switzerland in four colours, one for each sea that its rivers run to"></canvas><div id="pins"></div>
+<div id="load"><picture><source media="(max-width:820px)" srcset="start-phone.webp"><img src="start.webp" alt="" fetchpriority="high"></picture><p><span id="wait">The map is loading</span> <span id="much"></span><i><b id="bar"></b></i></p></div>
+<div id="drop" hidden><i></i><i></i><svg viewBox="0 0 34 44"><path d="M17 3c8 10 13 17 13 24a13 13 0 0 1-26 0C4 20 9 13 17 3z"/></svg></div>
+<button id="all" hidden></button><div id="tip" hidden></div>
+<div id="tline" hidden><button id="play" aria-label="Play"><svg class="g" viewBox="0 0 20 20"><path d="M4 1.500v17L18.500 10z"/></svg><svg class="p" viewBox="0 0 20 20"><path d="M3 2h5v16H3zM12 2h5v16h-5z"/></svg></button><div id="now"></div><div id="prof"><canvas id="line" tabindex="0" role="slider" aria-label="How far the drop has come"></canvas></div></div></div>
+<div id="panel">
+  <div id="top"><a id="allmaps" href="/">All Swiss maps</a><h1>Where does your rain go?</h1>
+  <form id="find" role="search" autocomplete="off"><input id="q" type="text" placeholder="Your address, village or mountain" aria-label="Your address, village or mountain" role="combobox" aria-expanded="false" aria-controls="sug" enterkeyhint="search" spellcheck="false"><button id="x" type="button" aria-label="Clear" hidden><svg viewBox="0 0 17 17" fill="none"><path d="M2 2l13 13M15 2L2 15"/></svg></button><ul id="sug" role="listbox" hidden></ul></form></div>
+  <div id="out" aria-live="polite"><p>Tap anywhere on the map and a raindrop falls there. Follow it down the mountain, through rivers, lakes and towns, until it reaches the sea.</p><h2>Of 100 raindrops that fall on Switzerland</h2><ul class="seas"><li><button data-s="0" aria-pressed="false" style="--c:#2b50ea;--t:#fff;height:118px"><b>68</b><span><strong>North Sea</strong><span>Through the Rhine</span></span></button></li><li><button data-s="1" aria-pressed="false" style="--c:#e2402b;--t:#fff;height:78px"><b>18</b><span><strong>Mediterranean Sea</strong><span>Through the Rhône</span></span></button></li><li><button data-s="2" aria-pressed="false" style="--c:#f0a000;--t:#1c1402;height:70px"><b>10</b><span><strong>Adriatic Sea</strong><span>Mostly through the Po</span></span></button></li><li><button data-s="3" aria-pressed="false" style="--c:#2c2836;--t:#fff;height:62px"><b>4</b><span><strong>Black Sea</strong><span>Through the Inn and the Danube</span></span></button></li></ul><h3>Good places to start</h3><ul class="list"><li><button data-t="0"><b>Jungfraujoch</b><span>A mountain railway station right on the line. One side goes to the Mediterranean Sea, the other to the North Sea.</span></button></li><li><button data-t="1"><b>Piz Lunghin</b><span>Around this mountain the rain runs to three different seas.</span></button></li><li><button data-t="2"><b>St. Moritz</b><span>One of the longest trips of all, to the Black Sea.</span></button></li><li><button data-t="3"><b>Zermatt</b><span>Down the Valais, through Lake Geneva and past Lyon to the Mediterranean Sea.</span></button></li><li><button data-t="x"><b>Surprise me</b><span>Let a drop fall somewhere in Switzerland.</span></button></li></ul><p id="foot">The way follows the shape of the land and the official map of small valleys. In real life some of the rain never gets there. It dries up, sinks into the ground, is drunk by plants, or takes a short cut through pipes and the tunnels of power plants. Distances are rounded, and small brooks are drawn a little simpler than they are.<br>Valleys <a href="https://opendata.swiss/en/dataset/topographische-einzugsgebiete-der-schweizer-gewasser">Federal Office for the Environment</a>. Rivers, lakes, glaciers, heights, names and addresses <a href="https://www.swisstopo.admin.ch/en">swisstopo</a>. Power plants <a href="https://opendata.swiss/en/dataset/statistik-der-wasserkraftanlagen-wasta">Swiss Federal Office of Energy</a>. Rivers outside Switzerland <a href="https://www.hydrosheds.org/products/hydrorivers">HydroRIVERS</a>, land and towns <a href="https://www.naturalearthdata.com">Natural Earth</a>, heights in Europe <a href="https://www.ncei.noaa.gov/products/etopo-global-relief-model">NOAA ETOPO1</a>.</p></div>
+  <script>if(location.hash.length>1)document.getElementById('out').innerHTML='<p>Your place opens as soon as the map is here.</p>'</script>
+</div>
+<script type="module" src="app.js?my4edprg"></script>
+</body>
+</html>

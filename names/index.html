@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Where does your name live? Swiss surnames on a map</title>
+<meta name="description" content="Type a surname and see where in Switzerland it lives. A 3D map of 207,962 surnames in every commune, with the most typical name of each place.">
+<meta name="packed" content="yes">
+<link rel="canonical" href="https://swissmaps.org/names/">
+<meta property="og:site_name" content="Swiss Maps">
+<meta property="og:title" content="Where does your name live?">
+<meta property="og:description" content="Type a surname and see where in Switzerland it lives. A 3D map of 207,962 surnames in every commune, with the most typical name of each place.">
+<meta property="og:image" content="https://swissmaps.org/names/share.jpg">
+<meta property="og:url" content="https://swissmaps.org/names/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23d8232a'/%3E%3Cpath d='M8 24V8h3.600l8.800 10.500V8H24v16h-3.600L11.600 13.500V24z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preload" href="geologica.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Geologica;src:url(geologica-ext.woff2) format("woff2");font-weight:300 700;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F}
+@font-face{font-family:Geologica;src:url(geologica.woff2) format("woff2");font-weight:300 700;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+2212}
+:root{--ink:#161f2b;--soft:#526072;--line:#d8e0e8;--lift:#edf2f6;--red:#c9141d;--w:432px;--p:28px}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0;background:#fff;color:var(--ink);font:400 16px/1.45 Geologica,"Helvetica Neue",Arial,sans-serif;font-feature-settings:"tnum";-webkit-font-smoothing:antialiased}
+body{overflow:hidden}
+button,input{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;text-align:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:6px}
+#map{position:fixed;inset:0;overflow:hidden;background:#dce5ed}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline:0}
+canvas.drag{cursor:grabbing}
+canvas.hit{cursor:pointer}
+#pins{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#pins>*{position:absolute;left:0;top:0;will-change:transform}
+.pin span{position:absolute;left:0;bottom:7px;transform:translateX(-50%);white-space:nowrap;font-size:14px;line-height:1.15;font-weight:500;text-align:center;text-shadow:0 0 2px #fff,0 0 5px #fff,0 0 5px #fff,0 0 9px #fff}
+.pin b{display:block;font-size:17px;font-weight:700;color:var(--red)}
+.pin.here span{bottom:14px;background:var(--ink);color:#fff;padding:7px 12px 8px;border-radius:7px;text-shadow:none;font-weight:600;font-size:16px}
+.pin.here span::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:14px;margin-left:-1px;background:var(--ink)}
+#tip{position:absolute;left:0;top:0;pointer-events:none;background:#fff;border-radius:8px;padding:8px 13px 9px;font-size:15px;line-height:1.38;white-space:nowrap;box-shadow:0 6px 24px rgba(22,31,43,.22);z-index:3}
+#tip b{display:block;font-weight:600}
+#key{position:absolute;left:calc(var(--w) + 24px);bottom:22px;font-size:14px;line-height:1.4;background:rgba(255,255,255,.95);border-radius:10px;padding:11px 16px 12px;max-width:440px}
+#key p{margin:0;text-wrap:pretty}
+#key div{display:flex;gap:16px;margin-top:3px;font-weight:600}
+#key .g{color:#161f2b}#key .f{color:#0a4696}#key .i{color:#08633c}#key .r{color:#7a2b85}
+#ramp{height:9px;border-radius:3px;margin:0 0 5px!important;width:290px;background:linear-gradient(90deg,#fbe3dc,#f0a49b 28%,#dd5b58 60%,#c3141f)}
+#key .ends{justify-content:space-between;font-weight:400;margin:0 0 8px;width:290px;gap:10px}
+#zoom{position:absolute;right:24px;bottom:22px;display:grid;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 3px 14px rgba(22,31,43,.16)}
+#zoom button{width:42px;height:42px;display:grid;place-items:center}
+#zoom button:hover{background:var(--lift)}
+#zoom button+button{border-top:1px solid var(--line)}
+#zoom svg{width:18px;height:18px;stroke:var(--ink);stroke-width:2.200;fill:none;stroke-linecap:round}
+#all{position:absolute;right:24px;top:22px;height:42px;padding:0 17px;border-radius:9px;background:#fff;font-weight:500;box-shadow:0 3px 14px rgba(22,31,43,.16)}
+#all:hover{background:var(--lift)}
+
+#panel{position:fixed;left:0;top:0;bottom:0;width:var(--w);background:#fff;display:flex;flex-direction:column;box-shadow:0 0 44px rgba(22,31,43,.17);z-index:2}
+#top{padding:28px var(--p) 0;position:relative;z-index:2}
+h1{margin:0;font-size:41px;font-weight:600;line-height:1.04;letter-spacing:-.034em;text-wrap:balance}
+#find{position:relative;margin-top:20px}
+#q{width:100%;height:56px;padding:0 48px 1px 17px;border:2px solid var(--ink);border-radius:10px;font-size:21px;font-weight:500;background:#fff}
+#q::placeholder{color:#76838f;font-weight:400}
+#q:focus{outline:3px solid rgba(201,20,29,.24);outline-offset:0;border-color:var(--red);border-radius:10px}
+#x{position:absolute;right:8px;top:8px;width:40px;height:40px;display:grid;place-items:center;border-radius:7px}
+#x:hover{background:var(--lift)}
+#x svg{width:17px;height:17px;stroke:var(--ink);stroke-width:2.200;stroke-linecap:round}
+#sug{position:absolute;left:0;right:0;top:62px;margin:0;padding:6px;list-style:none;background:#fff;border-radius:10px;box-shadow:0 12px 40px rgba(22,31,43,.26),0 0 0 1px var(--line);max-height:min(430px,60vh);overflow:auto}
+#sug li{display:flex;justify-content:space-between;gap:14px;padding:9px 12px;border-radius:7px;cursor:pointer;font-weight:500;line-height:1.35}
+#sug li span{color:var(--soft);font-weight:400;white-space:nowrap}
+#sug li[aria-selected=true]{background:var(--lift)}
+#sug li.none{display:block;font-weight:400;cursor:default;color:var(--soft);text-wrap:pretty}
+#out{flex:1;overflow:auto;overscroll-behavior:contain;padding:20px var(--p) 26px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+#out p{margin:0 0 12px;text-wrap:pretty}
+#out h2{margin:0 0 9px;font-size:31px;font-weight:600;line-height:1.12;letter-spacing:-.022em;text-wrap:balance;color:var(--red);overflow-wrap:anywhere}
+#out h2.place{color:var(--ink)}
+#out h3{margin:24px 0 4px;font-size:18px;font-weight:600;line-height:1.3}
+.soft{color:var(--soft)}
+.list{list-style:none;margin:0 -10px;padding:0}
+.list button{display:grid;grid-template-columns:1fr auto;gap:1px 14px;width:100%;padding:6px 10px 7px;border-radius:8px;align-items:baseline}
+.list button:hover,.list button:focus-visible{background:var(--lift)}
+.list b{font-weight:500}
+.list b small{font-size:14px;font-weight:400;color:var(--soft);margin-left:5px}
+.list span{white-space:nowrap}
+.list i{grid-column:1/-1;height:4px;border-radius:2px;background:var(--red);min-width:4px;margin-top:2px}
+.list.n b{font-weight:600}
+.list.n i{background:#33506f}
+.words{display:flex;flex-wrap:wrap;gap:2px 17px}
+.words button{font-weight:500;text-decoration:underline;text-decoration-color:#b5c0cc;text-underline-offset:4px;text-decoration-thickness:1.500px;padding:3px 0}
+.words button:hover{color:var(--red);text-decoration-color:currentColor}
+.act{display:block;width:100%;height:48px;margin-top:22px;border-radius:9px;background:var(--ink);color:#fff;font-weight:600;text-align:center}
+.act:hover{background:#2a3748}
+#foot{margin:28px 0 0!important;font-size:13px;line-height:1.55;color:var(--soft)}
+#foot a{color:inherit;text-underline-offset:3px}
+
+@media (max-width:820px){
+  body{overflow:auto;height:auto}
+  :root{--p:18px}
+  #map{position:relative;inset:auto;height:42svh;min-height:300px}
+  canvas{touch-action:pan-y}
+  #panel{position:relative;width:auto;box-shadow:none;display:block}
+  #out{overflow:visible;padding-top:16px}
+  #top{padding-top:18px}
+  h1{font-size:34px}
+  #find{margin-top:14px}
+  #out h2{font-size:28px}
+  #key{left:10px;right:auto;bottom:10px;padding:7px 11px 8px;font-size:13px;max-width:calc(100% - 20px)}
+  #key p.say{display:none}
+  #key div{gap:12px;margin-top:0}
+  #ramp,#key .ends{width:220px}
+  #key .ends{margin-bottom:0}
+  #zoom{display:none}
+  #all{right:10px;top:10px;height:38px}
+  .pin span{font-size:12.500px}
+  .pin b{font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<style>
+#load{position:absolute;inset:0;z-index:9;background:linear-gradient(#e7eef4,#e5ecf2,#e0e8f0,#d9e3ec,#d3dfe9,#cedbe6,#ccd9e5);color:#14202e;transition:opacity .45s}
+#load.gone{opacity:0;pointer-events:none}
+#load img{position:absolute;object-fit:contain}
+#load img{left:calc(var(--w) + 19px);top:calc(-136.6px + 34.74vh);width:calc(100% - var(--w) - 39px);height:calc(100% - (-136.6px + 34.74vh) - (-101.6px + 34.74vh))}
+#load p{position:absolute;left:calc(var(--w) + 20px);right:20px;bottom:34px;margin:0;text-align:center;font-size:17px;font-weight:500;line-height:1.4}
+#load .n{font-variant-numeric:tabular-nums}
+#load i{display:block;position:relative;width:260px;max-width:80%;height:6px;margin:10px auto 0;border-radius:3px;overflow:hidden}
+#load i:before{content:'';position:absolute;inset:0;background:#14202e;opacity:.25}
+#load .b{display:block;position:relative;width:3%;height:100%;border-radius:3px;background:#14202e;transition:width .3s}
+@media (max-width:820px){#load{background:linear-gradient(#e7eef4,#e5ecf2,#e0e8f0,#d9e3ec,#d3dfe9,#cedbe6,#ccd9e5)}
+#load img{left:calc(0px + 0px);top:calc(46px);width:calc(100% - 0px - 0px);height:calc(100% - (46px) - (78px))}
+#load p{left:10px;right:10px;bottom:22px}}
+@media (prefers-reduced-motion:reduce){#load,#load .b{transition:none}}
+</style>
+<style>#allmaps{display:block;width:max-content;order:-4;position:relative;pointer-events:auto;margin:-8px 0 2px;padding:8px 0;font-size:16px;line-height:1.2;font-weight:500;letter-spacing:0;color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}</style>
+<script src="/count.js" defer></script>
+</head>
+<body>
+<div id="map"><canvas id="c" tabindex="0" aria-label="3D map of Switzerland written with the most typical surname of each area"></canvas><div id="pins"></div><div id="tip" hidden></div>
+<button id="all" hidden>Whole country</button>
+<div id="key"></div>
+<div id="zoom"><button id="in" aria-label="Closer"><svg viewBox="0 0 18 18"><path d="M9 2.500v13M2.500 9h13"/></svg></button><button id="ou" aria-label="Further away"><svg viewBox="0 0 18 18"><path d="M2.500 9h13"/></svg></button></div><div id="load"><picture><source media="(max-width:820px)" srcset="start-phone.webp"><img src="start.webp" alt="" fetchpriority="high"></picture><p role="status"><span class="w">The map is loading</span> <span class="n"></span><i><b class="b"></b></i></p></div></div>
+<div id="panel">
+  <div id="top"><a id="allmaps" href="/">All Swiss maps</a><h1>Where does your name live?</h1>
+    <form id="find" role="search"><input id="q" type="text" placeholder="Type a surname" aria-label="Surname or place" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="sug"><button id="x" type="button" aria-label="Clear" hidden><svg viewBox="0 0 17 17"><path d="M2.500 2.500l12 12M14.500 2.500l-12 12"/></svg></button><ul id="sug" role="listbox" hidden></ul></form></div>
+  <div id="out" aria-live="polite"><p>Every surname on the map is the one most typical of its area. Type yours to see where it lives, or pick one on the map.</p><h3>Names found mostly in one canton</h3><ul class="list"><li><button data-n="Debons"><b>Debons</b><span class="soft">90% live in Valais</span></button></li><li><button data-n="Inniger"><b>Inniger</b><span class="soft">87% live in Bern</span></button></li><li><button data-n="Julmy"><b>Julmy</b><span class="soft">81% live in Fribourg</span></button></li><li><button data-n="Jaton"><b>Jaton</b><span class="soft">80% live in Vaud</span></button></li><li><button data-n="Camponovo"><b>Camponovo</b><span class="soft">74% live in Ticino</span></button></li><li><button data-n="Hiltebrand"><b>Hiltebrand</b><span class="soft">71% live in Zürich</span></button></li><li><button data-n="Loher"><b>Loher</b><span class="soft">67% live in St. Gallen</span></button></li></ul><h3>The most common names</h3><ul class="list"><li><button data-n="Müller"><b>Müller</b><span class="soft" data-t="Müller">52,889 people</span></button></li><li><button data-n="Meier"><b>Meier</b><span class="soft" data-t="Meier">32,441 people</span></button></li><li><button data-n="Schmid"><b>Schmid</b><span class="soft" data-t="Schmid">30,219 people</span></button></li><li><button data-n="Keller"><b>Keller</b><span class="soft" data-t="Keller">23,025 people</span></button></li><li><button data-n="Weber"><b>Weber</b><span class="soft" data-t="Weber">20,065 people</span></button></li><li><button data-n="Schneider"><b>Schneider</b><span class="soft" data-t="Schneider">18,936 people</span></button></li><li><button data-n="Huber"><b>Huber</b><span class="soft" data-t="Huber">17,941 people</span></button></li><li><button data-n="da Silva"><b>da Silva</b><span class="soft" data-t="da Silva">17,362 people</span></button></li><li><button data-n="Meyer"><b>Meyer</b><span class="soft" data-t="Meyer">17,305 people</span></button></li><li><button data-n="Steiner"><b>Steiner</b><span class="soft" data-t="Steiner">17,169 people</span></button></li></ul><p id="foot">The numbers count everyone who lived in Switzerland on 31 December 2024. A name is included when at least 3 people in a canton have it. The most typical name is the one that is much more frequent there than in the rest of the country.<br>Data <a href="https://www.bfs.admin.ch/bfs/en/home/statistics/population/births-deaths/names-switzerland.html">Federal Statistical Office</a>. Land and borders <a href="https://www.swisstopo.admin.ch/en">swisstopo</a>.</p><script>if(location.hash.length>1)document.currentScript.parentNode.innerHTML="<p>Your name opens as soon as the map is here.</p>"</script></div>
+</div>
+<script>(() => {
+  const L = document.getElementById('load'), $ = s => L.querySelector(s), ALL = 4813190 || 4e6, F = window.fetch, val = {}; let got = 0, on = true, typed = null, hit = null;
+  const say = t => { $('.w').textContent = t }, key = b => b.id ? '#' + b.id : b.textContent.replace(/\s+/g, ' ').trim();
+  const add = window.mapBytes = n => { got += n; if (on) { const p = Math.min(99, Math.round(got / ALL * 100)) + '%'; $('.b').style.width = p; $('.n').textContent = p } };
+  window.fetch = async (u, o) => { if (!on) return F(u, o); let r; for (let k = 0; ; k++) try { r = await F(u, o); break } catch (e) { if (k > 2 || o) throw e; await new Promise(r => setTimeout(r, 500 * (k + 1))) } if (!r.ok || !r.body || !on) return r; return new Response(r.body.pipeThrough(new TransformStream({ transform(c, k) { add(c.byteLength); k.enqueue(c) } })), { status: r.status, headers: r.headers }) };
+  const inp = e => { if (on && e.target.id) typed = { id: e.target.id, v: e.target.value } }, sub = e => { if (on) { e.preventDefault(); e.stopPropagation(); say('The map is loading, then you can go on') } }, clk = e => { if (!on || !e.isTrusted) return; const b = e.target.closest('button'); if (!b || L.contains(b)) return; e.preventDefault(); e.stopPropagation(); hit = key(b); say('The map is loading, then this opens') };
+  addEventListener('input', inp, true); addEventListener('submit', sub, true); addEventListener('click', clk, true);
+  const end = () => { if (!on) return; on = false; window.fetch = F; removeEventListener('input', inp, true); removeEventListener('submit', sub, true); removeEventListener('click', clk, true); $('.b').style.width = '100%';
+    requestAnimationFrame(() => requestAnimationFrame(() => { L.classList.add('gone'); setTimeout(() => L.remove(), 600); if (typed?.v) { const e = document.getElementById(typed.id); if (e) { e.focus({ preventScroll: true }); e.value = typed.v; e.dispatchEvent(new Event('input', { bubbles: true })) } } else if (hit) [...document.querySelectorAll('button')].find(b => key(b) === hit)?.click() })) };
+  for (const k of ['ready', 'loaded']) Object.defineProperty(window, k, { configurable: true, get: () => val[k], set(v) { val[k] = v; if (v) end() } });
+  window.noMap = () => { if (on) { say('The map could not load. Reload the page to try again.'); $('.n').textContent = ''; $('i').remove() } };
+})();</script>
+<script type="module" src="app.js?my4isuhr"></script>
+</body>
+</html>
