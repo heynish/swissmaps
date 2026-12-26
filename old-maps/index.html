@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Old maps of Switzerland, what did your street look like 100 years ago?</title>
+<meta name="description" content="Old maps and aerial photos of Switzerland in 3D. Type your address and compare your street in 1880, 1931 or 1960 with today.">
+<meta name="theme-color" content="#fdfdfb">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b4c4b5'/%3E%3Ccircle cx='16' cy='16' r='11' fill='%23fff'/%3E%3Cpath d='M16 7a9 9 0 0 1 0 18z' fill='%23335b3d'/%3E%3Cpath d='M15 3h2v26h-2z' fill='%23d3131b'/%3E%3C/svg%3E">
+<meta name="packed" content="yes">
+<link rel="alternate" hreflang="en" href="https://swissmaps.org/old-maps/">
+<link rel="alternate" hreflang="de" href="https://swissmaps.org/de/alte-karten/">
+<link rel="alternate" hreflang="x-default" href="https://swissmaps.org/old-maps/">
+<link rel="canonical" href="https://swissmaps.org/old-maps/">
+<meta property="og:site_name" content="Swiss Maps">
+<meta property="og:title" content="What did your street look like 100 years ago?">
+<meta property="og:description" content="Old maps and photos from the air, in 3D. Type your address and pull the red handle between then and today.">
+<meta property="og:image" content="https://swissmaps.org/old-maps/share.jpg">
+<meta property="og:url" content="https://swissmaps.org/old-maps/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="old-b.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Franklin;src:url(franklin.woff2) format('woff2');font-weight:400 700;font-display:swap}
+@font-face{font-family:Franklin;src:url(franklin-ext.woff2) format('woff2');font-weight:400 700;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F}
+@font-face{font-family:Old;src:url(old-b.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:Old;src:url(old-b-ext.woff2) format('woff2');font-weight:700;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F}
+:root{--bg:#fdfdfb;--ink:#1b2420;--soft:#525e57;--line:#c9d2ca;--hit:#e9efe9;--sage:#b4c4b5;--red:#d3131b;--p:30px;--w:430px;--tl:158px}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font:400 16.500px/1.47 Franklin,system-ui,sans-serif;color:var(--ink);background:var(--sage);overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+a{color:inherit;text-underline-offset:3px}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+#map{position:absolute;left:var(--w);right:0;top:0;bottom:0;overflow:hidden;background:linear-gradient(#c6d3c6,#a6b8a8);touch-action:none;user-select:none;-webkit-user-select:none}
+#c{display:block;width:100%;height:100%;touch-action:none;cursor:grab;outline-offset:-3px}
+#c.drag{cursor:grabbing}
+#cut{position:absolute;top:0;bottom:var(--tl);left:50%;width:0;z-index:4;pointer-events:none}
+#cut:before{content:"";position:absolute;top:22px;bottom:14px;left:-1.500px;width:3px;background:#fff;box-shadow:0 0 0 1px rgba(27,36,32,.28)}
+#grip{position:absolute;left:-26px;bottom:24px;width:52px;height:52px;border-radius:50%;background:var(--red);cursor:ew-resize;touch-action:none;pointer-events:auto;display:grid;place-items:center;box-shadow:0 2px 12px rgba(27,36,32,.35)}
+#grip svg{width:28px;height:28px;stroke:#fff;stroke-width:2.600;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#then,#today{position:absolute;top:20px;white-space:nowrap;pointer-events:none}
+#then{right:20px;text-align:right}
+#today{left:20px}
+#cut b{display:block;font:700 58px/.95 Old,serif;letter-spacing:-.015em}
+#cut span{display:block;font-size:15px;font-weight:500;margin-top:5px}
+#home{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;z-index:3}
+#home svg{position:absolute;left:-13px;top:-34px;width:26px;height:36px;filter:drop-shadow(0 1px 3px rgba(0,0,0,.4))}
+#zoom{position:absolute;right:18px;top:20px;display:grid;border-radius:8px;overflow:hidden;background:var(--bg);box-shadow:0 1px 5px rgba(27,36,32,.2);z-index:3}
+#zoom button{width:44px;height:44px;display:grid;place-items:center}
+#zoom button+button{border-top:1px solid var(--line)}
+#zoom button:hover{background:var(--hit)}
+#zoom button:disabled{color:#a9b3ab;cursor:default}
+#zoom svg{width:18px;height:18px;stroke:currentColor;stroke-width:2.200;fill:none;stroke-linecap:round}
+#scale{position:absolute;right:18px;bottom:calc(var(--tl) + 14px);font-size:14px;font-weight:500;text-align:right;pointer-events:none}
+#scale i{display:block;height:7px;border:1.500px solid var(--ink);margin-top:4px;background:linear-gradient(90deg,var(--ink) 25%,#fff 25% 50%,var(--ink) 50% 75%,#fff 75%)}
+#wait{position:absolute;left:18px;bottom:calc(var(--tl) + 14px);font-size:15px;font-weight:500;background:var(--bg);padding:7px 12px;border-radius:7px;z-index:3}
+#tline{position:absolute;left:0;right:0;bottom:0;height:var(--tl);background:var(--bg);display:grid;grid-template-columns:auto 1fr;gap:0 24px;align-items:center;padding:12px 30px 10px 24px;z-index:4}
+#play{width:58px;height:58px;border-radius:50%;background:var(--red);display:grid;place-items:center}
+#play:hover{background:#b30d14}
+#play svg{width:22px;height:22px;fill:#fff}#play .g{margin-left:4px}#play .p{display:none}#play.on .p{display:block}#play.on .g{display:none}
+#rows{display:grid;grid-template-columns:auto 1fr;gap:0 16px;align-items:center;min-width:0}
+#rows>span{font-size:15px;font-weight:500;line-height:1.2;max-width:104px}
+.row{position:relative;height:46px;cursor:pointer;touch-action:pan-y}
+.row:before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:var(--line)}
+.row button{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--ink);border:2px solid var(--bg)}
+.row button.on{width:24px;height:24px;margin:-12px 0 0 -12px;background:var(--red);border-width:3px;box-shadow:0 0 0 2px var(--red);z-index:2}
+.row button:hover:not(.on){background:var(--red)}
+.row em{position:absolute;bottom:calc(50% + 11px);transform:translateX(-50%);font:600 13.500px/1 Franklin,sans-serif;font-style:normal;background:var(--ink);color:#fff;padding:4px 7px;border-radius:4px;pointer-events:none;z-index:3}
+#rows s{text-decoration:none}
+#axis{grid-column:2;position:relative;height:20px;font-size:13.500px;color:var(--soft);font-variant-numeric:tabular-nums}
+#axis i{position:absolute;transform:translateX(-50%);font-style:normal;top:1px}
+#panel{position:absolute;left:0;top:0;bottom:0;width:var(--w);background:var(--bg);display:flex;flex-direction:column;z-index:5}
+#top{padding:26px var(--p) 0;position:relative;z-index:3}
+h1{font:700 41px/1.02 Old,serif;letter-spacing:-.018em;margin:0 0 18px;text-wrap:balance}
+#find{position:relative;display:flex}
+#q{width:100%;height:54px;border:2px solid var(--ink);border-radius:8px;background:#fff;font:400 17.500px/1 Franklin,sans-serif;color:var(--ink);padding:0 92px 0 16px}
+#q::placeholder{color:#5f6b64;opacity:1}
+#q:focus{outline:3px solid var(--red);outline-offset:0;border-color:var(--ink)}
+#find>button{position:absolute;top:5px;width:44px;height:44px;border-radius:6px;display:grid;place-items:center}
+#find>button:hover{background:var(--hit)}
+#me{right:5px}#x{right:47px}
+#find svg{width:19px;height:19px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round}
+#sug{position:absolute;left:0;right:0;top:60px;margin:0;padding:6px;list-style:none;background:#fff;border-radius:8px;box-shadow:0 14px 44px rgba(20,34,26,.3);max-height:min(430px,60vh);overflow:auto;z-index:9}
+#sug li{display:flex;justify-content:space-between;gap:14px;padding:10px 12px;border-radius:6px;cursor:pointer;line-height:1.3}
+#sug li span{color:var(--soft);font-size:15px;white-space:nowrap}
+#sug li[aria-selected=true],#sug li:not(.none):hover{background:var(--hit)}
+#sug .none{cursor:default}
+#out{flex:1;overflow:auto;overscroll-behavior:contain;padding:18px var(--p) 28px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+#out p{margin:0 0 12px}
+#out p.first{margin-bottom:22px}
+h2{font:700 29px/1.1 Old,serif;letter-spacing:-.012em;margin:2px 0 9px;text-wrap:balance}
+h3{font-size:17.500px;font-weight:600;line-height:1.25;margin:24px 0 4px}
+.go{list-style:none;margin:8px 0 22px;padding:0}
+.go button{display:block;width:calc(100% + 24px);margin:0 -12px;text-align:left;padding:9px 12px;border-radius:7px}
+.go button:hover{background:var(--hit)}
+.go b{display:block;font-weight:600}
+.go span{display:block;color:var(--soft);font-size:15.500px;line-height:1.36}
+#people{display:flex;align-items:flex-end;gap:3px;height:128px;margin:12px 0 6px;border-bottom:2px solid var(--ink)}
+#people i{flex:1;background:#8ea593;min-height:2px;position:relative}
+#people i.on{background:var(--red)}
+#people i b{position:absolute;left:50%;transform:translateX(-50%);font:600 13.500px/1 Franklin,sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+#people i:first-child b{left:0;transform:none}#people i:last-child b{left:auto;right:0;transform:none}
+#pax{display:flex;justify-content:space-between;font-size:14px;color:var(--soft);margin-bottom:14px}
+#save{display:inline-flex;align-items:center;gap:9px;height:46px;padding:0 18px;border-radius:8px;background:var(--ink);color:#fff;font-weight:600;margin:6px 0 10px}
+#save:hover{background:#33403a}
+#save svg{width:18px;height:18px;stroke:#fff;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#foot{font-size:14px;line-height:1.5;color:var(--soft);margin-top:20px!important}
+@media (max-width:1100px) and (min-width:821px){:root{--w:370px;--p:22px}h1{font-size:34px}#cut b{font-size:46px}}
+@media (max-width:820px){
+  :root{--p:18px;--tl:142px}
+  body{overflow:auto;height:auto;background:var(--bg)}
+  #map{position:relative;left:0;height:min(68vh,600px);height:min(68svh,600px)}
+  #panel{position:static;width:auto}
+  #top{padding-top:20px}
+  h1{font-size:35px}
+  #out{overflow:visible;padding-top:16px}
+  #sug{max-height:46vh}
+  #cut b{font-size:40px}#cut span{font-size:14px;margin-top:3px}
+  #then{right:12px;top:12px}#today{left:12px;top:12px}
+  #zoom{right:10px;top:auto;bottom:calc(var(--tl) + 12px)}
+  #grip{bottom:16px}
+  #scale{right:auto;left:14px}#wait{left:50%;transform:translateX(-50%);bottom:calc(var(--tl) + 10px)}
+  #tline{padding:8px 18px 6px 12px;gap:0 12px}
+  #play{width:50px;height:50px}
+  #rows{gap:0 10px}#rows>span{font-size:14px;max-width:none}#rows s{display:none}
+  .row{height:44px}.row button{width:11px;height:11px;margin:-5.500px 0 0 -5.500px;border-width:1.500px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<style>
+#load{position:absolute;inset:0;z-index:9;background:linear-gradient(#c6d3c6,#a6b8a8);color:#14202e;transition:opacity .45s}
+#load.gone{opacity:0;pointer-events:none}
+#load img{position:absolute;object-fit:contain}
+#load img{left:calc(0px + 84px);top:calc(89.1px + 2.11vh);width:calc(100% - 0px - 130px);height:calc(100% - (89.1px + 2.11vh) - (212.1px + -11.23vh))}
+#load p{position:absolute;left:calc(0px + 20px);right:20px;bottom:176px;margin:0;text-align:center;font-size:17px;font-weight:500;line-height:1.4}
+#load .n{font-variant-numeric:tabular-nums}
+#load i{display:block;position:relative;width:260px;max-width:80%;height:6px;margin:10px auto 0;border-radius:3px;overflow:hidden}
+#load i:before{content:'';position:absolute;inset:0;background:#14202e;opacity:.25}
+#load .b{display:block;position:relative;width:3%;height:100%;border-radius:3px;background:#14202e;transition:width .3s}
+@media (max-width:820px){#load{background:linear-gradient(#c6d3c6,#a6b8a8)}
+#load img{left:calc(0px + 0px);top:calc(96px);width:calc(100% - 0px - 0px);height:calc(100% - (96px) - (138px))}
+#load p{left:10px;right:10px;bottom:154px}}
+@media (prefers-reduced-motion:reduce){#load,#load .b{transition:none}}
+#load{z-index:3}
+</style>
+<style>#allmaps{display:flex;flex-wrap:wrap;gap:0 20px;order:-4;position:relative;pointer-events:auto;margin:-8px 0 2px;padding:0;font-size:16px;line-height:1.2;font-weight:500;letter-spacing:0;color:inherit}#allmaps a{display:block;padding:8px 0;color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}</style>
+<script src="/count.js" defer></script>
+</head>
+<body>
+<div id="map"><canvas id="c" tabindex="0" aria-label="A round piece of Switzerland in 3D, on the left as it was, on the right as it is today"></canvas>
+<div id="home" hidden><svg viewBox="0 0 26 36"><path d="M13 35C9 27 2 20 2 13a11 11 0 0 1 22 0c0 7-7 14-11 22z" fill="#d3131b" stroke="#fff" stroke-width="2"/><circle cx="13" cy="13" r="4.200" fill="#fff"/></svg></div>
+<div id="cut" hidden><div id="then"><b></b><span></span></div><div id="today"><b>Today</b><span>Photo from the air</span></div><div id="grip" role="slider" tabindex="0" aria-label="Move the line between then and today" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><svg viewBox="0 0 28 28"><path d="M10 8l-6 6 6 6M18 8l6 6-6 6"/></svg></div></div>
+<div id="zoom"><button id="in" aria-label="Closer"><svg viewBox="0 0 18 18"><path d="M9 2v14M2 9h14"/></svg></button><button id="wide" aria-label="Wider"><svg viewBox="0 0 18 18"><path d="M2 9h14"/></svg></button></div>
+<div id="scale" hidden><b></b><i></i></div><div id="wait" role="status" hidden>Looking for old pictures</div>
+<div id="tline"><button id="play" aria-label="Play through the years"><svg class="g" viewBox="0 0 20 20"><path d="M4 1.500v17L18.500 10z"/></svg><svg class="p" viewBox="0 0 20 20"><path d="M3 2h5v16H3zM12 2h5v16h-5z"/></svg></button>
+<div id="rows"><span>Old maps</span><div class="row" id="r-map"></div><span>Photos<s> from the air</s></span><div class="row" id="r-photo"></div><div id="axis"></div></div></div><div id="load"><picture><source media="(max-width:820px)" srcset="start-phone.webp"><img src="start.webp" alt="" fetchpriority="high"></picture><p role="status"><span class="w">The map is loading</span> <span class="n"></span><i><b class="b"></b></i></p></div></div>
+<div id="panel">
+  <div id="top"><nav id="allmaps" aria-label="Swiss Maps"><a href="/">All Swiss maps</a><a href="/about/">About</a><a href="/de/alte-karten/" lang="de" hreflang="de" onclick="this.hash=location.hash">Deutsch</a></nav><h1>What did your street look like 100 years ago?</h1>
+  <form id="find" role="search" autocomplete="off"><input id="q" type="text" placeholder="Your address or village" aria-label="Your address or village" role="combobox" aria-expanded="false" aria-controls="sug" enterkeyhint="search" spellcheck="false"><button id="x" type="button" aria-label="Clear" hidden><svg viewBox="0 0 17 17"><path d="M2 2l13 13M15 2L2 15"/></svg></button><button id="me" type="button" aria-label="Where I am now"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="5.500"/><path d="M10 1v3.500M10 15.500V19M1 10h3.500M15.500 10H19"/></svg></button><ul id="sug" role="listbox" hidden></ul></form></div>
+  <div id="out" aria-live="polite"><p class="first">Type your address and pull the red handle from side to side. On the left is an old photo from the air or an old map, on the right is today.</p><h2>Zürich Airport<br>1931 and today</h2><p>A forest and wet meadows, then runways.</p><p>1,818 people lived in the commune of Kloten in 1930. Today it is 21,759.</p><div id="people" role="img" aria-label="People in the commune at each census since 1850"><i class="" style="height:7.3px"></i><i class="" style="height:6.9px"></i><i class="" style="height:6.5px"></i><i class="" style="height:6.6px"></i><i class="" style="height:6.6px"></i><i class="" style="height:6.5px"></i><i class="" style="height:7.6px"></i><i class="" style="height:7.5px"></i><i class="on" style="height:8.7px"><b style="bottom:13px;margin-bottom:9px">1,818</b></i><i class="" style="height:9.7px"></i><i class="" style="height:16.4px"></i><i class="" style="height:40.4px"></i><i class="" style="height:78.3px"></i><i class="" style="height:75.7px"></i><i class="" style="height:77.2px"></i><i class="" style="height:82.2px"></i><i class="" style="height:104.0px"></i></div><div id="pax"><span>1850</span><span>People in the commune</span><span>Today</span></div><button id="save"><svg viewBox="0 0 18 18"><path d="M9 2v9M5 7.500L9 11.500l4-4M2.500 15.500h13"></path></svg>Save as a picture</button><h3>Good places to start</h3><ul class="go"><li><button data-t="0"><b>Zürich Airport</b><span>A forest and wet meadows, then runways.</span></button></li><li><button data-t="1"><b>Sihlsee</b><span>Farms in a valley that is a lake today.</span></button></li><li><button data-t="2"><b>Bern Bethlehem</b><span>Fields and a few farms, then whole new quarters.</span></button></li><li><button data-t="3"><b>Spreitenbach</b><span>A village of 1,000 people, then towers and a shopping centre.</span></button></li><li><button data-t="4"><b>Zürich West</b><span>Open land beside the railway, then a new part of the city.</span></button></li><li><button data-t="5"><b>Lac de la Gruyère</b><span>A river in its valley, then a long lake.</span></button></li><li><button data-t="6"><b>EPFL, Lausanne</b><span>Narrow fields near the lake, then a university.</span></button></li><li><button data-t="7"><b>Lugano</b><span>A small town by the lake, then houses up every hill.</span></button></li><li><button data-t="8"><b>Rhône Glacier</b><span>Ice far down the valley, then rock and a small lake.</span></button></li></ul><p id="foot">Old maps, photos from the air, heights and addresses <a href="https://www.swisstopo.admin.ch/en/journey-through-time-maps">© swisstopo</a>. The year of a map is the year it was published, the drawing can be some years older. The photo of 1946 was taken by the US Air Force in places. Gaps in a photo are filled with the photo of another year. People at each census <a href="https://www.bfs.admin.ch/bfs/en/home/statistics/catalogues-databases.assetdetail.241082.html">Federal Statistical Office</a>, counted in the communes of today. Age of the houses <a href="https://www.housing-stat.ch/">Federal Register of Buildings</a>. Hills are drawn up to two times steeper than they are.</p><script>if(location.hash.length>1)document.currentScript.parentNode.innerHTML="<p>Your place opens as soon as the map is here.</p>"</script></div>
+</div>
+<script>(() => {
+  const L = document.getElementById('load'), $ = s => L.querySelector(s), ALL = 2232519 || 4e6, F = window.fetch, val = {}; let got = 0, on = true, typed = null, hit = null;
+  const say = t => { $('.w').textContent = t }, key = b => b.id ? '#' + b.id : b.textContent.replace(/\s+/g, ' ').trim();
+  const add = window.mapBytes = n => { got += n; if (on) { const p = Math.min(99, Math.round(got / ALL * 100)) + '%'; $('.b').style.width = p; $('.n').textContent = p } };
+  window.fetch = async (u, o) => { if (!on) return F(u, o); let r; for (let k = 0; ; k++) try { r = await F(u, o); break } catch (e) { if (k > 2 || o) throw e; await new Promise(r => setTimeout(r, 500 * (k + 1))) } if (!r.ok || !r.body || !on) return r; return new Response(r.body.pipeThrough(new TransformStream({ transform(c, k) { add(c.byteLength); k.enqueue(c) } })), { status: r.status, headers: r.headers }) };
+  const inp = e => { if (on && e.target.id) typed = { id: e.target.id, v: e.target.value } }, sub = e => { if (on) { e.preventDefault(); e.stopPropagation(); say('The map is loading, then you can go on') } }, clk = e => { if (!on || !e.isTrusted) return; const b = e.target.closest('button'); if (!b || L.contains(b)) return; e.preventDefault(); e.stopPropagation(); hit = key(b); say('The map is loading, then this opens') };
+  addEventListener('input', inp, true); addEventListener('submit', sub, true); addEventListener('click', clk, true);
+  const end = () => { if (!on) return; on = false; window.fetch = F; removeEventListener('input', inp, true); removeEventListener('submit', sub, true); removeEventListener('click', clk, true); $('.b').style.width = '100%';
+    requestAnimationFrame(() => requestAnimationFrame(() => { L.classList.add('gone'); setTimeout(() => L.remove(), 600); if (typed?.v) { const e = document.getElementById(typed.id); if (e) { e.focus({ preventScroll: true }); e.value = typed.v; e.dispatchEvent(new Event('input', { bubbles: true })) } } else if (hit) [...document.querySelectorAll('button')].find(b => key(b) === hit)?.click() })) };
+  for (const k of ['ready', 'loaded']) Object.defineProperty(window, k, { configurable: true, get: () => val[k], set(v) { val[k] = v; if (v) end() } });
+  window.noMap = () => { if (on) { say('The map could not load. Reload the page to try again.'); $('.n').textContent = ''; $('i').remove() } };
+})();</script>
+<script type="module" src="app.js?my52ahwn"></script>
+</body>
+</html>

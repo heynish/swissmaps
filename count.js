@@ -4,7 +4,8 @@
   const tt = (en, de) => document.documentElement.lang === 'de' ? de : en;
   const ID = 'G-RKQ4CP148N', EUROPE = /^(Europe|Arctic)\/|^Atlantic\/(Azores|Madeira|Canary|Faroe|Faeroe|Reykjavik)|^Asia\/(Nicosia|Famagusta)/.test(Intl.DateTimeFormat().resolvedOptions().timeZone || 'Europe/');
   const read = () => { try { return localStorage.getItem('count') } catch { } }, counted = () => read() === 'yes' || read() !== 'no' && !EUROPE; let on = false, ask;
-  const load = () => { window['ga-disable-' + ID] = false; if (on || location.hostname !== 'swissmaps.org') return; on = true; window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments) }; gtag('js', new Date()); gtag('config', ID, { allow_google_signals: false, allow_ad_personalization_signals: false });
+  const TITLE = document.title; // the title at the start: later some maps put the typed address into it, and that must not go to Google
+  const load = () => { window['ga-disable-' + ID] = false; if (on || location.hostname !== 'swissmaps.org') return; on = true; window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments) }; gtag('js', new Date()); gtag('config', ID, { page_title: TITLE, page_location: location.origin + location.pathname + location.search, allow_google_signals: false, allow_ad_personalization_signals: false });
     const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID; document.head.append(s) };
   const choose = yes => { try { localStorage.setItem('count', yes ? 'yes' : 'no') } catch { } ask?.remove(); if (yes) return load(); window['ga-disable-' + ID] = true;
     for (const c of document.cookie.split('; ')) { const n = c.split('=')[0]; if (/^_ga/.test(n)) for (const d of ['', '; domain=' + location.hostname, '; domain=.' + location.hostname]) document.cookie = `${n}=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT${d}` } };
