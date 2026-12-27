@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>What language do they speak in Switzerland? Language map of every village</title>
+<meta name="description" content="Type any place in Switzerland and see how many people speak German, French, Italian, Romansh or English there. A map of every town and village, since 1970.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg style='mix-blend-mode:multiply'%3E%3Ccircle cx='12' cy='12' r='11' fill='%23ffd000'/%3E%3C/g%3E%3Ccircle cx='21' cy='13' r='10' fill='%232f9df4' style='mix-blend-mode:multiply'/%3E%3Ccircle cx='16' cy='21' r='10' fill='%23ff4d43' style='mix-blend-mode:multiply'/%3E%3C/svg%3E">
+<meta name="packed" content="yes">
+<meta name="live" content="https://swissmaps.org/languages/">
+<link rel="alternate" hreflang="en" href="https://swissmaps.org/languages/">
+<link rel="alternate" hreflang="de" href="https://swissmaps.org/de/sprachen/">
+<link rel="alternate" hreflang="x-default" href="https://swissmaps.org/languages/">
+<link rel="canonical" href="https://swissmaps.org/languages/">
+<meta property="og:site_name" content="Swiss Maps">
+<meta property="og:title" content="What language do they speak in Switzerland?">
+<meta property="og:description" content="Type any place and see how many people speak German, French, Italian, Romansh or English there. Every town and village since 1970, on a map you can lift apart.">
+<meta property="og:image" content="https://swissmaps.org/languages/share.jpg">
+<meta property="og:url" content="https://swissmaps.org/languages/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="gothic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="expanded.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Gothic;src:url(gothic.woff2) format('woff2');font-weight:400 700;font-stretch:75% 100%;font-display:swap}
+@font-face{font-family:Wide;src:url(expanded.woff2) format('woff2');font-display:swap}
+:root{--ink:#111;--soft:#555b61;--line:#111;--side:460px;--d:#ffd000;--f:#2f9df4;--i:#ff4d43;--r:#8f5cf0;--e:#ff86c8;--o:#7d868c}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font:400 17px/1.35 Gothic,Helvetica,Arial,sans-serif;color:var(--ink);background:#fff;overflow:hidden;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer;border-radius:0}
+input{font:inherit;color:inherit;border-radius:0}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--f);outline-offset:2px}
+[hidden]{display:none!important}
+#side{position:fixed;left:0;top:0;bottom:0;width:var(--side);padding:26px 28px 18px 32px;overflow:auto;scrollbar-width:none;background:#fff;z-index:5;display:flex;flex-direction:column}
+#side::-webkit-scrollbar{display:none}
+#map{position:fixed;left:var(--side);right:0;top:0;bottom:0;background:#fff;overflow:hidden}
+#c,#t{position:absolute;inset:0;display:block;width:100%;height:100%}
+#c{touch-action:none;cursor:grab}#c.drag{cursor:grabbing}#c.on{cursor:pointer}#t{pointer-events:none}
+h1{font-weight:700;font-size:37px;line-height:1.02;letter-spacing:-.02em;margin:0;text-wrap:balance}
+:lang(de) #rows button{grid-template-columns:118px 1fr 68px}
+h1 span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#me{position:relative;margin:2px 0 0}
+#me label{position:absolute;left:-99px;width:1px;height:1px;overflow:hidden}
+#q{width:100%;border:0;border-bottom:4px solid var(--ink);background:none;padding:0 44px 5px 0;font-weight:700;font-size:37px;line-height:1.1;letter-spacing:-.02em;height:50px;text-overflow:ellipsis;outline:0}
+#q:focus{border-color:var(--f)}
+#q::placeholder{color:#9aa1a7}
+#loc{position:absolute;right:0;top:8px;width:34px;height:34px;display:grid;place-items:center}
+#loc svg{width:24px;height:24px;fill:none;stroke:var(--ink);stroke-width:2.200}
+#loc:hover svg{stroke:var(--f)}
+#loc.on svg{animation:turn 1s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+#sug{position:absolute;left:0;right:0;top:50px;margin:0;padding:0;list-style:none;background:#fff;border:4px solid var(--ink);border-top:0;z-index:9}
+#sug li{padding:9px 12px;cursor:pointer;display:flex;justify-content:space-between;gap:12px;font-weight:600;font-size:18px;line-height:1.25}
+#sug li span{color:var(--soft);font-weight:400;flex:none}
+#sug li[aria-selected=true]{background:var(--d)}#sug li[aria-selected=true] span{color:var(--ink)}
+#sug li.none{cursor:default;font-weight:400}
+#ans{margin:16px 0 0;display:flex;flex-wrap:wrap;gap:5px;font:400 34px/1 Wide,Gothic,sans-serif;letter-spacing:-.025em}
+#ans b{font-weight:400;padding:6px 11px 9px}
+#ans.one{font-size:46px}#ans.four{font-size:26px}
+#cap{margin:16px 0 5px;font-weight:600;font-size:17px}
+#rows{display:grid}
+#rows button{display:grid;grid-template-columns:84px 1fr 72px;align-items:center;gap:10px;height:33px;border-top:1px solid #cdd2d6}
+#rows button:last-child{border-bottom:1px solid #cdd2d6}
+#rows i{display:block;height:19px;min-width:0;transition:width .45s cubic-bezier(.3,.7,.2,1)}
+#rows span{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;font-size:18px;white-space:nowrap}
+#rows span.few{font-weight:400;font-size:15px;color:var(--soft)}
+#rows button:hover,#rows button[aria-pressed=true]{background:linear-gradient(#f1f3f5,#f1f3f5)}
+#rows button[aria-pressed=true]{font-weight:700;box-shadow:inset 0 0 0 2px var(--ink)}#rows button[aria-pressed=true]>:first-child{padding-left:8px}#rows button[aria-pressed=true]>:last-child{padding-right:8px}
+#yrs{display:grid;grid-template-columns:repeat(4,1fr) 1.300fr;margin:14px 0 0}
+#yrs button{border-top:3px solid #cdd2d6;padding:6px 0 2px;font-size:17px;color:var(--soft)}
+#yrs button:hover{color:var(--ink)}
+#yrs button[aria-pressed=true]{border-color:var(--ink);color:var(--ink);font-weight:700}
+#facts{margin:12px 0 0}#facts p{margin:0 0 8px}
+#facts button,#foot button,#facts a{font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;text-decoration-color:var(--d)}
+#pick{margin:4px 0 0;display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+#pick select{font-weight:700;border-bottom:2px solid var(--ink);padding:0 20px 1px 0;max-width:270px;text-overflow:ellipsis;appearance:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23111' stroke-width='2'/%3E%3C/svg%3E") right 3px center/12px no-repeat}
+#foot{margin-top:auto;padding-top:12px;font-size:15px;color:var(--soft);display:flex;justify-content:space-between;gap:12px}
+#do{position:absolute;left:24px;bottom:24px;display:flex;gap:8px;flex-wrap:wrap;z-index:3}
+#do button,#z button{background:var(--ink);color:#fff;font-weight:600;font-size:17px;height:46px;padding:0 18px 1px 14px;display:flex;align-items:center;gap:10px;white-space:nowrap}
+#do button:hover,#z button:hover{background:#3a3f44}
+#do svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:1.800;stroke-linejoin:round;flex:none}
+#z{position:absolute;right:24px;bottom:24px;display:grid;gap:2px;z-index:3}
+#z button{width:46px;padding:0;justify-content:center;font-size:26px;line-height:1}
+#leg{position:absolute;right:24px;top:24px;margin:0;font-size:16px;background:#fff;padding:7px 12px;z-index:3;display:flex;align-items:center;gap:10px;max-width:min(420px,calc(100% - 48px));text-align:left}
+#leg i{width:22px;height:22px;flex:none}
+.wk{position:absolute;bottom:92px;z-index:3;background:#fff;padding:12px 16px 12px;width:226px;line-height:1.25}
+.wk b{display:inline-block;font:400 24px/1 Wide,Gothic,sans-serif;letter-spacing:-.02em;padding:4px 8px 7px;margin:0 0 8px}
+.wk strong{display:block;font-size:20px;line-height:1.15}
+#wa{left:24px}#wb{right:24px;text-align:right}
+#tip{position:absolute;left:0;top:0;background:var(--ink);color:#fff;font-size:15.500px;line-height:1.2;padding:6px 10px 7px;white-space:nowrap;pointer-events:none;z-index:4}
+#tip b{font-weight:700}
+dialog{border:0;padding:28px 32px 16px;width:min(660px,calc(100vw - 32px));max-height:calc(100dvh - 40px);color:var(--ink);background:#fff;font-size:17px;line-height:1.45;box-shadow:0 0 0 4px var(--ink)}
+dialog::backdrop{background:rgba(17,17,17,.4)}
+dialog h2{font-weight:700;font-size:28px;line-height:1.1;letter-spacing:-.01em;margin:0 40px 12px 0}dialog p{margin:0 0 12px}
+dialog>button{position:absolute;right:16px;top:16px;width:40px;height:40px;display:grid;place-items:center}dialog>button svg{width:18px;height:18px;stroke:var(--ink);stroke-width:2.600;fill:none}
+@media(min-width:861px) and (max-width:1180px){:root{--side:400px}#side{padding-left:24px;padding-right:22px}h1,#q{font-size:32px}}
+@media(min-width:861px) and (max-height:800px){#side{padding-top:18px;padding-bottom:12px}h1,#q{font-size:32px}#q{height:44px}#loc{top:4px}#sug{top:44px}#ans{margin-top:12px;font-size:28px}#ans.one{font-size:38px}#ans.four{font-size:23px}#cap{margin-top:11px}#rows button{height:29px}#rows i{height:16px}#yrs{margin-top:10px}#facts{margin-top:9px;font-size:16px}#facts p{margin-bottom:6px;line-height:1.3}}
+@media(min-width:861px) and (max-height:690px){#facts p:nth-child(n+3){display:none}#rows button{height:26px}}
+@media(max-width:860px){body{overflow:auto;overscroll-behavior-y:none}html,body{height:auto}#page{display:flex;flex-direction:column}#side{display:contents}#top{order:0;padding:16px 18px 10px;position:relative;z-index:6;background:#fff}#map{order:1;position:relative;left:0;height:47svh;min-height:330px;width:100%}#map.tall{height:calc(100svh - 236px);min-height:430px}#body{order:2;padding:4px 18px calc(20px + env(safe-area-inset-bottom))}h1,#q{font-size:30px}#q{height:42px;border-width:3px}#loc{top:3px}#sug{top:42px;border-width:3px;border-top:0}#ans{margin-top:12px;font-size:25px}#ans.one{font-size:34px}#ans.four{font-size:20px;gap:4px}#ans.four b{padding:5px 7px 7px}#cap{margin-top:8px}#rows button{height:38px}#rows i{height:20px}#do{left:12px;bottom:12px;right:64px;gap:6px}#do button{height:42px;font-size:15.500px;padding:0 13px 1px 10px;gap:7px}#do svg{width:21px;height:21px}#z{right:12px;bottom:12px}#z button{width:42px;height:42px}#leg{left:12px;right:auto;top:10px;padding:5px 9px;font-size:15px;max-width:calc(100% - 24px)}.wk{bottom:auto;top:10px;padding:8px 10px;width:calc(50% - 16px);font-size:15px}.wk b{font-size:17px;margin-bottom:5px}.wk strong{font-size:17px}#wa{left:12px}#wb{right:12px}#yrs button{padding:9px 0 6px}#facts button,#foot button{padding:4px 0}#pick select{max-width:100%;padding-top:4px;padding-bottom:4px}#foot{margin-top:14px}#tip{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<style>
+#load{position:absolute;inset:0;z-index:9;background:#ffffff;color:#14202e;transition:opacity .45s}
+#load.gone{opacity:0;pointer-events:none}
+#load img{position:absolute;object-fit:contain}
+#load img{left:calc(0px + 34px);top:calc(-95.1px + 24.56vh);width:calc(100% - 0px - 68px);height:calc(100% - (-95.1px + 24.56vh) - (-97.4px + 31.93vh))}
+#load p{position:absolute;left:calc(0px + 20px);right:20px;bottom:34px;margin:0;text-align:center;font-size:17px;font-weight:500;line-height:1.4}
+#load .n{font-variant-numeric:tabular-nums}
+#load i{display:block;position:relative;width:260px;max-width:80%;height:6px;margin:10px auto 0;border-radius:3px;overflow:hidden}
+#load i:before{content:'';position:absolute;inset:0;background:#14202e;opacity:.25}
+#load .b{display:block;position:relative;width:3%;height:100%;border-radius:3px;background:#14202e;transition:width .3s}
+@media (max-width:860px){#load{background:#ffffff}
+#load img{left:calc(0px + 2px);top:calc(48px);width:calc(100% - 0px - 4px);height:calc(100% - (48px) - (96px))}
+#load p{left:10px;right:10px;bottom:22px}}
+@media (prefers-reduced-motion:reduce){#load,#load .b{transition:none}}
+#load p{left:24px!important;right:auto!important;top:24px!important;bottom:auto!important}
+</style>
+<style>#allmaps{display:flex;flex-wrap:wrap;gap:0 20px;order:-4;position:relative;pointer-events:auto;margin:-8px 0 2px;padding:0;font-size:16px;line-height:1.2;font-weight:500;letter-spacing:0;color:inherit}#allmaps a{display:block;padding:8px 0;color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}</style>
+<script src="/count.js" defer></script>
+</head>
+<body>
+<div id="page">
+<main id="side">
+<div id="top">
+<nav id="allmaps" aria-label="Swiss Maps"><a href="/">All Swiss maps</a><a href="/about/">About</a><a href="/de/sprachen/" lang="de" hreflang="de" onclick="this.hash=location.hash">Deutsch</a></nav><h1>What language do they speak in <span>Switzerland?</span></h1>
+<form id="me" autocomplete="off"><label for="q">Town or village</label><input id="q" role="combobox" aria-expanded="false" aria-controls="sug" aria-autocomplete="list" value="Switzerland" placeholder="Town or village" spellcheck="false" enterkeyhint="search"><button type="button" id="loc" aria-label="Use my location"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="5.500"/><path d="M10 0v4.500M10 15.500V20M0 10h4.500M15.500 10H20"/></svg></button><ul id="sug" role="listbox" hidden></ul></form>
+<script>try{const h=Object.fromEntries(location.hash.slice(1).split("&").map(p=>p.split("=")));if(h.in)document.getElementById("q").value=decodeURIComponent(h.in)}catch{}</script>
+<div id="ans" class="four" aria-live="polite"><b style="background:#ffd000">German</b><b style="background:#2f9df4">French</b><b style="background:#ff4d43">Italian</b><b style="background:#8f5cf0">Romansh</b></div>
+<script>if(/in=/.test(location.hash))document.getElementById("ans").innerHTML="&nbsp;"</script>
+</div>
+<div id="body">
+<script>if(/in=|y=/.test(location.hash))document.getElementById("body").style.visibility="hidden"</script>
+<p id="cap">Of 100 people in Switzerland, 2022 to 2024</p>
+<div id="rows" role="group" aria-label="Languages"><button data-k="0"><b style="font-weight:600">German</b><i style="background:#ffd000;width:61.44%"></i><span>61</span></button><button data-k="1"><b style="font-weight:600">French</b><i style="background:#2f9df4;width:22.65%"></i><span>23</span></button><button data-k="2"><b style="font-weight:600">Italian</b><i style="background:#ff4d43;width:7.78%"></i><span>8</span></button><button data-k="3"><b style="font-weight:600">Romansh</b><i style="background:#8f5cf0;width:0.45%"></i><span class="few">under 1</span></button><button data-k="4"><b style="font-weight:600">English</b><i style="background:#ff86c8;width:6.35%"></i><span>6</span></button><button data-k="5"><b style="font-weight:600">Others</b><i style="background:#7d868c;width:20.05%"></i><span>20</span></button></div>
+<div id="yrs" role="group" aria-label="Year"><button data-y="0" aria-pressed="false">1970</button><button data-y="1" aria-pressed="false">1980</button><button data-y="2" aria-pressed="false">1990</button><button data-y="3" aria-pressed="false">2000</button><button data-y="4" aria-pressed="true">Today</button></div>
+<div id="facts"><p>People could name up to three languages, so this adds up to more than 100.</p><p>39,000 people speak Romansh, 555,000 have English as a main language.</p><p>44 of 100 people use English at least once a week.</p><script>if(location.hash.length>1)document.currentScript.parentNode.innerHTML="<p>The numbers come as soon as the map is here.</p>"</script></div>
+<div id="pick"><label for="more">Show me</label><select id="more"><option value="">another language</option></select></div>
+<div id="foot"><button id="ask">Where the numbers come from</button><span>BFS, © swisstopo</span></div>
+</div>
+</main>
+<div id="map"><canvas id="c" tabindex="0" role="img" aria-label="Map of Switzerland with the languages people speak in every town and village. Move it with the arrow keys, plus and minus zoom."></canvas><canvas id="t" aria-hidden="true"></canvas><div id="tip" aria-hidden="true" hidden></div><div id="load"><picture><source media="(max-width:860px)" srcset="start-phone.webp"><img src="start.webp" alt="" fetchpriority="high"></picture><p role="status"><span class="w">The map is loading</span> <span class="n"></span><i><b class="b"></b></i></p></div><script>{const G={"d":{"w":[861,1024,1180,1181,1280,1366,1440,1680,1920,2560],"h":[600,660,720,768,800,801,900,1080,1440],"v":[[16,141,429,275],[22,93,581,372],[45,58,690,442],[25,64,671,430],[65,58,690,442],[108,58,690,442],[145,58,690,442],[265,58,690,442],[385,58,690,442],[705,58,690,442],[16,169,429,275],[22,121,581,372],[27,74,726,465],[25,92,671,430],[28,62,763,489],[62,56,782,501],[99,56,782,501],[219,56,782,501],[339,56,782,501],[659,56,782,501],[16,197,429,275],[22,149,581,372],[27,102,726,465],[25,120,671,430],[28,90,763,489],[31,64,843,540],[53,54,874,560],[173,54,874,560],[293,54,874,560],[613,54,874,560],[16,220,429,275],[22,171,581,372],[27,124,726,465],[25,142,671,430],[28,112,763,489],[31,87,843,540],[34,65,912,584],[136,53,948,607],[256,53,948,607],[576,53,948,607],[16,234,429,275],[22,186,581,372],[27,139,726,465],[25,157,671,430],[28,127,763,489],[31,102,843,540],[34,80,912,584],[111,52,997,639],[231,52,997,639],[551,52,997,639],[16,235,429,275],[22,186,581,372],[27,140,726,465],[25,157,671,430],[28,128,763,489],[31,102,843,540],[34,80,912,584],[111,52,999,640],[231,52,999,640],[551,52,999,640],[16,281,429,275],[22,232,581,372],[27,186,726,465],[25,203,671,430],[28,174,763,489],[31,148,843,540],[34,126,912,584],[42,54,1135,727],[155,49,1151,737],[475,49,1151,737],[16,365,429,275],[22,316,581,372],[27,269,726,465],[25,287,671,430],[28,257,763,489],[31,232,843,540],[34,210,912,584],[42,138,1135,727],[51,66,1359,870],[337,45,1427,914],[16,532,429,275],[22,483,581,372],[27,437,726,465],[25,454,671,430],[28,425,763,489],[31,399,843,540],[34,377,912,584],[42,305,1135,727],[51,234,1359,870],[73,43,1954,1251]]},"p":{"w":[320,360,390,430,600,768,860],"h":[568,667,780,844,932,1100],"v":[[2,41,317,207],[2,28,356,233],[2,19,386,253],[21,18,388,254],[106,18,388,254],[190,18,388,254],[236,18,388,254],[2,41,317,207],[2,28,356,233],[2,19,386,253],[21,18,388,254],[106,18,388,254],[190,18,388,254],[236,18,388,254],[2,57,317,207],[2,44,356,233],[2,35,386,253],[2,22,426,279],[77,15,446,292],[161,15,446,292],[207,15,446,292],[2,71,317,207],[2,58,356,233],[2,48,386,253],[2,35,426,279],[53,13,493,323],[137,13,493,323],[183,13,493,323],[2,89,317,207],[2,76,356,233],[2,66,386,253],[2,53,426,279],[21,10,558,365],[105,10,558,365],[151,10,558,365],[2,124,317,207],[2,111,356,233],[2,101,386,253],[2,88,426,279],[3,33,594,389],[43,4,683,447],[89,4,683,447]]}},m=document.querySelector('#load img'),g=innerWidth>860?G.d:G.p,f=(L,v)=>{let i=0;while(i<L.length-2&&v>L[i+1])i++;return[i,Math.max(0,Math.min(1,(v-L[i])/(L[i+1]-L[i])))]},[i,a]=f(g.w,innerWidth),[j,b]=f(g.h,innerHeight),n=g.w.length,at=k=>{const q=(y,x)=>g.v[y*n+x][k];return(q(j,i)*(1-a)+q(j,i+1)*a)*(1-b)+(q(j+1,i)*(1-a)+q(j+1,i+1)*a)*b};['left','top','width','height'].forEach((s,k)=>m.style[s]=at(k)+'px');m.style.objectFit='fill'}</script>
+<p id="leg" hidden></p>
+<div class="wk" id="wa" hidden></div><div class="wk" id="wb" hidden></div>
+<div id="do"><button id="lift"><svg viewBox="0 0 24 24"><path d="M12 3l9 4.500-9 4.500-9-4.500zM3 12l9 4.500 9-4.500M3 16.500L12 21l9-4.500"/></svg><span>Lift the languages apart</span></button><button id="fly"><svg viewBox="0 0 24 24"><path d="M9 2c5 4-4 6 0 10s5 6 2 10M3 7h3M4 15h3M16 6h5M17 14h4"/></svg><span>Fly along the Röstigraben</span></button></div>
+<div id="z"><button id="in" aria-label="Closer">+</button><button id="out" aria-label="Further away">−</button></div>
+</div>
+</div>
+<dialog id="how"></dialog>
+<script>(() => {
+  const L = document.getElementById('load'), $ = s => L.querySelector(s), ALL = 488238 || 4e6, F = window.fetch, val = {}; let got = 0, on = true, typed = null, hit = null;
+  const say = t => { $('.w').textContent = t }, key = b => b.id ? '#' + b.id : b.textContent.replace(/\s+/g, ' ').trim();
+  const add = window.mapBytes = n => { got += n; if (on) { const p = Math.min(99, Math.round(got / ALL * 100)) + '%'; $('.b').style.width = p; $('.n').textContent = p } };
+  window.fetch = async (u, o) => { if (!on) return F(u, o); let r; for (let k = 0; ; k++) try { r = await F(u, o); break } catch (e) { if (k > 2 || o) throw e; await new Promise(r => setTimeout(r, 500 * (k + 1))) } if (!r.ok || !r.body || !on) return r; return new Response(r.body.pipeThrough(new TransformStream({ transform(c, k) { add(c.byteLength); k.enqueue(c) } })), { status: r.status, headers: r.headers }) };
+  const inp = e => { if (on && e.target.id) typed = { id: e.target.id, v: e.target.value } }, sub = e => { if (on) { e.preventDefault(); e.stopPropagation(); say('The map is loading, then you can go on') } }, clk = e => { if (!on || !e.isTrusted) return; const b = e.target.closest('button'); if (!b || L.contains(b)) return; e.preventDefault(); e.stopPropagation(); hit = key(b); say('The map is loading, then this opens') };
+  addEventListener('input', inp, true); addEventListener('submit', sub, true); addEventListener('click', clk, true);
+  const end = () => { if (!on) return; on = false; window.fetch = F; removeEventListener('input', inp, true); removeEventListener('submit', sub, true); removeEventListener('click', clk, true); $('.b').style.width = '100%';
+    requestAnimationFrame(() => requestAnimationFrame(() => { L.classList.add('gone'); setTimeout(() => L.remove(), 600); if (typed?.v) { const e = document.getElementById(typed.id); if (e) { e.focus({ preventScroll: true }); e.value = typed.v; e.dispatchEvent(new Event('input', { bubbles: true })) } } else if (hit) [...document.querySelectorAll('button')].find(b => key(b) === hit)?.click() })) };
+  for (const k of ['ready', 'loaded']) Object.defineProperty(window, k, { configurable: true, get: () => val[k], set(v) { val[k] = v; if (v) end() } });
+  window.noMap = () => { if (on) { say('The map could not load. Reload the page to try again.'); $('.n').textContent = ''; $('i').remove() } };
+})();</script>
+<script type="module" src="app.js?my5yh1ku"></script>
+</body>
+</html>
