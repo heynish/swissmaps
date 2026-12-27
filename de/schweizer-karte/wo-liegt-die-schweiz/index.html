@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Wo liegt die Schweiz? Karte von Europa</title>
+<meta property="og:locale" content="de_CH">
+<meta name="description" content="Die Schweiz liegt mitten in Westeuropa zwischen Deutschland, Österreich, Liechtenstein, Italien und Frankreich.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23d9412f'/%3E%3Cpath d='M13 6h6v7h7v6h-7v7h-6v-7H6v-6h7z' fill='%23fff'/%3E%3C/svg%3E">
+<meta name="packed" content="yes">
+<meta name="pages" content="/de/schweizer-karte/">
+<meta name="other" content="/switzerland-map/">
+<meta name="root" content="/switzerland-map/">
+<link rel="alternate" hreflang="en" href="https://swissmaps.org/switzerland-map/where-is-switzerland/">
+<link rel="alternate" hreflang="de" href="https://swissmaps.org/de/schweizer-karte/wo-liegt-die-schweiz/">
+<link rel="alternate" hreflang="x-default" href="https://swissmaps.org/switzerland-map/where-is-switzerland/">
+<link rel="canonical" href="https://swissmaps.org/de/schweizer-karte/wo-liegt-die-schweiz/">
+<meta property="og:site_name" content="Swiss Maps">
+<meta property="og:title" content="Wo liegt die Schweiz?">
+<meta property="og:description" content="Die Schweiz liegt mitten in Westeuropa zwischen Deutschland, Österreich, Liechtenstein, Italien und Frankreich.">
+<meta property="og:image" content="https://swissmaps.org/switzerland-map/share.jpg">
+<meta property="og:url" content="https://swissmaps.org/de/schweizer-karte/wo-liegt-die-schweiz/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/switzerland-map/rubik.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Rubik;src:url(/switzerland-map/rubik.woff2) format('woff2');font-weight:400 800;font-display:swap}
+:root{--ink:#22180f;--red:#c93323;--wood:#e4c08c;--line:#e6dccd}
+*{box-sizing:border-box}
+body{margin:0;font:400 17px/1.42 Rubik,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
+p,h1,h2,ul,ol,dl,dd{margin:0;padding:0}
+ul,ol{list-style:none}
+small{font-size:15px}
+:focus-visible{outline:3px solid #1c62b8;outline-offset:2px;border-radius:4px}
+[hidden]{display:none!important}
+main{display:grid;grid-template-columns:412px minmax(0,1fr);height:100vh;height:100svh}
+#panel{order:-1;overflow-y:auto;padding:20px 26px 28px;display:flex;flex-direction:column;gap:14px;scrollbar-width:thin}
+#panel #allmaps{margin:-6px 0 -4px}
+h1{font:700 35px/1.08 Rubik,sans-serif;letter-spacing:-.022em;text-wrap:balance}
+#menu{display:flex;flex-wrap:wrap;gap:3px 19px;font-weight:500}
+#menu a{padding:4px 0;text-decoration:none;border-bottom:3px solid transparent}
+#menu a:hover{border-color:var(--wood)}
+#menu [aria-current]{border-color:var(--red)}
+#play{display:flex;align-items:center;gap:13px;background:var(--red);color:#fff;border-radius:10px;padding:12px 16px 12px 14px;font-weight:600;font-size:18px;text-decoration:none;align-self:flex-start}
+#play:hover{background:#ad2919}
+#play svg{width:27px;height:27px;fill:#fff}
+#body{display:grid;gap:9px;align-content:start}
+#body h2{font:600 20px/1.2 Rubik,sans-serif;margin-top:9px}
+#body .say{font:600 23px/1.2 Rubik,sans-serif}
+.f{flex:none;width:22px;height:22px;background:url(/switzerland-map/flags-small.webp) 0 0/2600% 100%;box-shadow:0 0 0 1px rgba(34,24,15,.22);border-radius:2px}
+.big{display:block;aspect-ratio:1;background:url(/switzerland-map/data/flags.webp) 0 0/600% 500%;box-shadow:0 0 0 1px rgba(34,24,15,.22);border-radius:4px}
+.names{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.names a{display:flex;align-items:center;gap:9px;padding:6px 0;text-decoration:none;font-size:16px;line-height:1.2}
+.names a:hover span,td a:hover span,.flags a:hover span{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.22}
+th{text-align:left;font-weight:500;padding:0 0 6px}
+td{padding:7px 8px 7px 0;border-top:1px solid var(--line)}
+td a{display:flex;gap:9px;align-items:center;text-decoration:none;font-weight:500}
+td small{font-weight:400}
+td a span{min-width:0;overflow-wrap:anywhere}
+th:last-child,td:last-child{text-align:right;padding-right:0;font-variant-numeric:tabular-nums}
+.ten{counter-reset:n}
+.ten li{counter-increment:n;display:grid;grid-template-columns:26px 1fr auto;padding:6px 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+.ten li::before{content:counter(n)}
+.ten button{font-weight:500;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.flags{display:grid;grid-template-columns:repeat(3,1fr);gap:13px 12px;margin-top:4px}
+.flags a{display:grid;gap:5px;text-decoration:none;font-size:15px;line-height:1.15;overflow-wrap:anywhere}
+.one{display:grid;grid-template-columns:104px 1fr;gap:18px;align-items:center;margin-bottom:5px}
+.one small{display:block;font-weight:400;font-size:16px;line-height:1.3;margin-top:4px}
+dl div{display:grid;grid-template-columns:128px 1fr;gap:10px;padding:7px 0;border-top:1px solid var(--line)}
+dd{font-weight:600;line-height:1.25}
+dd small{display:block;font-weight:400}
+.globe{width:178px;display:block}
+.globe circle{fill:#7fb0cf}
+.globe path{fill:#e4c08c}
+.globe .dot{fill:#d9412f;stroke:#fff;stroke-width:2.5}
+details{font-size:15.5px;border-top:1px solid var(--line);padding-top:10px;margin-top:auto}
+summary{cursor:pointer;font-weight:500}
+details p{margin-top:7px}
+#map{position:relative;overflow:hidden;background:#e0bb85;isolation:isolate}
+#c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#c:active{cursor:grabbing}
+#labels{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.lab{position:absolute;left:0;top:0;opacity:0;transition:opacity .22s;white-space:nowrap;will-change:transform}
+.lab.on{opacity:1}
+.lab span{position:absolute;left:0;top:0;display:block;font:500 15px/1.1 Rubik,sans-serif;color:var(--ink);padding:1px 2px;text-shadow:0 0 3px rgba(255,250,240,.95),0 0 3px rgba(255,250,240,.95),0 0 7px rgba(255,250,240,.8)}
+.town::before{content:'';position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:#fff;border:2.5px solid var(--ink)}
+.main span{font-size:19px;font-weight:700}
+.main::before{left:-7px;top:-7px;width:14px;height:14px;border-width:3.5px}
+.kt span{font-weight:600;font-size:15.5px}
+.chip span{background:#fff;text-shadow:none;border-radius:4px;padding:3px 6px 4px;font-size:14.5px;box-shadow:0 1px 3px rgba(34,24,15,.35)}
+.lake span{color:#fff;font-size:14px;text-shadow:0 0 3px #0b3f80,0 0 3px #0b3f80,0 0 6px #0b3f80}
+.land span{font:500 21px/1.1 Rubik,sans-serif;color:#6b4522;text-shadow:none}
+.me span{background:var(--red);color:#fff;font:600 19px/1.1 Rubik,sans-serif;padding:7px 11px 8px;border-radius:6px;text-shadow:none}
+.me::after{content:'';position:absolute;left:-1.5px;top:-13px;width:3px;height:13px;background:var(--red)}
+.peak span{text-align:center;font-weight:600}
+.peak small{display:block;font-weight:500;font-size:14px;margin-bottom:9px}
+.peak::after{content:'';position:absolute;left:-1px;top:-9px;width:2px;height:9px;background:var(--ink)}
+.pick span{background:#fff;border-radius:5px;padding:4px 8px 0;text-shadow:none}
+.hand span{font-weight:600;font-size:16px}
+#knobs{position:absolute;right:18px;bottom:18px;display:grid;gap:7px;z-index:4}
+[data-v=puzzle] #knobs{display:none}
+#knobs button{width:44px;height:44px;background:#fff;border-radius:9px;display:grid;place-items:center;box-shadow:0 1px 4px rgba(34,24,15,.3)}
+#knobs button:hover{background:#fbf0de}
+#knobs svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#home{position:absolute;left:18px;top:18px;z-index:4;background:#fff;border-radius:9px;padding:11px 15px;font-weight:500;text-decoration:none;box-shadow:0 1px 4px rgba(34,24,15,.3)}
+#home:hover{background:#fbf0de}
+#tip{position:absolute;left:0;top:0;z-index:5;pointer-events:none;background:var(--ink);color:#fff;font-weight:500;font-size:16px;line-height:1.2;border-radius:6px;padding:6px 10px 7px;white-space:nowrap}
+#say{position:absolute;z-index:4;left:50%;top:18px;translate:-50% 0;background:#fff;border-radius:9px;padding:11px 18px 12px;font-weight:600;font-size:19px;line-height:1.25;text-align:center;box-shadow:0 1px 5px rgba(34,24,15,.3);max-width:calc(100% - 28px);width:max-content}
+#say.tap{left:18px;top:auto;bottom:18px;translate:none;font-weight:500;font-size:17px;padding:10px 15px 11px;max-width:calc(100% - 92px)}
+#say.yes{background:#2c7d4e;color:#fff}
+#say.no{background:var(--red);color:#fff}
+#game{display:grid;gap:10px;justify-items:start}
+#game p{font:600 23px/1.2 Rubik,sans-serif;display:flex;gap:4px 20px;flex-wrap:wrap}
+#game #wrong{font-weight:400;font-size:17px;align-self:center}
+#clock{font-variant-numeric:tabular-nums}
+#game button{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;padding:4px 0}
+#game #again{background:var(--red);color:#fff;text-decoration:none;border-radius:10px;padding:12px 17px;font-weight:600;font-size:18px}
+@media(max-width:1100px) and (min-width:861px){main{grid-template-columns:348px minmax(0,1fr)}#panel{padding:16px 20px 22px}h1{font-size:30px}.names a{font-size:15px}dl div{grid-template-columns:104px 1fr}.one{grid-template-columns:84px 1fr;gap:14px}}
+@media(max-width:380px),(max-width:1100px) and (min-width:861px){table{table-layout:fixed;font-size:14.5px}th:first-child{width:46%}th:nth-child(2){width:28%}td{padding-right:5px;hyphens:auto}td a{gap:7px}}
+@media(max-width:860px){main{display:block;height:auto}#panel{overflow:visible;padding:12px 16px 34px}#map{height:54vh;height:54svh;min-height:300px}[data-v=puzzle] #map{height:62vh;height:62svh}h1{font-size:28px}#panel #allmaps{margin:-4px 0}#knobs{right:10px;bottom:10px}#home{left:10px;top:10px;padding:9px 13px}#say{top:10px;font-size:17px;padding:9px 14px 10px}#say.tap{left:10px;bottom:10px;font-size:16px;max-width:calc(100% - 76px)}.lab span{font-size:13.5px}.kt span{font-size:14px}.main span{font-size:17px}.land span{font-size:16px}.lake span{font-size:12.5px}.hand span{font-size:13.5px}.chip span{font-size:12.5px;padding:2px 5px 3px}.me span{font-size:17px}.flags{grid-template-columns:repeat(4,1fr)}.flags a{font-size:14px;hyphens:auto}}
+@media(prefers-reduced-motion:reduce){.lab{transition:none}}
+</style>
+<style>
+#load{position:absolute;inset:0;z-index:9;background:#dcb884;color:#22180f;transition:opacity .45s}
+#load.gone{opacity:0;pointer-events:none}
+#load img{position:absolute;object-fit:fill}
+
+#load p{position:absolute;left:calc(0px + 20px);right:20px;bottom:22px;margin:0;text-align:center;font-size:17px;font-weight:500;line-height:1.4}
+#load .n{font-variant-numeric:tabular-nums}
+#load i{display:block;position:relative;width:260px;max-width:80%;height:6px;margin:10px auto 0;border-radius:3px;overflow:hidden}
+#load i:before{content:'';position:absolute;inset:0;background:#22180f;opacity:.25}
+#load .b{display:block;position:relative;width:3%;height:100%;border-radius:3px;background:#22180f;transition:width .3s}
+@media (max-width:860px){#load{background:#dcb884}
+
+#load p{left:10px;right:10px;bottom:14px}}
+@media (prefers-reduced-motion:reduce){#load,#load .b{transition:none}}
+#load{container-type:size}#load img{left:50%;top:50%;translate:-50% -50%;max-width:none;width:min(170.98cqw,246.27cqh);height:min(124.35cqw,179.10cqh)}@media(max-width:860px){#load img{width:min(106.22cqw,152.99cqh);height:min(155.44cqw,223.88cqh)}}#load p{width:max-content;max-width:90%;left:50%;right:auto;translate:-50% 0;background:#fff;border-radius:9px;padding:9px 16px 12px;font-size:16px}#load i{max-width:100%}</style>
+<style>#allmaps{display:flex;flex-wrap:wrap;gap:0 20px;order:-4;position:relative;pointer-events:auto;margin:-8px 0 2px;padding:0;font-size:16px;line-height:1.2;font-weight:500;letter-spacing:0;color:inherit}#allmaps a{display:block;padding:8px 0;color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}</style>
+<script src="/count.js" defer></script>
+</head>
+<body>
+<main>
+<section id="map" aria-label="Karte"><canvas id="c" tabindex="0" aria-label="Karte der Schweiz aus Holz in 3D. Zieh, um sie zu bewegen, oder nimm die Pfeiltasten, Plus und Minus."></canvas><div id="labels" aria-hidden="true"></div><a id="home" href="/de/schweizer-karte/" hidden>Ganze Schweiz</a><p id="tip" hidden></p><p id="say" role="status" hidden></p><div id="knobs"><button id="in" type="button" aria-label="Näher"><svg viewBox="0 0 20 20"><path d="M3 10h14M10 3v14"/></svg></button><button id="out" type="button" aria-label="Weiter weg"><svg viewBox="0 0 20 20"><path d="M3 10h14"/></svg></button><button id="turn" type="button" aria-label="Karte drehen"><svg viewBox="0 0 20 20"><path d="M16.5 11a6.7 6.7 0 1 1-2-5.6L17 7.600M17 3v4.700h-4.700"/></svg></button></div><div id="load"><picture><source media="(max-width:860px)" srcset="/switzerland-map/where-is-switzerland/start-phone.webp"><img src="/switzerland-map/where-is-switzerland/start.webp" alt="" fetchpriority="high"></picture><p role="status"><span class="w">Die Karte lädt</span> <span class="n"></span><i><b class="b"></b></i></p></div></section>
+<section id="panel">
+<nav id="allmaps" aria-label="Swiss Maps"><a href="/">Alle Karten</a><a href="/de/about/">Über die Karten</a><a href="/switzerland-map/where-is-switzerland/" lang="en" hreflang="en" onclick="this.hash=location.hash">English</a></nav><h1 id="title">Wo liegt die Schweiz?</h1>
+<nav id="menu" aria-label="Ansichten"><a href="/de/schweizer-karte/kantone/" data-v="cantons">Kantone</a><a href="/de/schweizer-karte/staedte/" data-v="towns">Städte</a><a href="/de/schweizer-karte/hoechster-berg/" data-v="mountains">Berge</a><a href="/de/schweizer-karte/kantonsfahnen/" data-v="flags">Fahnen</a><a href="/de/schweizer-karte/wo-liegt-die-schweiz/" data-v="where" aria-current="page">Wo liegt die Schweiz?</a></nav>
+<a id="play" href="/de/schweizer-karte/puzzle/"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 9h6.200a3.400 3.400 0 1 1 5.600 0H20v5.700a3.400 3.400 0 1 1 0 5.600V26H3z"/></svg>Puzzle spielen</a>
+<div id="game" hidden><p><span id="left"></span><span id="clock"></span><span id="wrong"></span></p><button id="again" type="button" hidden>Noch einmal</button><button id="hard" type="button">Ohne Linien spielen</button><button id="stop" type="button">Puzzle beenden</button></div>
+<div id="body"><p class="say">Mitten in Westeuropa.</p><svg class="globe" viewBox="-104 -104 208 208" role="img" aria-label="Weltkugel mit der Schweiz als rotem Punkt"><circle r="101"/><path d="M60 60L60 63L59 63L53 74L50 77L48 77L48 74L50 71L51 68L52 67L56 63L59 59zM93 7L92 11L91 5zM-94 -25L-93 -20L-94 -18L-94 -20L-95 -20L-95 -23L-95 -24L-94 -22zM-92 -38L-93 -29L-94 -26L-94 -29zM5 -11L4 -8L1 -10L1 -11zM-4 -16L-3 -15L-3 -13L-4 -12L-5 -16zM-57 -54L-60 -52L-59 -52L-60 -52L-59 -50L-62 -46L-63 -47L-62 -48L-63 -48L-63 -49L-64 -51L-63 -52zM-20 -36L-22 -36L-23 -36L-22 -38L-22 -39L-18 -41L-18 -40zM-13 -46L-15 -44L-13 -44L-15 -42L-14 -41L-12 -36L-11 -36L-12 -34L-11 -34L-13 -33L-16 -33L-19 -32L-20 -33L-17 -34L-18 -36L-17 -36L-17 -38L-16 -38L-15 -38L-17 -40L-16 -42L-17 -41L-17 -43L-15 -46zM-41 -80L-44 -77L-45 -77L-44 -78L-45 -79L-44 -80zM-18 -59L-18 -57L-20 -56L-23 -56L-25 -57L-24 -57L-25 -59L-24 -58L-24 -60L-23 -60L-22 -60L-22 -59zM7 -98L1 -99L9 -99zM-98 -20L-98 -18L-98 -17L-99 -16L-99 -13L-99 -15L-100 -4L-100 -4L-100 -3L-100 -3L-100 -2L-100 -1L-100 1L-100 2L-100 3L-99 13L-97 25L-93 36L-88 47L-82 57L-80 60L-78 62L-78 62L-77 63L-77 64L-76 65L-76 65L-76 65L-78 60L-74 62L-74 61L-75 53L-72 49L-73 44L-79 37L-83 33L-84 31L-86 27L-87 28L-87 26L-89 24L-88 22L-89 18L-94 8L-95 -2L-94 -1L-95 -3L-96 -3L-97 -7L-97 -11L-98 -8L-97 -12L-98 -12L-98 -13L-99 -12L-99 -16L-95 -32L-95 -32L-95 -32L-95 -31L-95 -30L-96 -29L-96 -28L-96 -28L-96 -28L-97 -26L-97 -23L-98 -21L-98 -21L-98 -21zM-81 -58L-85 -51L-86 -50L-85 -52L-90 -38L-85 -47L-81 -48L-79 -52L-79 -51L-78 -52L-80 -50L-77 -52L-78 -51L-76 -53L-74 -51L-72 -53L-70 -53L-69 -53L-68 -52L-70 -52L-71 -50L-66 -49L-65 -51L-67 -50L-67 -51L-67 -53L-64 -56L-64 -57L-68 -57L-63 -58L-61 -55L-57 -55L-55 -56L-53 -62L-48 -68L-52 -67L-51 -69L-48 -70L-48 -71L-46 -73L-46 -75L-52 -73L-55 -70L-58 -70L-61 -68L-63 -67L-57 -72L-53 -78L-49 -81L-45 -81L-42 -80L-39 -81L-40 -80L-39 -79L-36 -80L-34 -82L-38 -82L-30 -85L-37 -85L-34 -85L-35 -86L-32 -88L-31 -89L-33 -89L-31 -90L-21 -94L-19 -95L-6 -97L-1 -98L-4 -99L0 -99L-6 -99L-2 -100L-2 -100L-7 -100L-20 -98L-36 -93L-46 -89L-47 -88L-49 -87L-52 -86L-57 -82L-66 -75L-69 -73L-69 -72L-69 -72L-69 -72L-70 -71L-71 -71L-71 -71L-71 -70L-72 -69L-72 -69L-73 -69L-73 -68L-73 -68L-73 -68L-74 -68L-74 -67L-74 -67L-74 -67L-75 -67L-75 -66L-76 -65L-76 -64L-77 -64L-77 -64L-79 -61L-80 -60zM-23 -91L-27 -89L-25 -89L-26 -88L-31 -87L-33 -87L-30 -90L-28 -91L-27 -91L-28 -90L-24 -92zM-28 -83L-30 -83L-28 -83L-31 -81L-30 -81L-32 -79L-31 -79L-33 -77L-35 -76L-36 -76L-38 -72L-41 -71L-40 -74L-45 -70L-44 -72L-46 -70L-45 -73L-43 -75L-43 -76L-43 -77L-42 -77L-41 -76L-38 -76L-34 -80L-35 -81L-33 -83L-30 -84zM-24 -92L-21 -93L-18 -92L-23 -90L-23 -91zM-19 -89L-23 -88L-22 -90L-21 -90L-20 -91L-19 -90L-21 -89zM24 -68L22 -67L20 -68L18 -72L19 -76L20 -75L20 -72L21 -69zM-21 -86L-24 -85L-25 -83L-27 -83L-25 -85zM36 -93L19 -98L10 -99L11 -99L9 -99L7 -98L18 -95L18 -95L21 -94L21 -93L23 -91L25 -91L27 -89L29 -89L26 -88L28 -86L27 -86L27 -85L28 -84L27 -84L27 -83L24 -85L23 -84L23 -84L21 -83L23 -82L25 -78L27 -78L26 -76L29 -75L28 -74L29 -73L26 -74L28 -72L34 -69L35 -67L35 -67L32 -70L27 -73L25 -73L27 -70L31 -68L26 -68L27 -66L26 -66L25 -64L24 -65L22 -61L21 -63L19 -62L21 -59L20 -59L19 -58L20 -57L20 -56L18 -57L19 -55L17 -55L16 -57L14 -58L18 -58L19 -59L19 -60L18 -61L12 -63L11 -62L10 -63L11 -63L9 -64L4 -61L-1 -54L-6 -50L-6 -45L-5 -44L-3 -44L-1 -46L1 -40L2 -40L3 -41L4 -41L4 -45L5 -45L6 -47L4 -49L5 -51L7 -54L7 -56L8 -56L10 -55L7 -52L8 -48L9 -47L14 -49L15 -48L14 -47L10 -46L11 -45L11 -43L10 -44L9 -43L9 -40L8 -38L6 -39L2 -37L1 -38L-1 -37L-2 -38L-2 -40L-1 -41L-2 -42L-1 -43L-3 -42L-4 -40L-3 -38L-4 -37L-8 -36L-9 -34L-11 -33L-12 -32L-15 -31L-16 -32L-16 -30L-19 -30L-19 -29L-17 -28L-16 -25L-17 -21L-25 -23L-27 -22L-27 -18L-29 -15L-28 -14L-29 -11L-25 -11L-25 -9L-23 -10L-20 -9L-16 -13L-16 -14L-15 -16L-12 -18L-11 -20L-7 -19L-4 -21L-2 -21L-2 -19L0 -17L5 -14L6 -12L5 -10L6 -11L7 -12L7 -13L6 -14L6 -15L8 -14L9 -14L5 -17L5 -17L4 -17L1 -21L0 -23L1 -24L2 -24L2 -22L3 -23L4 -23L5 -20L10 -17L10 -15L13 -9L16 -9L15 -10L16 -10L15 -11L17 -11L16 -12L15 -13L15 -13L14 -15L16 -15L16 -15L15 -16L17 -17L18 -17L19 -15L20 -17L22 -17L20 -20L21 -24L21 -24L22 -27L25 -27L26 -27L25 -25L26 -25L27 -24L29 -26L29 -27L27 -27L27 -28L31 -30L30 -29L31 -28L29 -26L36 -24L37 -22L36 -20L34 -20L29 -21L27 -20L25 -18L22 -18L22 -16L20 -16L19 -14L20 -14L19 -12L22 -10L25 -9L27 -11L28 -10L30 -10L31 -12L33 -12L33 -8L32 -2L30 -1L29 -1L28 -2L25 0L19 -0L14 -2L12 -1L12 1L11 3L6 1L5 -1L-1 -2L-2 -3L-1 -9L-3 -8L-2 -9L-3 -9L-6 -9L-15 -9L-20 -7L-25 -9L-27 -6L-31 -4L-32 -2L-32 0L-40 5L-45 11L-45 18L-46 21L-48 23L-47 25L-47 28L-43 33L-42 36L-34 43L-29 43L-24 44L-17 43L-13 43L-11 46L-6 46L-5 47L-4 48L-6 55L-0 60L2 65L2 66L3 68L3 69L1 71L-0 74L-0 77L4 81L5 86L9 89L9 90L9 91L11 92L20 90L27 87L31 84L32 82L36 79L37 77L36 75L45 68L47 66L47 62L45 59L46 57L45 57L45 56L47 50L57 39L59 34L62 27L62 23L53 29L50 27L51 26L44 22L42 19L41 18L39 13L37 11L37 10L34 7L30 1L33 4L34 1L34 3L35 3L39 9L41 9L43 13L46 15L49 19L49 22L51 26L53 25L58 21L62 16L62 15L65 12L68 7L67 5L69 1L67 -1L64 -1L63 -4L61 1L58 3L57 -0L57 -0L57 2L55 -1L53 -2L51 -5L52 -6L53 -7L56 -4L59 -3L61 -3L62 -5L64 -3L69 -5L73 -9L75 -7L78 -7L78 -5L80 -4L81 -7L85 1L90 10L91 4L89 -4L90 -7L90 -16L90 -18L91 -22L91 -24L93 -21L95 -17L95 -20L96 -20L98 -14L100 -3L100 -9L97 -19L99 -16L98 -18L96 -28L90 -45L81 -58L74 -66L76 -64L75 -64L71 -70L75 -66L71 -71L56 -83L47 -88L46 -88L48 -86L33 -94L21 -97zM2 -74L3 -73L2 -70L-0 -74zM19 -83L19 -82L16 -82L15 -83zM-18 -85L-20 -85L-17 -86L-15 -86zM-12 -83L-13 -82L-18 -82L-19 -83L-24 -83L-23 -85L-21 -85L-21 -84L-17 -85L-17 -84L-17 -84L-16 -85L-14 -86L-13 -85L-13 -85L-12 -84zM-7 -80L-7 -78L-10 -79L-8 -78L-9 -77L-7 -77L-6 -77L-9 -76L-9 -76L-11 -72L-13 -72L-14 -69L-17 -69L-17 -67L-18 -68L-18 -65L-19 -66L-19 -67L-21 -66L-19 -65L-23 -64L-26 -64L-30 -63L-33 -64L-38 -61L-41 -59L-42 -59L-41 -60L-42 -61L-40 -66L-35 -70L-31 -71L-32 -72L-32 -72L-30 -73L-30 -72L-29 -74L-27 -75L-24 -78L-23 -79L-24 -80L-22 -81L-21 -80L-21 -82L-18 -81L-17 -82L-14 -82L-13 -81L-13 -81L-12 -81L-12 -80L-10 -81z"/><circle class="dot" cx="-4.5" cy="-25.6" r="5.5"/></svg><p>Im Norden liegt Deutschland, im Osten Österreich und Liechtenstein, im Süden Italien und im Westen Frankreich.</p><p>Die Schweiz hat keine Küste. Von Chiasso sind es 155 Kilometer bis zum Meer bei Genua.</p><p>Sie gehört nicht zur Europäischen Union.</p></div>
+<details><summary>Woher kommen die Angaben?</summary><p>Grenzen, Seen, Flüsse, Namen und Höhen stammen von swisstopo.</p><p>Die Zahl der Menschen ist vom Bundesamt für Statistik, Ende 2025. Moutier zählt zum Jura.</p><p>Die Umrisse Europas sind von Natural Earth. Die Fahnen sind gemeinfrei, von Wikimedia Commons.</p><p>Die Berge sind gut doppelt so hoch gezeichnet, wie sie sind. Fünf winzige Exklaven fehlen als Teil.</p></details>
+</section>
+</main>
+<script>(() => {
+  const L = document.getElementById('load'), $ = s => L.querySelector(s), ALL = 1143464 || 4e6, F = window.fetch, val = {}; let got = 0, on = true, typed = null, hit = null;
+  const say = t => { $('.w').textContent = t }, key = b => b.id ? '#' + b.id : b.textContent.replace(/\s+/g, ' ').trim();
+  const add = window.mapBytes = n => { got += n; if (on) { const p = Math.min(99, Math.round(got / ALL * 100)) + '%'; $('.b').style.width = p; $('.n').textContent = p } };
+  window.fetch = async (u, o) => { if (!on) return F(u, o); let r; for (let k = 0; ; k++) try { r = await F(u, o); break } catch (e) { if (k > 2 || o) throw e; await new Promise(r => setTimeout(r, 500 * (k + 1))) } if (!r.ok || !r.body || !on) return r; return new Response(r.body.pipeThrough(new TransformStream({ transform(c, k) { add(c.byteLength); k.enqueue(c) } })), { status: r.status, headers: r.headers }) };
+  const inp = e => { if (on && e.target.id) typed = { id: e.target.id, v: e.target.value } }, sub = e => { if (on) { e.preventDefault(); e.stopPropagation(); say('Die Karte lädt, dann geht es weiter') } }, clk = e => { if (!on || !e.isTrusted) return; const b = e.target.closest('button'); if (!b || L.contains(b)) return; e.preventDefault(); e.stopPropagation(); hit = key(b); say('Die Karte lädt, dann öffnet sich das') };
+  addEventListener('input', inp, true); addEventListener('submit', sub, true); addEventListener('click', clk, true);
+  const end = () => { if (!on) return; on = false; window.fetch = F; removeEventListener('input', inp, true); removeEventListener('submit', sub, true); removeEventListener('click', clk, true); $('.b').style.width = '100%';
+    requestAnimationFrame(() => requestAnimationFrame(() => { L.classList.add('gone'); setTimeout(() => L.remove(), 600); if (typed?.v) { const e = document.getElementById(typed.id); if (e) { e.focus({ preventScroll: true }); e.value = typed.v; e.dispatchEvent(new Event('input', { bubbles: true })) } } else if (hit) [...document.querySelectorAll('button')].find(b => key(b) === hit)?.click() })) };
+  for (const k of ['ready', 'loaded']) Object.defineProperty(window, k, { configurable: true, get: () => val[k], set(v) { val[k] = v; if (v) end() } });
+  window.noMap = () => { if (on) { say('Die Karte konnte nicht geladen werden. Lade die Seite neu.'); $('.n').textContent = ''; $('i').remove() } };
+})();</script>
+<script type="module" src="/switzerland-map/app.js?my69ule8"></script>
+</body>
+</html>
