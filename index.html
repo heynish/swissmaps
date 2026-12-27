@@ -42,6 +42,7 @@ li p{color:#cbd5f0;font-size:17px;max-width:52ch}
 footer{margin-top:clamp(52px,6vw,92px);color:#cbd5f0;font-size:17px}
 footer p{max-width:76ch}footer p+p{margin-top:12px}
 #legal{display:flex;flex-wrap:wrap;gap:6px 24px;max-width:none}
+@media(min-width:821px){#today+ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:820px){#first{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){img{transition:none}}
 </style>
@@ -57,6 +58,7 @@ footer p{max-width:76ch}footer p+p{margin-top:12px}
 <a id="first" href="now/"><img src="now.jpg" width="1000" height="525" fetchpriority="high" alt="3D map of Switzerland with trains, planes, snow and temperatures"><div><strong>Switzerland right now</strong><span>A live 3D map of the whole country. See when the rain starts, how deep the snow is, where to ski and where the trains are.</span><br><b>Open the live map</b></div></a>
 <section aria-labelledby="today"><h2 id="today">Before you go out</h2>
 <ul>
+<li><a href="ask/"><img src="ask.jpg" width="1000" height="525" loading=lazy alt="3D map of Switzerland with yellow signs that show where to go and how long the way takes"><h3>Ask Switzerland</h3><p>Ask in your own words where to go, and get day trips that fit the weather, the snow and the timetable.</p></a></li>
 <li><a href="day-trips/"><img src="where.jpg" width="1000" height="525" loading=lazy alt="3D map of Switzerland with places for a day trip and the time it takes to get there"><h3>Where to go today</h3><p>Pick your station and find a day trip with sun or snow, and how you get there and back by train, bus, boat and lift.</p></a></li>
 <li><a href="roads/"><img src="roads.jpg" width="1000" height="525" loading=lazy alt="3D map of the Gotthard with cars as lights on the motorway"><h3>Gotthard and Swiss roads</h3><p>Is there a queue at the Gotthard? Every queue and closed road on the motorways, new every minute.</p></a></li>
 <li><a href="water/"><img src="water.jpg" width="1000" height="525" loading=lazy alt="3D map of Switzerland with the water temperature of the lakes in summer"><h3>How warm is the water?</h3><p>The temperature of 55 lakes and 82 places on rivers right now, and what is usual on any day of the year.</p></a></li>
