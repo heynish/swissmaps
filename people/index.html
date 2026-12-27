@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>How many people live around you? Population map of Switzerland</title>
+<meta name="description" content="Type any address in Switzerland and see how many people live within 100 metres, 1 km or 50 km. All 9.1 million people as wooden pieces on a map, by age and since 1990.">
+<meta name="theme-color" content="#86c9c1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2386c9c1'/%3E%3Cpath d='M16 4.500a5.300 5.300 0 0 1 3 9.600c.9 5.200 2.700 8.500 5.600 10.900.8.700.3 2.500-1 2.500H8.400c-1.300 0-1.800-1.800-1-2.500 2.900-2.400 4.700-5.700 5.600-10.900a5.300 5.300 0 0 1 3-9.600z' fill='%23df3b2c'/%3E%3C/svg%3E">
+<meta name="packed" content="yes">
+<meta name="live" content="https://swissmaps.org/people/">
+<link rel="alternate" hreflang="en" href="https://swissmaps.org/people/">
+<link rel="alternate" hreflang="de" href="https://swissmaps.org/de/einwohner/">
+<link rel="alternate" hreflang="x-default" href="https://swissmaps.org/people/">
+<link rel="canonical" href="https://swissmaps.org/people/">
+<meta property="og:site_name" content="Swiss Maps">
+<meta property="og:title" content="How many people live around you?">
+<meta property="og:description" content="Type any address in Switzerland and see everybody who lives around it as wooden pieces on a map. From your street to all 9.1 million people.">
+<meta property="og:image" content="https://swissmaps.org/people/share.jpg">
+<meta property="og:url" content="https://swissmaps.org/people/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="gabarito.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Gabarito;src:url(gabarito.woff2) format('woff2');font-weight:400 900;font-display:swap}
+:root{--table:#86c9c1;--ink:#1d2350;--soft:#5a5f85;--card:#fffdf7;--line:#e4ddcb;--y:#f7b81c;--r:#df3b2c;--b:#2a6fc0;--g:#2f9a55;--w:408px;--edge:0 1px 0 #fff inset,0 3px 0 #d9cfb8,0 10px 22px rgba(16,58,66,.30)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font:400 17px/1.4 Gabarito,system-ui,sans-serif;color:var(--ink);background:var(--table);overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer}
+input{font:inherit;color:inherit}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--b);outline-offset:2px;border-radius:5px}
+[hidden]{display:none!important}
+#map{position:fixed;inset:0;background:var(--table)}
+#c{display:block;width:100%;height:100%;touch-action:none;cursor:grab;outline-offset:-4px}
+#c.drag{cursor:grabbing}
+#tag{position:absolute;left:0;top:0;font-weight:700;font-size:17px;line-height:1;background:var(--ink);color:#fff;padding:7px 11px 8px;border-radius:9px;white-space:nowrap;pointer-events:none;will-change:transform}
+#card{position:fixed;left:22px;top:22px;width:var(--w);max-height:calc(100vh - 44px);max-height:calc(100dvh - 44px);overflow:auto;scrollbar-width:none;background:var(--card);border-radius:20px;box-shadow:var(--edge);padding:20px 24px 16px;z-index:5}
+#card::-webkit-scrollbar{display:none}
+h1{font-weight:800;font-size:31px;line-height:1.06;letter-spacing:-.012em;margin:0 0 12px;text-wrap:balance}
+#me{position:relative;margin:0 0 14px}
+#me label{position:absolute;left:-99px;width:1px;height:1px;overflow:hidden}
+#q{width:100%;height:46px;border:2px solid var(--ink);border-radius:12px;background:#fff;padding:0 48px 1px 14px;font-weight:600;font-size:18px;text-overflow:ellipsis}
+#q::placeholder{color:#7d81a0;font-weight:400}
+#q:focus{outline:3px solid #9cc3ee;outline-offset:0}
+#loc{position:absolute;right:5px;top:5px;width:36px;height:36px;border-radius:8px;display:grid;place-items:center}
+#loc:hover{background:#eef3f8}
+#loc svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:2}
+#loc.on svg{animation:turn 1s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+#sug{position:absolute;left:0;right:0;top:51px;margin:0;padding:6px;list-style:none;background:#fff;border:2px solid var(--ink);border-radius:12px;z-index:9;box-shadow:0 10px 24px rgba(16,40,66,.25)}
+#sug li{padding:8px 10px;border-radius:7px;cursor:pointer;display:flex;justify-content:space-between;gap:12px;font-weight:600;line-height:1.25}
+#sug li span{color:var(--soft);font-weight:400;flex:none}
+#sug li[aria-selected=true]{background:#e4f1ef}
+#sug li.none{cursor:default;font-weight:400}
+#num{font-weight:800;font-size:66px;line-height:.92;letter-spacing:-.025em;font-variant-numeric:tabular-nums;margin:0 0 6px -2px}
+#num.k{font-size:56px}
+#what{text-wrap:balance;margin:0;font-weight:600;font-size:18.500px;line-height:1.25}
+#ages{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:14px -8px 0;min-height:90px}
+#ages button{padding:7px 4px 8px;border-radius:12px;text-align:center;line-height:1.15;font-size:15px;color:var(--soft)}
+#ages button:hover{background:#f3eedf}
+#ages svg{display:block;width:30px;height:37px;margin:0 auto 5px;transition:transform .2s}
+#ages b{display:block;color:var(--ink);font-weight:700;font-size:18px;font-variant-numeric:tabular-nums;margin-bottom:1px}
+#ages.big b{font-size:16px}
+#ages button[aria-pressed=true]{background:#f3eedf;box-shadow:inset 0 0 0 2px var(--ink)}
+#ages button[aria-pressed=true] svg{transform:translateY(-3px) scale(1.12)}
+#ages.one button[aria-pressed=false] .p{fill:#e2cb9d}
+#piece{margin:8px 0 0;font-size:16px;color:var(--soft)}
+#facts{margin:12px 0 0;border-top:2px dotted #cfc6b0;padding-top:11px}
+#facts p{margin:0 0 8px;font-size:17px;line-height:1.34}
+#facts button,#how a,#foot button{font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:#8fcac3;text-underline-offset:3px}
+.nb{white-space:nowrap}
+#facts button:hover,#foot button:hover{text-decoration-color:var(--ink)}
+#years{margin:12px 0 0;border-top:2px dotted #cfc6b0;padding-top:11px}
+#ytop{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+#ytop p{margin:0;flex:1;line-height:1.3}
+#play{width:38px;height:38px;border-radius:50%;background:var(--ink);flex:none;display:grid;place-items:center}
+#play svg{width:14px;height:14px;fill:#fff}#play .p,#play.on .g{display:none}#play.on .p{display:block}
+#bars{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;height:74px}
+#bars button{display:flex;flex-direction:column;justify-content:flex-end;text-align:center;font-size:15px;line-height:1.2;color:var(--soft);border-radius:6px}
+#bars i{display:block;background:#cfe3e0;border-radius:5px 5px 2px 2px;min-height:3px;transition:height .35s,background .2s}
+#bars button:hover i{background:#a9d3cd}
+#bars button[aria-pressed=true]{color:var(--ink);font-weight:700}#bars button[aria-pressed=true] i{background:var(--ink)}
+#foot{margin:10px 0 0;font-size:15.500px;color:var(--soft);display:flex;justify-content:space-between;gap:12px}
+#foot button{font-weight:600}
+#track{position:fixed;left:calc(var(--w) + 22px + (100vw - var(--w) - 22px)/2);transform:translateX(-50%);bottom:22px;width:min(800px,calc(100vw - var(--w) - 78px));background:var(--card);border-radius:18px;box-shadow:var(--edge);padding:0 18px;height:92px;z-index:4;touch-action:none;user-select:none;-webkit-user-select:none}
+#rail{position:relative;height:100%;margin:0 24px;cursor:pointer;border-radius:8px}
+#rail::before{content:'';position:absolute;left:0;right:0;top:45px;border-top:4px dotted #c9c0aa}
+#rail i{position:absolute;top:47px;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:#fff;border:3px solid var(--ink)}
+#rail i.in{background:#bfe0db}
+#rail i:last-of-type{width:30px;height:30px;margin:-15px 0 0 -15px;background:var(--r);border-color:var(--ink)}
+#rail span{position:absolute;top:65px;transform:translateX(-50%);font-size:15px;line-height:1.1;white-space:nowrap;color:var(--soft)}
+#rail span.on{color:var(--ink);font-weight:700}
+#rail svg{position:absolute;top:-5px;width:42px;height:54px;margin-left:-21px;pointer-events:none;filter:drop-shadow(2px 2px 1px rgba(20,20,50,.35))}
+dialog{border:0;border-radius:20px;padding:26px 30px 14px;width:min(620px,calc(100vw - 32px));max-height:calc(100dvh - 40px);color:var(--ink);background:var(--card);box-shadow:0 20px 60px rgba(10,40,50,.45);font-size:17px;line-height:1.45}
+dialog::backdrop{background:rgba(20,60,66,.45)}
+dialog h2{font-weight:800;font-size:27px;line-height:1.1;margin:0 40px 12px 0}dialog p{margin:0 0 12px}
+dialog>button{position:absolute;right:16px;top:16px;width:40px;height:40px;display:grid;place-items:center}dialog>button svg{width:17px;height:17px;stroke:var(--ink);stroke-width:2.600;fill:none}
+@media(min-width:861px) and (max-height:860px){#card{padding:16px 22px 12px;top:16px;max-height:calc(100vh - 32px)}h1{font-size:28px;margin-bottom:10px}#me{margin-bottom:11px}#num{font-size:56px}#num.k{font-size:50px}#ages{margin-top:9px}#ages svg{width:26px;height:32px;margin-bottom:3px}#facts,#years{margin-top:8px;padding-top:9px}#facts p{margin-bottom:6px;font-size:16px}#piece{margin-top:5px}#bars{height:62px}#foot{margin-top:7px}#ages{min-height:82px}}
+@media(min-width:861px) and (max-height:745px){#card{padding-top:12px}h1{font-size:26px;margin-bottom:8px}#q{height:42px}#loc{top:3px}#num,#num.k{font-size:48px}#what{font-size:17px}#ages{margin-top:5px;min-height:74px}#ages svg{width:22px;height:27px}#facts p{margin-bottom:4px;line-height:1.28}#facts p:nth-child(n+4){display:none}#bars{height:50px}#facts,#years{margin-top:6px;padding-top:7px}#ytop{margin-bottom:4px}#play{width:34px;height:34px}#foot{margin-top:4px}}
+@media(min-width:861px) and (max-width:1220px){#rail span.m{display:none}}
+@media(max-width:860px){:root{--soft:#33396b}#facts button,#foot button{text-decoration-color:#3f7f80}#bars i{background:#c9e7e3}body{overflow:auto;overscroll-behavior-y:none}html,body{height:auto}#map{position:relative;height:56svh;min-height:330px}#track{position:relative;left:0;transform:none;bottom:0;width:auto;margin:-24px 10px 0;height:88px;padding:0 6px}#rail{margin:0 30px}#card{position:relative;left:0;top:0;width:auto;max-height:none;margin:0;background:none;box-shadow:none;overflow:visible;padding:16px 20px calc(24px + env(safe-area-inset-bottom))}h1{font-size:29px}#page{display:flex;flex-direction:column}#top{order:0;padding:14px 20px 0}#map{order:1}#track{order:2}#card{order:3}#ages button:hover{background:none}#rail i{width:16px;height:16px;margin:-8px 0 0 -8px;border-width:2.500px}#rail i:last-of-type{width:22px;height:22px;margin:-11px 0 0 -11px}#rail span.m{display:none}#facts button{padding:3px 0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<style>
+#load{position:absolute;inset:0;z-index:9;background:linear-gradient(#94d4cb,#8ccec5,#84c8c0,#7cc1ba,#74bbb4,#6bb5ae,#63aea8);color:#14202e;transition:opacity .45s}
+#load.gone{opacity:0;pointer-events:none}
+#load img{position:absolute;object-fit:contain}
+#load img{left:calc(0px + 455px);top:calc(-150.7px + 39.3vh);width:calc(100% - 0px - 484px);height:calc(100% - (-150.7px + 39.3vh) - (-92.8px + 35.09vh))}
+#load p{position:absolute;left:calc(0px + 20px);right:20px;bottom:34px;margin:0;text-align:center;font-size:17px;font-weight:500;line-height:1.4}
+#load .n{font-variant-numeric:tabular-nums}
+#load i{display:block;position:relative;width:260px;max-width:80%;height:6px;margin:10px auto 0;border-radius:3px;overflow:hidden}
+#load i:before{content:'';position:absolute;inset:0;background:#14202e;opacity:.25}
+#load .b{display:block;position:relative;width:3%;height:100%;border-radius:3px;background:#14202e;transition:width .3s}
+@media (max-width:860px){#load{background:linear-gradient(#94d4cb,#8ccec5,#84c8c0,#7cc1ba,#74bbb4,#6cb5ae,#63aea9)}
+#load img{left:calc(0px + 10px);top:calc(146px);width:calc(100% - 0px - 18px);height:calc(100% - (146px) - (135px))}
+#load p{left:10px;right:10px;bottom:22px}}
+@media (prefers-reduced-motion:reduce){#load,#load .b{transition:none}}
+@media(min-width:861px){#load p{left:430px!important;bottom:140px!important}}
+</style>
+<style>#allmaps{display:flex;flex-wrap:wrap;gap:0 20px;order:-4;position:relative;pointer-events:auto;margin:-8px 0 2px;padding:0;font-size:16px;line-height:1.2;font-weight:500;letter-spacing:0;color:inherit}#allmaps a{display:block;padding:8px 0;color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}</style>
+<script src="/count.js" defer></script>
+</head>
+<body>
+<div id="page">
+<main id="card">
+<nav id="allmaps" aria-label="Swiss Maps"><a href="/">All Swiss maps</a><a href="/about/">About</a><a href="/de/einwohner/" lang="de" hreflang="de" onclick="this.hash=location.hash">Deutsch</a></nav><h1>How many people live around you?</h1>
+<form id="me" autocomplete="off"><label for="q">Place or address</label><input id="q" role="combobox" aria-expanded="false" aria-controls="sug" aria-autocomplete="list" placeholder="Village or address" spellcheck="false"><button type="button" id="loc" aria-label="Use my location"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="5.500"/><path d="M10 0v4.500M10 15.500V20M0 10h4.500M15.500 10H20"/></svg></button><ul id="sug" role="listbox" hidden></ul></form>
+<script>try{const h=Object.fromEntries(location.hash.slice(1).split("&").map(p=>p.split("=")));document.getElementById("q").value=h.at?decodeURIComponent(h.at.split(",")[2]||""):"Zürich"}catch{}</script>
+<div id="num" aria-live="polite">31,599</div>
+<p id="what">people live within 1 km of Zürich</p>
+<script>if(location.hash.length>1){document.getElementById("num").innerHTML="&nbsp;";document.getElementById("what").innerHTML="&nbsp;"}</script>
+<div id="ages" role="group" aria-label="Ages"></div>
+<p id="piece">&nbsp;</p>
+<div id="facts"><p>That is more crowded than where 96% of people in Switzerland live.</p><p>You find 100,000 within 1.8&nbsp;km and 1 million within 13&nbsp;km.</p><p>The nearest spot where nobody lives within 1&nbsp;km is 8&nbsp;km away.</p><p>The record within 1&nbsp;km is 67,215, in Geneva.</p><script>if(location.hash.length>1)document.currentScript.parentNode.innerHTML="<p>Your place opens as soon as the map is here.</p>"</script></div>
+<div id="years"><div id="ytop"><p id="since">&nbsp;</p><button id="play" aria-label="Play the years"><svg class="g" viewBox="0 0 14 14"><path d="M2.500 0v14L13.500 7z"/></svg><svg class="p" viewBox="0 0 14 14"><path d="M1.500 0h4v14h-4zM8.500 0h4v14h-4z"/></svg></button></div><div id="bars" role="group" aria-label="Year"></div></div>
+<div id="foot"><button id="ask">How we count</button><span>BFS, © swisstopo</span></div>
+</main>
+<div id="map"><canvas id="c" tabindex="0" role="img" aria-label="Map of Switzerland as a board with wooden pieces for people. Move it with the arrow keys, plus and minus change the ring."></canvas><div id="tag" aria-hidden="true" hidden></div><div id="load"><picture><source media="(max-width:860px)" srcset="start-phone.webp"><img src="start.webp" alt="" fetchpriority="high"></picture><p role="status"><span class="w">The map is loading</span> <span class="n"></span><i><b class="b"></b></i></p></div><script>{const G={"d":{"w":[861,1024,1280,1440,1680,1920,2560],"h":[600,700,800,900,1080,1440],"v":[[456,168,383,193],[456,135,544,272],[451,85,804,399],[528,83,811,402],[648,83,811,402],[768,83,811,402],[1088,83,811,402],[457,219,382,192],[458,185,542,271],[456,134,798,397],[452,104,962,477],[559,99,987,489],[679,99,987,489],[999,99,987,489],[458,270,381,192],[460,236,540,271],[459,184,794,396],[456,153,956,475],[470,115,1163,576],[590,115,1163,576],[910,115,1163,576],[458,321,380,192],[461,287,538,271],[462,235,790,395],[460,203,951,474],[455,156,1196,593],[501,130,1339,663],[821,130,1339,663],[459,414,379,192],[462,379,536,270],[465,326,786,394],[465,294,945,472],[462,246,1186,591],[456,200,1431,710],[660,158,1657,820],[460,598,378,192],[464,563,533,270],[469,509,781,393],[471,476,937,471],[471,427,1173,587],[470,379,1413,705],[455,255,2067,1024]]},"p":{"w":[320,360,390,430,600,768,860],"h":[568,667,780,844,932,1100],"v":[[9,89,304,156],[7,80,345,177],[7,74,377,193],[5,66,419,214],[29,43,538,273],[113,43,538,273],[159,43,538,273],[9,111,303,156],[9,102,344,177],[8,96,375,192],[7,87,417,213],[-1,52,598,304],[72,48,618,314],[118,48,618,314],[10,143,301,156],[10,134,342,176],[9,128,373,192],[8,119,414,213],[2,83,593,302],[14,56,734,373],[60,56,734,373],[11,162,301,155],[10,153,341,176],[10,146,372,192],[9,137,413,212],[4,101,591,302],[-5,66,771,392],[27,61,799,406],[11,187,300,155],[11,178,340,176],[11,171,371,191],[10,162,412,212],[6,125,588,301],[-2,90,766,390],[-7,71,866,440],[12,235,299,155],[12,226,339,176],[12,219,369,191],[12,210,410,212],[9,173,584,300],[3,137,760,388],[-1,118,858,437]]}},m=document.querySelector('#load img'),g=innerWidth>860?G.d:G.p,f=(L,v)=>{let i=0;while(i<L.length-2&&v>L[i+1])i++;return[i,Math.max(0,Math.min(1,(v-L[i])/(L[i+1]-L[i])))]},[i,a]=f(g.w,innerWidth),[j,b]=f(g.h,innerHeight),n=g.w.length,at=k=>{const q=(y,x)=>g.v[y*n+x][k];return(q(j,i)*(1-a)+q(j,i+1)*a)*(1-b)+(q(j+1,i)*(1-a)+q(j+1,i+1)*a)*b};['left','top','width','height'].forEach((s,k)=>m.style[s]=at(k)+'px');m.style.objectFit='fill'}</script></div>
+<div id="track"><div id="rail" role="slider" tabindex="0" aria-label="How far around you" aria-valuemin="0" aria-valuemax="100"></div></div>
+</div>
+<dialog id="how"></dialog>
+<script>(() => {
+  const L = document.getElementById('load'), $ = s => L.querySelector(s), ALL = 1447236 || 4e6, F = window.fetch, val = {}; let got = 0, on = true, typed = null, hit = null;
+  const say = t => { $('.w').textContent = t }, key = b => b.id ? '#' + b.id : b.textContent.replace(/\s+/g, ' ').trim();
+  const add = window.mapBytes = n => { got += n; if (on) { const p = Math.min(99, Math.round(got / ALL * 100)) + '%'; $('.b').style.width = p; $('.n').textContent = p } };
+  window.fetch = async (u, o) => { if (!on) return F(u, o); let r; for (let k = 0; ; k++) try { r = await F(u, o); break } catch (e) { if (k > 2 || o) throw e; await new Promise(r => setTimeout(r, 500 * (k + 1))) } if (!r.ok || !r.body || !on) return r; return new Response(r.body.pipeThrough(new TransformStream({ transform(c, k) { add(c.byteLength); k.enqueue(c) } })), { status: r.status, headers: r.headers }) };
+  const inp = e => { if (on && e.target.id) typed = { id: e.target.id, v: e.target.value } }, sub = e => { if (on) { e.preventDefault(); e.stopPropagation(); say('The map is loading, then you can go on') } }, clk = e => { if (!on || !e.isTrusted) return; const b = e.target.closest('button'); if (!b || L.contains(b)) return; e.preventDefault(); e.stopPropagation(); hit = key(b); say('The map is loading, then this opens') };
+  addEventListener('input', inp, true); addEventListener('submit', sub, true); addEventListener('click', clk, true);
+  const end = () => { if (!on) return; on = false; window.fetch = F; removeEventListener('input', inp, true); removeEventListener('submit', sub, true); removeEventListener('click', clk, true); $('.b').style.width = '100%';
+    requestAnimationFrame(() => requestAnimationFrame(() => { L.classList.add('gone'); setTimeout(() => L.remove(), 600); if (typed?.v) { const e = document.getElementById(typed.id); if (e) { e.focus({ preventScroll: true }); e.value = typed.v; e.dispatchEvent(new Event('input', { bubbles: true })) } } else if (hit) [...document.querySelectorAll('button')].find(b => key(b) === hit)?.click() })) };
+  for (const k of ['ready', 'loaded']) Object.defineProperty(window, k, { configurable: true, get: () => val[k], set(v) { val[k] = v; if (v) end() } });
+  window.noMap = () => { if (on) { say('The map could not load. Reload the page to try again.'); $('.n').textContent = ''; $('i').remove() } };
+})();</script>
+<script type="module" src="app.js?my5x09kt"></script>
+</body>
+</html>
