@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ist der Splügenpass offen? Heute, Öffnung und Strasse in 3D</title>
+<meta property="og:locale" content="de_CH">
+<meta name="description" content="Sieh, ob der Splügenpass heute offen ist und wann er in früheren Jahren auf und zu ging. Dann fahr in 3D darüber, bis auf 2’112 Meter.">
+<meta name="theme-color" content="#ffcc00">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b4ea2'/%3E%3Cpath d='M4 25L13 8l5 8 3-4 7 13z' fill='%23fff'/%3E%3C/svg%3E">
+<meta name="packed" content="yes">
+<meta name="live" content="">
+<meta name="pages" content="/de/paesse/">
+<meta name="other" content="/passes/">
+<meta name="pass" content="spluegen">
+<meta name="made" content="2026-12-27T17:59:47.693Z">
+<meta name="root" content="/passes/">
+<link rel="alternate" hreflang="en" href="https://swissmaps.org/passes/splugen/">
+<link rel="alternate" hreflang="de" href="https://swissmaps.org/de/paesse/spluegenpass/">
+<link rel="alternate" hreflang="x-default" href="https://swissmaps.org/passes/splugen/">
+<link rel="canonical" href="https://swissmaps.org/de/paesse/spluegenpass/">
+<meta property="og:site_name" content="Swiss Maps">
+<meta property="og:title" content="Ist der Splügenpass offen?">
+<meta property="og:description" content="Sieh, ob der Splügenpass heute offen ist und wann er in früheren Jahren auf und zu ging. Dann fahr in 3D darüber, bis auf 2’112 Meter.">
+<meta property="og:image" content="https://swissmaps.org/passes/share.jpg">
+<meta property="og:url" content="https://swissmaps.org/de/paesse/spluegenpass/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/passes/hind500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/passes/hind700.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Hind;src:url(/passes/hind500.woff2) format('woff2');font-weight:400 500;font-display:swap}
+@font-face{font-family:Hind;src:url(/passes/hind700.woff2) format('woff2');font-weight:600 700;font-display:swap}
+:root{--post:#ffcc00;--ink:#15171a;--sign:#0b4ea2;--go:#00833e;--stop:#d3001b}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font:500 17px/1.38 Hind,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--post);overflow:hidden;-webkit-font-smoothing:antialiased}
+button,select,input{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;text-align:left;cursor:pointer}
+a{color:inherit;text-underline-offset:3px}
+p{margin:0}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:4px}
+[hidden]{display:none!important}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#map{position:fixed;inset:0;overflow:hidden}
+#map canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline-offset:-4px}
+#map.wait canvas{opacity:.5;transition:opacity .2s}
+#side{position:fixed;left:22px;top:19px;padding:3px 0 0 4px;width:376px;max-height:calc(100% - 196px);overflow:auto;scrollbar-width:none;display:flex;flex-direction:column;align-items:flex-start}
+#side::-webkit-scrollbar{display:none}
+h1{font:700 43px/1.06 Hind,sans-serif;letter-spacing:-.02em;margin:0}
+#pick{position:relative;display:inline-block;border-bottom:4px solid var(--ink);line-height:1.02;padding-right:32px}
+#pick::after{content:'';position:absolute;right:5px;top:.32em;width:12px;height:12px;border:solid var(--ink);border-width:0 4px 4px 0;transform:rotate(45deg)}
+#pass{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:17px}
+#pick:focus-within{outline:3px solid var(--ink);outline-offset:4px;border-radius:4px}
+#plate{margin-top:18px;font:700 32px/1 Hind,sans-serif;color:#fff;border-radius:7px;padding:15px 20px 9px;box-shadow:inset 0 0 0 3px #fff,0 0 0 2px var(--c);background:var(--c);width:max-content;min-width:200px;transform-origin:50% 0}
+#plate[data-s="1"]{--c:var(--go)}#plate[data-s="0"]{--c:var(--stop)}
+#plate[data-s="x"]{--c:var(--ink);background:#fff;color:var(--ink);box-shadow:inset 0 0 0 3px #fff,0 0 0 2px var(--c)}
+.flip{animation:flip .34s ease-out}
+@keyframes flip{0%{transform:perspective(300px) rotateX(-88deg)}100%{transform:none}}
+#say{margin-top:14px;display:grid;gap:4px;max-width:340px}
+#go{margin-top:16px;background:var(--ink);color:#fff;font:600 19px/1 Hind,sans-serif;border-radius:7px;padding:15px 20px 11px}
+#go:hover{background:var(--sign)}
+#facts{margin-top:16px;display:grid;gap:3px;max-width:350px}
+#facts b{font-weight:700}
+#ask{margin-top:12px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+#how{margin-top:8px;display:grid;gap:8px;font-size:15.5px;max-width:350px;padding-bottom:6px}
+#board{position:fixed;right:24px;top:22px;width:236px;max-height:calc(100% - 196px);background:var(--sign);color:#fff;border-radius:12px;box-shadow:inset 0 0 0 3px var(--sign),inset 0 0 0 6px #fff;padding:16px 16px 13px;display:flex;flex-direction:column;overflow:hidden}
+#board h2{font:700 19px/1.1 Hind,sans-serif;margin:2px 0 6px}
+#land{display:block;width:100%;height:auto;margin-bottom:6px;overflow:visible}
+#land path{fill:rgba(255,255,255,.16);stroke:#fff;stroke-width:3;stroke-linejoin:round}
+#land circle{stroke:#fff;stroke-width:3;fill:#fff}
+#land .s1{fill:#19b45e}#land .s0{fill:#ff2a42}
+#land .on{stroke-width:6}
+#rows{overflow:auto;scrollbar-width:none;margin:0 -5px}
+#rows a{display:flex;justify-content:space-between;align-items:center;text-decoration:none;font:500 16px/1 Hind,sans-serif;padding:0 5px;height:24px;border-radius:4px}
+#rows span{padding-top:3px;white-space:nowrap}
+#rows a:hover{background:rgba(255,255,255,.18)}
+#rows [aria-current]{background:#fff;color:var(--sign);font-weight:700}
+#rows i{font:600 14px/1 Hind,sans-serif;color:#fff;min-width:56px;text-align:center;border-radius:3px;padding:4px 4px 1px;background:var(--c)}
+#rows i[data-s="1"]{--c:var(--go)}#rows i[data-s="0"]{--c:var(--stop)}#rows i[data-s="x"],#rows i[data-s="null"],#rows i[data-s="0.5"]{--c:#fff;color:var(--ink)}
+#strip{position:fixed;left:26px;right:24px;bottom:16px;height:154px}
+#strip>p{position:absolute;left:0;top:-2px;font-size:16px;white-space:nowrap}
+#strip canvas{position:absolute;left:0;right:0;bottom:0;width:100%;height:126px;display:block}
+#date,#way{position:absolute;left:0;bottom:0;width:100%;height:126px;opacity:0;margin:0;cursor:ew-resize;touch-action:pan-y}
+#date:focus-visible~#knob,#way:focus-visible~#knob{outline:3px solid var(--ink);outline-offset:3px}
+#knob{position:absolute;left:0;top:-9px;background:var(--ink);color:#fff;font:600 17px/1 Hind,sans-serif;border-radius:6px;padding:9px 12px 6px;white-space:nowrap;pointer-events:none;translate:-50% 0}
+#back{position:absolute;right:0;top:-4px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+#z{position:absolute;right:276px;bottom:190px;display:grid;gap:6px}
+#z button{width:44px;height:44px;border-radius:7px;background:var(--ink);color:#fff;font:600 24px/44px Hind,sans-serif;text-align:center;padding-top:2px}
+#z button:hover{background:var(--sign)}
+.lab{position:absolute;left:0;top:0;white-space:nowrap;pointer-events:none;will-change:transform;font:600 15px/1 Hind,sans-serif}
+.lab>span{display:block;translate:-50% -100%}
+.peak>span{color:#15171a;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 6px #fff,0 0 1px #fff;text-align:center}
+.peak>span::after{content:'';display:block;margin:1px auto 0;width:0;border:5px solid transparent;border-bottom:8px solid #15171a;border-top:0}
+.ice>span{color:#0a5a8f;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 6px #fff}
+.town>span{background:#fff;color:var(--ink);border-radius:4px;padding:5px 7px 2px;box-shadow:0 0 0 1.5px var(--ink);margin-top:-12px}
+.town::after,.top::after{content:'';position:absolute;left:-1px;top:-12px;width:2px;height:12px;background:var(--ink)}
+.top>span{background:var(--sign);color:#fff;font-size:17px;font-weight:700;border-radius:6px;padding:9px 11px 6px;box-shadow:inset 0 0 0 2px var(--sign),inset 0 0 0 3.5px #fff;margin-top:-22px;text-align:center}
+.top::after{top:-22px;height:22px}
+.top b{display:block;font:500 14px/1 Hind,sans-serif;margin-top:4px}
+.riding #board,.riding #say,.riding #facts,.riding #ask,.riding #how,.riding #plate{display:none}
+@media (min-width:861px){.riding #side{background:var(--post);border-radius:10px;padding:16px 22px 18px 18px;left:18px;top:18px;width:auto;max-width:480px}.riding h1{font-size:30px}.riding #strip::before{content:'';position:absolute;inset:-16px -24px -16px -26px;background:var(--post)}.riding #z{right:24px}}
+@media (min-width:861px) and (max-height:830px){h1{font-size:36px}#plate{font-size:26px;margin-top:13px;padding:12px 16px 7px}#say{margin-top:11px}#go{margin-top:12px}#facts{margin-top:12px}body{font-size:16px}#land{width:58%;margin-left:auto;margin-right:auto}#rows a{height:21.5px;font-size:15px}#rows i{font-size:13px;padding:3px 4px 0}}
+@media (max-width:860px){
+ body{overflow:auto;height:auto}
+ #page{display:flex;flex-direction:column;min-height:100%}
+ #side{display:contents}
+ #page>*,#side>*{margin-left:18px;margin-right:18px}
+ #side>header{order:-4;padding-top:16px}
+ h1{font-size:34px}
+ #plate{display:inline-block;margin-top:14px;font-size:26px;padding:13px 16px 8px;min-width:0}
+ #say{margin-top:12px;max-width:none}
+ #map{position:relative;inset:auto;order:-3;height:50svh;min-height:320px;margin:10px 0 0}
+ #strip{position:relative;left:auto;right:auto;bottom:auto;order:-2;height:160px;margin-top:14px}
+ #strip>p{display:none}
+ #back{top:auto;bottom:-26px}
+ #go{order:-1;margin-top:30px;text-align:center;padding:17px 20px 13px}
+ #facts{max-width:none}
+ #ask{align-self:flex-start}#how{max-width:none}
+ #board{position:relative;right:auto;top:auto;width:auto;max-height:none;margin-top:22px;margin-bottom:26px;order:2}
+ #rows a{height:44px;font-size:18px;padding:0 8px}#rows i{font-size:16px;min-width:74px;padding:7px 6px 4px}
+ #z{right:12px;bottom:12px}
+ .lab{font-size:14px}
+}
+#knob:empty{visibility:hidden}
+@media (min-width:861px) and (max-height:760px){#land{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<style>
+#load{position:absolute;inset:0;z-index:9;background:#ffcc00;color:#15171a;transition:opacity .45s}
+#load.gone{opacity:0;pointer-events:none}
+#load img{position:absolute;object-fit:contain}
+#load img{left:calc(0px + 403px);top:calc(102px);width:calc(100% - 0px - 693px);height:calc(100% - (102px) - (211px))}
+#load p{position:absolute;left:calc(0px + 20px);right:20px;bottom:34px;margin:0;text-align:center;font-size:17px;font-weight:500;line-height:1.4}
+#load .n{font-variant-numeric:tabular-nums}
+#load i{display:block;position:relative;width:260px;max-width:80%;height:6px;margin:10px auto 0;border-radius:3px;overflow:hidden}
+#load i:before{content:'';position:absolute;inset:0;background:#15171a;opacity:.25}
+#load .b{display:block;position:relative;width:3%;height:100%;border-radius:3px;background:#15171a;transition:width .3s}
+@media (max-width:860px){#load{background:#ffcc00}
+#load img{left:calc(0px + 3px);top:calc(66px);width:calc(100% - 0px - 17px);height:calc(100% - (66px) - (35px))}
+#load p{left:10px;right:10px;bottom:22px}}
+@media (prefers-reduced-motion:reduce){#load,#load .b{transition:none}}
+#load p{left:400px!important;right:270px!important;bottom:196px!important}@media(max-width:860px){#load p{left:10px!important;right:10px!important;bottom:8px!important}}</style>
+<style>#allmaps{display:flex;flex-wrap:wrap;gap:0 20px;order:-4;position:relative;pointer-events:auto;margin:-8px 0 2px;padding:0;font-size:16px;line-height:1.2;font-weight:500;letter-spacing:0;color:inherit}#allmaps a{display:block;padding:8px 0;color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}</style>
+<script src="/count.js" defer></script>
+</head>
+<body>
+<div id="page">
+<div id="map"><canvas id="c" tabindex="0" role="img" aria-label="3D-Modell der Passstrasse. Drehe es mit den Pfeiltasten, plus und minus zoomen."></canvas><div id="labs" aria-hidden="true"></div><div id="load"><picture><source media="(max-width:860px)" srcset="/passes/splugen/start-phone.webp"><img src="/passes/splugen/start.webp" alt="" fetchpriority="high"></picture><p role="status"><span class="w">Die Karte lädt</span> <span class="n"></span><i><b class="b"></b></i></p></div><script>{const G={"d":{"w":[861,1024,1180,1280,1366,1440,1536,1680,1920,2560],"h":[600,660,720,768,800,864,900,1080,1440],"v":[[411,156,167,131],[409,98,330,259],[449,73,404,317],[499,73,404,317],[542,73,404,317],[579,73,404,317],[627,73,404,317],[699,73,404,317],[819,73,404,317],[1139,73,404,317],[411,186,167,131],[409,128,331,259],[412,77,476,374],[462,77,476,374],[505,77,476,374],[542,77,476,374],[590,77,476,374],[662,77,476,374],[782,77,476,374],[1102,77,476,374],[411,216,167,131],[409,158,331,259],[407,103,487,382],[425,82,548,430],[468,82,548,430],[505,82,548,430],[553,82,548,430],[625,82,548,430],[745,82,548,430],[1065,82,548,430],[407,237,177,138],[409,182,331,259],[407,127,487,382],[405,92,587,461],[438,86,605,476],[475,86,605,476],[523,86,605,476],[595,86,605,476],[715,86,605,476],[1035,86,605,476],[403,250,184,144],[409,198,331,260],[407,143,487,382],[405,108,587,461],[419,88,644,506],[456,88,644,506],[504,88,644,506],[576,88,644,506],[696,88,644,506],[1016,88,644,506],[395,277,199,155],[409,229,332,260],[407,175,487,382],[405,140,587,461],[404,110,673,529],[416,93,720,566],[464,93,720,566],[536,93,720,566],[656,93,720,566],[976,93,720,566],[391,292,207,162],[409,247,332,260],[407,192,488,382],[406,157,587,461],[404,127,673,529],[403,102,747,587],[442,96,764,600],[514,96,764,600],[634,96,764,600],[954,96,764,600],[370,367,248,194],[409,337,332,260],[407,282,488,383],[406,246,588,461],[405,216,674,529],[403,191,748,587],[402,157,844,663],[403,110,979,770],[523,110,979,770],[843,110,979,770],[329,517,331,259],[409,517,333,260],[408,461,490,383],[406,425,590,462],[405,395,676,530],[404,369,750,588],[403,335,846,663],[400,285,989,776],[396,202,1229,966],[620,139,1411,1110]]},"p":{"w":[320,360,390,412,430,600,768,860],"h":[568,589,667,780,844,932,1100],"v":[[4,43,302,260],[18,38,314,270],[33,38,314,270],[44,38,314,270],[53,38,314,270],[138,38,314,270],[222,38,314,270],[268,38,314,270],[4,43,302,260],[18,38,314,270],[33,38,314,270],[44,38,314,270],[53,38,314,270],[138,38,314,270],[222,38,314,270],[268,38,314,270],[4,50,302,260],[10,39,330,284],[25,39,330,284],[36,39,330,284],[45,39,330,284],[130,39,330,284],[214,39,330,284],[260,39,330,284],[5,77,302,260],[3,61,343,295],[2,50,374,322],[2,42,394,339],[11,42,394,339],[96,42,394,339],[180,42,394,339],[226,42,394,339],[5,93,302,260],[4,77,343,295],[3,66,374,321],[2,57,397,341],[1,50,415,357],[78,44,431,370],[162,44,431,370],[208,44,431,370],[5,114,302,260],[4,99,343,295],[3,87,374,321],[2,78,397,341],[1,72,415,357],[52,47,481,414],[136,47,481,414],[182,47,481,414],[6,156,303,260],[4,140,344,295],[3,128,374,322],[3,120,397,341],[2,113,415,357],[2,52,577,496],[86,52,577,496],[132,52,577,496]]}},m=document.querySelector('#load img'),g=innerWidth>860?G.d:G.p,f=(L,v)=>{let i=0;while(i<L.length-2&&v>L[i+1])i++;return[i,Math.max(0,Math.min(1,(v-L[i])/(L[i+1]-L[i])))]},[i,a]=f(g.w,innerWidth),[j,b]=f(g.h,innerHeight),n=g.w.length,at=k=>{const q=(y,x)=>g.v[y*n+x][k];return(q(j,i)*(1-a)+q(j,i+1)*a)*(1-b)+(q(j+1,i)*(1-a)+q(j+1,i+1)*a)*b};['left','top','width','height'].forEach((s,k)=>m.style[s]=at(k)+'px');m.style.objectFit='fill'}</script>
+<div id="z"><button id="in" aria-label="Näher">+</button><button id="out" aria-label="Weiter weg">−</button></div></div>
+<main id="side">
+<header><nav id="allmaps" aria-label="Swiss Maps"><a href="/">Alle Karten</a><a href="/de/about/">Über die Karten</a><a href="/passes/splugen/" lang="en" hreflang="en" onclick="this.hash=location.hash">English</a></nav><h1><label for="pass">Ist der</label> <span id="pick"><span id="name">Splügenpass</span><select id="pass"><option value="albula">Albulapass</option><option value="bernina">Berninapass</option><option value="flueela">Flüelapass</option><option value="furka">Furkapass</option><option value="gotthard">Gotthardpass</option><option value="grimsel">Grimselpass</option><option value="bernhard">Grosse St. Bernhard</option><option value="julier">Julierpass</option><option value="klausen">Klausenpass</option><option value="lukmanier">Lukmanierpass</option><option value="maloja">Malojapass</option><option value="nufenen">Nufenenpass</option><option value="oberalp">Oberalppass</option><option value="ofen">Ofenpass</option><option value="bernardino">San-Bernardino-Pass</option><option value="simplon">Simplonpass</option><option value="spluegen" selected>Splügenpass</option><option value="susten">Sustenpass</option><option value="umbrail">Umbrailpass</option></select></span> offen?</h1>
+<div id="plate" data-s="0" aria-live="polite">Geschlossen</div>
+<div id="say"><p>Wintersperre seit dem 23. November.</p><p>Meist öffnet er Ende April oder im Mai und schliesst im November.</p></div></header>
+<button id="go">Über den Pass fahren</button>
+<div id="facts"><p>Die Strasse steigt bis auf <b>2’112 Meter</b> über Meer.</p><p>Von Splügen bis zur italienischen Grenze sind es <b>9 km</b>.</p><p>Unterwegs gibt es rund <b>20 Haarnadelkurven</b>.</p></div>
+<button id="ask" aria-expanded="false" aria-controls="how">Woher die Angaben kommen</button>
+<div id="how" hidden>
+<p>Der Stand von heute stammt von den Strassenämtern des Bundes und der Kantone. Er kann sich innert einer Stunde ändern. Schau vor der Fahrt auf den <a id="link" href="https://strassen.gr.ch/">Strassenbericht</a>.</p>
+<p>Die Tage, an denen die Pässe seit 2008 auf und zu gingen, stammen aus den <a href="https://www.astra.admin.ch/de/monats-und-jahresergebnisse">Verkehrszählungen des Bundesamts für Strassen</a> und den Berichten des <a href="https://ur.ch/_doc/384952">Kantons Uri</a>. Eine weisse Linie im Kalender heisst, der Pass war zu. Fehlt ein Jahr, sind seine Tage nicht bekannt.</p>
+<p>Strassen, Häuser und Namen sind aus swissTLM3D, das Gelände aus swissALTIRegio, beides von swisstopo. Wald, Fels und Eis sind aus ESA WorldCover 2021 (CC BY 4.0). Bäume, Häuser und der Bus sind grösser gezeichnet, als sie sind.</p>
+<p>Der Schnee im Gelände zeigt, wie weit hinunter er an diesem Tag meist liegt. Er ist aus 144 Schneestationen von MeteoSchweiz über die letzten 20 Jahre berechnet und nicht der Schnee von heute.</p>
+</div>
+</main>
+<aside id="board" aria-label="Alle Pässe"><h2 id="bh">Alle Pässe heute</h2><svg id="land" viewBox="0 0 352 224" aria-hidden="true"></svg><nav id="rows"><a href="/de/paesse/albulapass/" data-i="albula"><span>Albula</span><i data-s="0">zu</i></a><a href="/de/paesse/berninapass/" data-i="bernina"><span>Bernina</span><i data-s="1">offen</i></a><a href="/de/paesse/flueelapass/" data-i="flueela"><span>Flüela</span><i data-s="0">zu</i></a><a href="/de/paesse/furkapass/" data-i="furka"><span>Furka</span><i data-s="0">zu</i></a><a href="/de/paesse/gotthardpass/" data-i="gotthard"><span>Gotthard</span><i data-s="0">zu</i></a><a href="/de/paesse/grimselpass/" data-i="grimsel"><span>Grimsel</span><i data-s="0">zu</i></a><a href="/de/paesse/grosser-st-bernhard/" data-i="bernhard"><span>Grosse St. Bernhard</span><i data-s="0">zu</i></a><a href="/de/paesse/julierpass/" data-i="julier"><span>Julier</span><i data-s="1">offen</i></a><a href="/de/paesse/klausenpass/" data-i="klausen"><span>Klausen</span><i data-s="0">zu</i></a><a href="/de/paesse/lukmanierpass/" data-i="lukmanier"><span>Lukmanier</span><i data-s="1">offen</i></a><a href="/de/paesse/malojapass/" data-i="maloja"><span>Maloja</span><i data-s="1">offen</i></a><a href="/de/paesse/nufenenpass/" data-i="nufenen"><span>Nufenen</span><i data-s="0">zu</i></a><a href="/de/paesse/oberalppass/" data-i="oberalp"><span>Oberalp</span><i data-s="0">zu</i></a><a href="/de/paesse/ofenpass/" data-i="ofen"><span>Ofen</span><i data-s="1">offen</i></a><a href="/de/paesse/san-bernardino-pass/" data-i="bernardino"><span>San Bernardino</span><i data-s="0">zu</i></a><a href="/de/paesse/simplonpass/" data-i="simplon"><span>Simplon</span><i data-s="1">offen</i></a><a href="/de/paesse/spluegenpass/" data-i="spluegen" aria-current="page"><span>Splügen</span><i data-s="0">zu</i></a><a href="/de/paesse/sustenpass/" data-i="susten"><span>Susten</span><i data-s="0">zu</i></a><a href="/de/paesse/umbrailpass/" data-i="umbrail"><span>Umbrail</span><i data-s="0">zu</i></a></nav></aside>
+<div id="strip"><p id="cap">Jede Zeile ist ein Jahr. Grün heisst offen.</p><canvas id="cal" aria-hidden="true"></canvas><label class="vh" for="date">Tag im Jahr</label><input id="date" type="range" min="0" max="364" value="0"><label class="vh" for="way" hidden>Stelle auf der Strasse</label><input id="way" type="range" min="0" max="1000" value="0" hidden><div id="knob" aria-hidden="true"></div><button id="back" hidden>Zurück zu heute</button></div>
+</div>
+<script>(() => {
+  const L = document.getElementById('load'), $ = s => L.querySelector(s), ALL = 337232 || 4e6, F = window.fetch, val = {}; let got = 0, on = true, typed = null, hit = null;
+  const say = t => { $('.w').textContent = t }, key = b => b.id ? '#' + b.id : b.textContent.replace(/\s+/g, ' ').trim();
+  const add = window.mapBytes = n => { got += n; if (on) { const p = Math.min(99, Math.round(got / ALL * 100)) + '%'; $('.b').style.width = p; $('.n').textContent = p } };
+  window.fetch = async (u, o) => { if (!on) return F(u, o); let r; for (let k = 0; ; k++) try { r = await F(u, o); break } catch (e) { if (k > 2 || o) throw e; await new Promise(r => setTimeout(r, 500 * (k + 1))) } if (!r.ok || !r.body || !on) return r; return new Response(r.body.pipeThrough(new TransformStream({ transform(c, k) { add(c.byteLength); k.enqueue(c) } })), { status: r.status, headers: r.headers }) };
+  const inp = e => { if (on && e.target.id) typed = { id: e.target.id, v: e.target.value } }, sub = e => { if (on) { e.preventDefault(); e.stopPropagation(); say('Die Karte lädt, dann geht es weiter') } }, clk = e => { if (!on || !e.isTrusted) return; const b = e.target.closest('button'); if (!b || L.contains(b)) return; e.preventDefault(); e.stopPropagation(); hit = key(b); say('Die Karte lädt, dann öffnet sich das') };
+  addEventListener('input', inp, true); addEventListener('submit', sub, true); addEventListener('click', clk, true);
+  const end = () => { if (!on) return; on = false; window.fetch = F; removeEventListener('input', inp, true); removeEventListener('submit', sub, true); removeEventListener('click', clk, true); $('.b').style.width = '100%';
+    requestAnimationFrame(() => requestAnimationFrame(() => { L.classList.add('gone'); setTimeout(() => L.remove(), 600); if (typed?.v) { const e = document.getElementById(typed.id); if (e) { e.focus({ preventScroll: true }); e.value = typed.v; e.dispatchEvent(new Event('input', { bubbles: true })) } } else if (hit) [...document.querySelectorAll('button')].find(b => key(b) === hit)?.click() })) };
+  for (const k of ['ready', 'loaded']) Object.defineProperty(window, k, { configurable: true, get: () => val[k], set(v) { val[k] = v; if (v) end() } });
+  window.noMap = () => { if (on) { say('Die Karte konnte nicht geladen werden. Lade die Seite neu.'); $('.n').textContent = ''; $('i').remove() } };
+})();</script>
+<script type="module" src="/passes/app.js?my65l2i5"></script>
+</body>
+</html>
