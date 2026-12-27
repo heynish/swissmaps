@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Night sky tonight over Switzerland, how many stars can you see?</title>
+<meta name="description" content="A 3D map of the night in Switzerland. See how many stars you can see tonight from any village or mountain, when the clouds open, and where the moon and planets stand.">
+<meta name="theme-color" content="#0a1230">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23101c4a'/%3E%3Ccircle cx='13.500' cy='17' r='8.500' fill='%23f2c869'/%3E%3Ccircle cx='17.500' cy='14.500' r='7.500' fill='%23101c4a'/%3E%3Cpath d='M24 5l1.100 3 3 1.100-3 1.100L24 13.200l-1.100-3-3-1.100 3-1.100z' fill='%23f2c869'/%3E%3C/svg%3E">
+<meta name="packed" content="yes">
+<meta name="live" content="https://data-production-e0570fcf.up.railway.app/stars/">
+<meta name="tiles" content="../mountains/data/h/">
+<link rel="alternate" hreflang="en" href="https://swissmaps.org/stars/">
+<link rel="alternate" hreflang="de" href="https://swissmaps.org/de/sternenhimmel/">
+<link rel="alternate" hreflang="x-default" href="https://swissmaps.org/stars/">
+<link rel="canonical" href="https://swissmaps.org/stars/">
+<meta property="og:site_name" content="Swiss Maps">
+<meta property="og:title" content="How many stars can you see tonight?">
+<meta property="og:description" content="The night sky over every Swiss village and mountain in 3D. See when the clouds open, where the moon and planets stand, and what happens when all the lights go out.">
+<meta property="og:image" content="https://swissmaps.org/stars/share.jpg">
+<meta property="og:url" content="https://swissmaps.org/stars/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="jost.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Jost;src:url(jost.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{--night:#070d24;--blue:#101c4a;--ivory:#f8f1e0;--gold:#f2c869;--dim:#b3bddf;--w:440px;--bh:176px}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font:400 17px/1.42 Jost,system-ui,sans-serif;color:var(--ivory);background:var(--night);overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer}
+input{font:inherit;color:inherit}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:2.500px solid var(--gold);outline-offset:3px;border-radius:3px}
+[hidden]{display:none!important}
+#map{position:fixed;inset:0;background:var(--night)}
+#c{display:block;width:100%;height:100%;touch-action:none;cursor:grab;outline-offset:-4px}
+#c.drag{cursor:grabbing}
+#over{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#fade{position:absolute;inset:0;background:#0a1230;opacity:0;pointer-events:none;transition:opacity .38s}
+#fade.on{opacity:1}
+#shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(7,13,36,.90) 0,rgba(7,13,36,.78) calc(var(--w) - 40px),rgba(7,13,36,0) calc(var(--w) + 190px))}
+#pins{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#pins>div{position:absolute;left:0;top:0;will-change:transform}
+#pins i{position:absolute;left:-2.500px;top:-2.500px;width:5px;height:5px;border-radius:50%;background:var(--ivory)}
+#pins span{position:absolute;left:5px;top:-1px;padding:2px 4px;border-radius:3px;background:rgba(7,13,36,.44);transform:translateY(-50%);white-space:nowrap;font-size:15px;font-weight:500;line-height:1.1;text-shadow:0 0 3px #070d24,0 0 6px #070d24,0 1px 12px #070d24}
+#pins b{font-weight:600;color:var(--gold);margin-left:5px;font-variant-numeric:tabular-nums}
+#pins .l span{left:auto;right:5px}
+#flag{position:absolute;left:0;top:0;width:0;pointer-events:none;z-index:1}
+#flag i{position:absolute;left:-1px;bottom:0;width:2px;height:34px;background:var(--gold)}
+#flag b{position:absolute;left:0;bottom:34px;transform:translateX(-50%);padding:4px 11px 5px;border-radius:3px;background:var(--gold);color:var(--blue);font-size:17px;font-weight:600;line-height:1.15;white-space:nowrap;font-variant-numeric:tabular-nums}
+#cap{position:absolute;right:32px;top:32px;max-width:400px;text-align:right;font-size:15.500px;color:var(--ivory);pointer-events:none;text-shadow:0 0 6px #070d24,0 0 14px #070d24}
+#say{position:fixed;left:40px;top:24px;width:calc(var(--w) - 40px);z-index:3;pointer-events:none}
+#say>*{pointer-events:auto}
+h1{margin:0;font-weight:500;font-size:clamp(36px,5.300vh,46px);line-height:1;letter-spacing:-.012em;white-space:nowrap;width:max-content;pointer-events:none!important;text-shadow:0 0 22px rgba(7,13,36,.8)}
+#me{margin:clamp(10px,2vh,20px) 0 0;font-size:21px;line-height:42px}
+#find{display:inline-block;position:relative}
+#q{width:290px;height:40px;border:0;border-bottom:2px solid var(--gold);border-radius:0;background:rgba(248,241,224,.10);color:var(--ivory);font-size:21px;font-weight:500;padding:0 12px 2px;margin-left:6px}
+#q:focus{outline:0;background:var(--ivory);color:var(--blue)}
+#q::placeholder{color:var(--dim);opacity:1;font-weight:400}
+#q:focus::placeholder{color:#59658f}
+#sug{position:absolute;left:6px;top:46px;width:360px;margin:0;padding:6px;list-style:none;background:var(--ivory);color:var(--blue);border-radius:4px;box-shadow:0 14px 40px rgba(0,0,0,.6);z-index:9;font-size:17px;line-height:1.3;max-height:330px;overflow:auto}
+#sug li{display:flex;justify-content:space-between;gap:14px;padding:9px 11px;border-radius:3px;cursor:pointer}
+#sug li span{color:#59658f;white-space:nowrap;font-size:15px}
+#sug li[aria-selected=true],#sug li:hover{background:#e9dfc4}
+#sug li.none{cursor:default;background:none}
+#num{display:flex;align-items:flex-end;gap:14px;margin:clamp(2px,.8vh,10px) 0 0}
+#num b{font-weight:400;font-size:clamp(84px,14vh,128px);line-height:.92;letter-spacing:-.045em;color:var(--gold);font-variant-numeric:lining-nums;margin-left:-.03em}
+#num.k b{font-size:clamp(72px,11.800vh,108px)}
+#num span{font-size:20px;line-height:1.22;padding-bottom:.55em}
+#num button{font-size:15.500px;color:var(--dim);text-decoration:underline;text-underline-offset:3px}
+#why{margin:clamp(4px,1vh,10px) 0 0;font-size:17px;line-height:1.38;min-height:2.76em;max-width:400px}
+#two{display:grid;grid-template-columns:auto auto;gap:14px 22px;margin:clamp(10px,1.900vh,20px) 0 0;justify-content:start}
+#two button{display:flex;align-items:center;gap:12px;font-size:16px;line-height:1.2;font-weight:500;max-width:200px}
+.sw{position:relative;flex:none;width:46px;height:46px;border-radius:4px;background:linear-gradient(#fbf6ea,#e8dfca);box-shadow:0 2px 8px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.6)}
+.sw:before{content:"";position:absolute;inset:9px;border-radius:3px;background:linear-gradient(#fffdf6 0,#f6eedb 48%,#cfc4a9 52%,#e4dac2 100%);box-shadow:0 0 0 1px rgba(70,55,20,.35);transition:transform .16s}
+[aria-pressed=true] .sw:before{background:linear-gradient(#e4dac2 0,#cfc4a9 48%,#f6eedb 52%,#fffdf6 100%)}
+.sw:after{content:"";position:absolute;left:50%;top:15px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#8a7a4d;transition:background .2s,box-shadow .2s}
+[aria-pressed=false] .sw:after{background:#ff9d2e;box-shadow:0 0 6px #ff9d2e}
+#go{display:flex;align-items:center;justify-content:center;width:100%;max-width:372px;height:46px;margin:clamp(12px,2vh,20px) 0 0;border-radius:4px;background:var(--gold);color:var(--blue);font-weight:600;font-size:18px}
+#go:hover{background:#ffd985}
+#facts{margin:clamp(10px,2vh,20px) 0 0;font-size:16px;line-height:1.34;max-width:400px}
+#facts dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:0}
+#facts dt{color:var(--dim)}
+#facts dd{margin:0}
+#facts button{text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(242,200,105,.7)}
+#band{position:fixed;left:0;right:0;bottom:0;height:var(--bh);z-index:2;display:flex;background:linear-gradient(#0c1540,#0a1132)}
+#nights{display:flex;gap:4px;padding:12px 8px 0 32px;flex:none}
+#nights button{width:78px;height:152px;padding:8px 0 0;text-align:center;border-radius:4px;font-size:15px;line-height:1.2;position:relative}
+#nights button:hover{background:rgba(248,241,224,.07)}
+#nights button[aria-pressed=true]{background:rgba(248,241,224,.13)}
+#nights canvas{display:block;width:62px;height:62px;margin:6px auto 7px}
+#nights b{display:block;font-weight:500;font-size:19px;color:var(--gold);font-variant-numeric:tabular-nums}
+#nights small{display:block;font-size:14px;color:var(--dim)}
+#line{flex:1;min-width:0;height:100%;cursor:ew-resize;touch-action:pan-y;outline-offset:-4px}
+#play{align-self:center;width:46px;height:46px;flex:none;margin:0 2px 0 14px;border-radius:50%;background:var(--ivory);display:grid;place-items:center}
+#play svg{width:16px;height:16px;fill:var(--blue)}
+#play .p{display:none}
+#play.on .p{display:block}
+#play.on .g{display:none}
+#tip{position:fixed;left:0;top:0;padding:6px 11px 7px;border-radius:3px;background:var(--ivory);color:var(--blue);font-size:15px;line-height:1.32;pointer-events:none;z-index:8;white-space:nowrap}
+#tip b{display:block;font-weight:600}
+#all{position:fixed;right:32px;top:82px;height:40px;padding:0 15px;border-radius:4px;background:var(--ivory);color:var(--blue);font-weight:500;font-size:16px;z-index:3}
+#how{border:0;border-radius:4px;padding:30px 34px 32px;width:min(640px,calc(100vw - 32px));max-height:calc(100dvh - 48px);overflow:auto;background:var(--ivory);color:var(--blue);font-size:17px;line-height:1.5}
+#how::backdrop{background:rgba(4,8,24,.72)}
+#how h2{font-weight:500;font-size:34px;line-height:1.05;margin:0 0 14px;padding-right:40px}
+#how p{margin:0 0 12px}
+#how button{position:sticky;top:0;float:right;width:40px;height:40px;margin:-10px -14px 0 0;background:var(--ivory)}
+#how svg{width:16px;height:16px;stroke:var(--blue);stroke-width:2;stroke-linecap:round;display:block;margin:auto}
+@media(min-width:861px){.up #shade{background:linear-gradient(90deg,rgba(7,13,36,.84) 0,rgba(7,13,36,.66) calc(var(--w) - 60px),rgba(7,13,36,0) calc(var(--w) + 150px))}}
+@media(max-width:1240px) and (min-width:861px){#nights button{width:66px}#nights{padding-left:20px}#nights canvas{width:54px;height:54px}}
+@media(max-height:885px) and (min-width:861px){#facts .x{display:none}}
+@media(max-height:830px) and (min-width:861px){:root{--bh:150px}#nights button{height:132px}#nights canvas{width:46px;height:46px;margin:4px auto}#facts .x{display:none}#facts{font-size:15.500px}#facts dl{gap:2px 12px}}
+@media(max-height:775px) and (min-width:861px){#facts .z{display:none}}
+@media(max-height:700px) and (min-width:861px){#facts .y{display:none}#go{height:44px}}
+@media(max-width:860px){
+:root{--bh:auto}
+html,body{height:auto}
+body{overflow:auto}
+#page{display:flex;flex-direction:column}
+#say{display:contents}
+#say>*{margin-left:20px;margin-right:20px}
+#say>#allmaps{order:1;margin:14px 20px 8px}
+h1{order:2;white-space:normal;width:auto;font-size:clamp(38px,11.500vw,52px);margin-top:10px}
+#me{order:3;font-size:19px}
+#q{width:min(270px,calc(100vw - 110px))}
+#sug{width:min(340px,calc(100vw - 60px));left:auto;right:0}
+#num{order:4}
+#num b{font-size:104px}
+#num span{font-size:19px}
+#why{order:5;max-width:none}
+#map{order:6;position:relative;inset:auto;height:auto;aspect-ratio:1/1.02;max-height:78vh;width:100%;margin-top:14px}
+#shade{display:none}
+#c{touch-action:pan-y}
+.up #c{touch-action:none}
+#two{order:7;margin-top:18px;grid-template-columns:1fr 1fr;gap:14px}
+#go{order:8;max-width:none;width:auto}
+#band{order:9;position:relative;display:block;height:auto;padding:14px 0 0;margin-top:18px}
+#nights{padding:0 12px;gap:2px;justify-content:space-between}
+#nights button{width:20%;height:142px}
+#nights canvas{width:54px;height:54px}
+#line{display:block;width:calc(100% - 58px);height:150px}
+#play{position:absolute;right:16px;bottom:54px;margin:0;z-index:1}
+#facts{order:10;max-width:none;margin:18px 20px 34px;font-size:17px}
+#facts dl{gap:7px 14px}
+#cap{left:20px;right:20px;top:auto;bottom:8px;max-width:none;text-align:left;font-size:15px}
+#all{position:absolute;right:16px;top:12px}
+#flag b{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<style>
+#load{position:absolute;inset:0;z-index:9;background:#231d25;color:#fff;transition:opacity .45s}
+#load.gone{opacity:0;pointer-events:none}
+#load img{position:absolute;object-fit:cover}
+#load img{left:calc(0px + 0px);top:calc(0px + 0vh);width:calc(100% - 0px - 0px);height:calc(100% - (0px + 0vh) - (0px + 0vh))}
+#load p{position:absolute;left:calc(0px + 20px);right:20px;bottom:34px;margin:0;text-align:center;font-size:17px;font-weight:500;line-height:1.4;text-shadow:0 0 8px #231d25,0 0 3px #231d25}
+#load .n{font-variant-numeric:tabular-nums}
+#load i{display:block;position:relative;width:260px;max-width:80%;height:6px;margin:10px auto 0;border-radius:3px;overflow:hidden}
+#load i:before{content:'';position:absolute;inset:0;background:#fff;opacity:.25}
+#load .b{display:block;position:relative;width:3%;height:100%;border-radius:3px;background:#fff;transition:width .3s}
+@media (max-width:860px){#load{background:#272129}
+#load img{left:calc(0px + 0px);top:calc(0px);width:calc(100% - 0px - 0px);height:calc(100% - (0px) - (0px))}
+#load p{left:10px;right:10px;bottom:22px}}
+@media (prefers-reduced-motion:reduce){#load,#load .b{transition:none}}
+@media(min-width:861px){#load p{bottom:calc(var(--bh) + 26px)!important}}
+</style>
+<style>#allmaps{display:flex;flex-wrap:wrap;gap:0 20px;order:-4;position:relative;pointer-events:auto;margin:-8px 0 2px;padding:0;font-size:16px;line-height:1.2;font-weight:500;letter-spacing:0;color:inherit}#allmaps a{display:block;padding:8px 0;color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}</style>
+<script src="/count.js" defer></script>
+</head>
+<body>
+<div id="page">
+<main id="say">
+<nav id="allmaps" aria-label="Swiss Maps"><a href="/">All Swiss maps</a><a href="/about/">About</a><a href="/de/sternenhimmel/" lang="de" hreflang="de" onclick="this.hash=location.hash">Deutsch</a></nav><h1>How many stars can you see tonight?</h1>
+<form id="me" autocomplete="off"><label for="q">In</label> <span id="find"><input id="q" role="combobox" aria-expanded="false" aria-controls="sug" aria-autocomplete="list" placeholder="Village, address or mountain" spellcheck="false"><ul id="sug" role="listbox" hidden></ul></span></form>
+<script>try{const h=Object.fromEntries(location.hash.slice(1).split("&").map(p=>p.split("=")));document.getElementById("q").value=h.at?decodeURIComponent(h.at.split(",")[2]||""):"Zürich"}catch{}</script>
+<div id="num" aria-live="polite"><b>&nbsp;</b><span></span></div>
+<p id="why"></p>
+<div id="two"><button id="lights" aria-pressed="false"><i class="sw"></i><span>Switch off all the lights</span></button><button id="clouds" aria-pressed="false"><i class="sw"></i><span>Take away the clouds</span></button></div>
+<button id="go">Stand there and look up</button>
+<div id="facts"><script>if(location.hash.length>1)document.currentScript.parentNode.innerHTML="<p>Your place opens as soon as the map is here.</p>"</script></div>
+</main>
+<div id="map"><canvas id="c" tabindex="0" role="img" aria-label="3D map of Switzerland at night. Move it with the arrow keys, plus and minus."></canvas><canvas id="over" aria-hidden="true"></canvas><div id="shade"></div><div id="pins" aria-hidden="true"></div><div id="flag" aria-hidden="true" hidden><i></i><b></b></div><div id="cap"></div><div id="fade"></div><button id="all" hidden>Whole country</button><div id="load"><picture><source media="(max-width:860px)" srcset="start-phone.webp"><img src="start.webp" alt="" fetchpriority="high"></picture><p role="status"><span class="w">The map is loading</span> <span class="n"></span><i><b class="b"></b></i></p></div></div>
+<div id="band"><div id="nights" role="group" aria-label="Which night"></div><button id="play" aria-label="Play the night"><svg class="g" viewBox="0 0 14 14"><path d="M2.500 0v14L13.500 7z"/></svg><svg class="p" viewBox="0 0 14 14"><path d="M1.500 0h4v14h-4zM8.500 0h4v14h-4z"/></svg></button><canvas id="line" tabindex="0" role="slider" aria-label="Time of the night"></canvas></div>
+</div>
+<div id="tip" hidden></div>
+<dialog id="how"></dialog>
+<script>(() => {
+  const L = document.getElementById('load'), $ = s => L.querySelector(s), ALL = 3910552 || 4e6, F = window.fetch, val = {}; let got = 0, on = true, typed = null, hit = null;
+  const say = t => { $('.w').textContent = t }, key = b => b.id ? '#' + b.id : b.textContent.replace(/\s+/g, ' ').trim();
+  const add = window.mapBytes = n => { got += n; if (on) { const p = Math.min(99, Math.round(got / ALL * 100)) + '%'; $('.b').style.width = p; $('.n').textContent = p } };
+  window.fetch = async (u, o) => { if (!on) return F(u, o); let r; for (let k = 0; ; k++) try { r = await F(u, o); break } catch (e) { if (k > 2 || o) throw e; await new Promise(r => setTimeout(r, 500 * (k + 1))) } if (!r.ok || !r.body || !on) return r; return new Response(r.body.pipeThrough(new TransformStream({ transform(c, k) { add(c.byteLength); k.enqueue(c) } })), { status: r.status, headers: r.headers }) };
+  const inp = e => { if (on && e.target.id) typed = { id: e.target.id, v: e.target.value } }, sub = e => { if (on) { e.preventDefault(); e.stopPropagation(); say('The map is loading, then you can go on') } }, clk = e => { if (!on || !e.isTrusted) return; const b = e.target.closest('button'); if (!b || L.contains(b)) return; e.preventDefault(); e.stopPropagation(); hit = key(b); say('The map is loading, then this opens') };
+  addEventListener('input', inp, true); addEventListener('submit', sub, true); addEventListener('click', clk, true);
+  const end = () => { if (!on) return; on = false; window.fetch = F; removeEventListener('input', inp, true); removeEventListener('submit', sub, true); removeEventListener('click', clk, true); $('.b').style.width = '100%';
+    requestAnimationFrame(() => requestAnimationFrame(() => { L.classList.add('gone'); setTimeout(() => L.remove(), 600); if (typed?.v) { const e = document.getElementById(typed.id); if (e) { e.focus({ preventScroll: true }); e.value = typed.v; e.dispatchEvent(new Event('input', { bubbles: true })) } } else if (hit) [...document.querySelectorAll('button')].find(b => key(b) === hit)?.click() })) };
+  for (const k of ['ready', 'loaded']) Object.defineProperty(window, k, { configurable: true, get: () => val[k], set(v) { val[k] = v; if (v) end() } });
+  window.noMap = () => { if (on) { say('The map could not load. Reload the page to try again.'); $('.n').textContent = ''; $('i').remove() } };
+})();</script>
+<script type="module" src="app.js?my5v5h5q"></script>
+</body>
+</html>
