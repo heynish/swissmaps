@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>How high is Mount Pilatus? See it in 3D</title>
+<meta name="description" content="Mount Pilatus is 2,128 m high. Turn the mountain in 3D, see when the first sun reaches the top today, and save it as a poster.">
+<meta name="theme-color" content="#f3b838">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23f3b838'/%3E%3Cpath d='M3 28L15 5l5 8 9 15z' fill='%231f1b4d'/%3E%3Cpath d='M15 5l-5 10 4 3 1 10H3z' fill='%23dc4a2f'/%3E%3C/svg%3E">
+<meta name="live" content="https://data-production-e0570fcf.up.railway.app/">
+<meta name="pages" content="/swiss-mountains/">
+<meta name="other" content="/de/schweizer-berge/">
+<meta name="root" content="/swiss-mountains/">
+<link rel="alternate" hreflang="en" href="https://swissmaps.org/swiss-mountains/pilatus/">
+<link rel="alternate" hreflang="de" href="https://swissmaps.org/de/schweizer-berge/pilatus/">
+<link rel="alternate" hreflang="x-default" href="https://swissmaps.org/swiss-mountains/pilatus/">
+<link rel="canonical" href="https://swissmaps.org/swiss-mountains/pilatus/">
+<meta property="og:site_name" content="Swiss Maps">
+<meta property="og:title" content="How high is Mount Pilatus?">
+<meta property="og:description" content="Mount Pilatus is 2,128 m high. Turn the mountain in 3D, see when the first sun reaches the top today, and save it as a poster.">
+<meta property="og:image" content="https://swissmaps.org/swiss-mountains/share.jpg">
+<meta property="og:url" content="https://swissmaps.org/swiss-mountains/pilatus/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/swiss-mountains/spartan.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Spartan;src:url(/swiss-mountains/spartan.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{--ink:#1f1b4d;--sun:#f3b838;--deep:#e3a21f;--red:#cf3a22;--paper:#fff3d2;--on:#1f1b4d}
+*{box-sizing:border-box}
+html{background:var(--sun)}
+body{margin:0;font:400 18px/1.34 Spartan,"Avenir Next","Century Gothic",sans-serif;color:var(--ink);background:var(--sun);-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer;text-align:left}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
+p,h1,h2{margin:0}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:3px}
+[hidden]{display:none!important}
+main{display:grid;grid-template-rows:minmax(0,1fr) auto;height:100vh;height:100svh;min-height:640px}
+#map{position:relative;overflow:hidden;isolation:isolate;background:#8cc3d0}
+#c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+#c:active{cursor:grabbing}
+[data-v=row] #c,[data-v=row] #knobs,[data-v=row] #labels{visibility:hidden}
+#labels{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#head{position:absolute;left:36px;top:26px;max-width:min(620px,48vw);z-index:4;pointer-events:none;color:var(--on);transition:color .5s}
+[data-dark] #map{--on:#fff3d2}
+h1{font-weight:600;font-size:clamp(34px,3.1vw,48px);line-height:.98;letter-spacing:-.02em;text-wrap:balance}
+#big{font-weight:800;font-size:clamp(84px,9.4vw,150px);line-height:.86;letter-spacing:-.045em;margin-top:16px;white-space:nowrap}
+[data-v=row] #big{font-weight:700;font-size:clamp(24px,2.1vw,32px);line-height:1.1;letter-spacing:-.02em;margin-top:10px}
+[data-v=row] #head{max-width:none;left:auto;right:36px;text-align:right}
+@media(min-width:981px){[data-v=row] #allmaps{justify-content:flex-end}}
+.lab{position:absolute;left:0;top:0;white-space:nowrap;font-weight:600;font-size:16px;line-height:1;opacity:0;transition:opacity .3s,color .5s;color:var(--on)}
+.lab.on{opacity:1}
+.lab span{position:absolute;left:0;bottom:16px;translate:-50% 0}
+.lab::before{content:'';position:absolute;left:-1px;top:-13px;width:2px;height:10px;background:currentColor}
+#row{position:absolute;inset:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;z-index:2;container-type:size;background:linear-gradient(#5cb0cf,#a4d2d2 45%,#e7ecd0 82%)}
+#row::-webkit-scrollbar{display:none}
+[data-v=peak] #row{visibility:hidden}
+#stage{--band:72px;--km:calc((100cqh - var(--band) - 128px)/4.634);--w:calc(var(--km)*5.2);--step:max(132px,calc((100cqw - 370px)/7));--pad:130px;position:relative;height:100%;min-width:100%;width:calc(var(--pad) + var(--step)*7 + 230px)}
+#stage::after{content:'';position:absolute;inset:auto 0 0;height:var(--band);background:#2b2a5c;z-index:30}
+.lvl.zero{bottom:var(--band);z-index:62;border-color:rgba(255,243,210,.4);color:var(--paper)}
+.lvl.zero b{padding-top:9px}
+.up .lvl:not(.zero){visibility:hidden}
+.lvl{position:absolute;left:0;right:0;height:0;bottom:calc(var(--band) + var(--km)*var(--n));border-top:1px solid rgba(31,27,77,.25);display:flex;justify-content:flex-end}
+.lvl b{position:sticky;right:36px;font-weight:500;font-size:16px;line-height:1;padding:6px 0 0;height:22px}
+#stage a,#stage img{position:absolute;left:0;bottom:var(--band);width:var(--w);height:calc(var(--km)*4.7);display:block;--x:calc(var(--pad) + var(--step)*var(--i) - var(--w)/2);transform:translateX(var(--x));transition:transform .9s cubic-bezier(.3,.8,.3,1)}
+#stage img{transform:translate(var(--x),calc(var(--km)*var(--y,0)))}
+#stage a{color:var(--ink);text-decoration:none;pointer-events:none;z-index:60}
+#stage a.low{color:var(--paper);z-index:61}
+#stage span{position:absolute;left:50%;bottom:calc(var(--km)*(var(--h) - var(--y,0)));translate:-50% 0;text-align:center;font-weight:600;font-size:17px;line-height:1.02;white-space:nowrap;pointer-events:auto;padding:6px 4px 7px;transition:bottom .9s cubic-bezier(.3,.8,.3,1)}
+#stage .low span{bottom:calc(var(--band)*-1 + 8px)}
+#stage span small{display:block;font-weight:400;font-size:16px;margin-top:3px}
+#stage em{position:absolute;pointer-events:auto;left:34%;right:34%;bottom:0;height:calc(var(--km)*(var(--h) - var(--y,0)))}
+#stage a:hover span,#stage a:focus-visible span{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+#knobs{position:absolute;right:20px;bottom:20px;display:grid;gap:7px;z-index:4}
+#knobs button{height:44px;width:44px;background:var(--sun);border-radius:50%;display:grid;place-items:center}
+#knobs button:hover{background:var(--paper)}
+#knobs svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round}
+#busy{position:absolute;left:50%;top:50%;translate:-50% -50%;z-index:6;background:var(--sun);border-radius:7px;padding:13px 18px 11px;font-weight:600}
+#panel{padding:0 36px 22px;min-width:0}
+#pick{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:0 4px;margin:0 -8px;border-bottom:2px solid var(--ink)}
+#pick a{display:flex;flex-direction:column;text-decoration:none;font-size:14.5px;line-height:1.02;font-weight:500;text-align:center;padding:12px 2px 9px;min-width:0}
+#pick img{width:min(100%,80px);height:auto;aspect-ratio:4/3;margin:0 auto;display:block;border-radius:4px;background:#8cc3d0}
+#pick span{margin-top:8px;min-height:2.04em}
+#pick a:hover img{outline:2px solid var(--ink)}
+#pick a[aria-current]{font-weight:700}
+#pick a[aria-current] img,#pick a[aria-current]:hover img{outline:4px solid var(--red)}
+[data-v=row] #pick{display:none}
+#body{display:grid;grid-template-columns:minmax(280px,1.15fr) minmax(300px,1.3fr) minmax(230px,.8fr);gap:14px 60px;align-items:start;padding-top:16px;min-height:116px}
+[data-v=row] #light,[data-v=row] #do,[data-v=peak] #base{display:none}
+h2{font-weight:700;font-size:19px;line-height:1.2;letter-spacing:-.005em}
+#tell{display:grid;gap:7px}
+#light h2{display:flex;justify-content:space-between;align-items:baseline}
+#clock{font-weight:700;font-variant-numeric:tabular-nums}
+#track{position:relative;padding-bottom:22px;margin-top:3px}
+#t{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer;display:block}
+#t::-webkit-slider-runnable-track{height:12px;border-radius:6px;background:var(--day,linear-gradient(90deg,#1f2a66,#e07a5a 22%,#fff3d2 40%,#fff3d2 60%,#e07a5a 78%,#1f2a66))}
+#t::-moz-range-track{height:12px;border-radius:6px;background:var(--day,linear-gradient(90deg,#1f2a66,#e07a5a 22%,#fff3d2 40%,#fff3d2 60%,#e07a5a 78%,#1f2a66))}
+#t::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;margin-top:-11px;border-radius:50%;background:var(--red);border:5px solid var(--sun);box-shadow:0 0 0 2px var(--ink)}
+#t::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--red);border:5px solid var(--sun);box-shadow:0 0 0 2px var(--ink)}
+#rise,#set,#day{position:absolute;top:40px;translate:-50% 0;font-size:16px;line-height:1.1;white-space:nowrap;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;padding:3px 0}
+.two{display:flex;gap:22px}
+.two button{font-weight:500;padding:3px 0 2px;border-bottom:3px solid transparent}
+.two button:hover{border-color:var(--deep)}
+.two [aria-pressed=true]{font-weight:700;border-color:var(--red)}
+#day{left:50%}
+#why{margin-top:9px}
+#do{display:grid;gap:8px;justify-items:start}
+#ways{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+#save{background:var(--ink);color:var(--paper);font-weight:600;padding:12px 18px 10px;border-radius:7px;line-height:1.1}
+#save:hover{background:#35306f}
+#more{border-top:2px solid var(--ink);margin:0 36px;padding:32px 0 60px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 44px}
+@media(max-width:1300px) and (min-width:981px){#more{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#more h2{font-size:25px;line-height:1.05;margin-bottom:10px;letter-spacing:-.015em}
+#more p+p{margin-top:9px}
+@media(max-height:780px) and (min-width:981px){#pick a{padding:8px 2px 6px}#pick img{width:min(100%,62px)}#big{font-size:clamp(70px,8vw,112px)}h1{font-size:clamp(30px,2.8vw,40px)}}
+@media(max-width:1300px) and (min-width:981px){#body{gap:14px 36px}#pick{display:flex;overflow-x:auto;scrollbar-width:none}#pick::-webkit-scrollbar{display:none}#pick a{flex:0 0 84px}}
+@media(max-width:980px){main{display:block;height:auto;min-height:0}#map{height:66vh;height:66svh;min-height:430px;max-height:760px}#head,[data-v=row] #head{left:18px;right:18px;top:16px;max-width:none;text-align:left}h1{font-size:clamp(28px,8vw,46px)}#big{font-size:clamp(76px,22vw,150px);margin-top:10px}[data-v=row] #big{font-size:clamp(20px,5.4vw,30px);margin-top:8px}#panel{padding:0 0 26px}#pick{display:flex;overflow-x:auto;gap:4px;margin:0;padding:0 12px;scrollbar-width:none}#pick::-webkit-scrollbar{display:none}#pick a{flex:0 0 88px;font-size:15px;padding:12px 2px 8px}#pick img{width:80px}#body{display:flex;flex-direction:column;align-items:stretch;gap:22px;padding:18px 18px 0}#light{order:-1}#more{margin:0 18px;grid-template-columns:1fr;padding:26px 0 44px;gap:28px}#knobs{right:12px;bottom:12px}.lvl b{right:14px}.lvl{display:none}#stage{--band:68px;--km:calc((100cqh - var(--band) - 218px)/4.634);--pad:84px}.two{gap:26px}#rise,#set,#day{font-size:16px}}
+@media(min-width:600px) and (max-width:980px){#stage{--km:calc((100cqh - var(--band) - 250px)/4.634)}}
+@media(max-width:350px){#light h2{font-size:17px}}
+@media(prefers-reduced-motion:reduce){.lab,#stage a,#stage img,#stage span,#head{transition:none}}
+</style>
+<style>
+#load{position:absolute;inset:0;z-index:9;background:#8cc3d0;color:#fff3d2;transition:opacity .45s}
+#load.gone{opacity:0;pointer-events:none}
+#load img{position:absolute;object-fit:fill}
+
+#load p{position:absolute;left:calc(0px + 20px);right:20px;bottom:30px;margin:0;text-align:center;font-size:17px;font-weight:500;line-height:1.4}
+#load .n{font-variant-numeric:tabular-nums}
+#load i{display:block;position:relative;width:260px;max-width:80%;height:6px;margin:10px auto 0;border-radius:3px;overflow:hidden}
+#load i:before{content:'';position:absolute;inset:0;background:#fff3d2;opacity:.25}
+#load .b{display:block;position:relative;width:3%;height:100%;border-radius:3px;background:#fff3d2;transition:width .3s}
+@media (max-width:699px){#load{background:#8cc3d0}
+
+#load p{left:10px;right:10px;bottom:26px}}
+@media (prefers-reduced-motion:reduce){#load,#load .b{transition:none}}
+#load{container-type:size;z-index:3;overflow:hidden}#load img{--k:min(50cqh/1.55,50cqw/1.7);max-width:none;height:auto;width:calc(var(--k)*9.6100);left:calc(50% + clamp(10cqw,33cqw - 24cqh,20cqw) - var(--k)*6.3426);top:calc(35cqh - var(--k)*1.4105);}@media(max-width:699px){#load img{width:calc(var(--k)*3.6040);left:calc(50% + 2cqw - var(--k)*1.8741);top:calc(47cqh - var(--k)*2.6513);}}#load p{width:max-content;max-width:90%;left:50%;right:auto;translate:-50% 0;background:#1f1b4d;border-radius:7px;padding:11px 17px 13px;font-size:16px}#load i{max-width:100%}</style>
+<style>#allmaps{display:flex;flex-wrap:wrap;gap:0 20px;order:-4;position:relative;pointer-events:auto;margin:-8px 0 2px;padding:0;font-size:16px;line-height:1.2;font-weight:500;letter-spacing:0;color:inherit}#allmaps a{display:block;padding:8px 0;color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}</style>
+<script src="/count.js" defer></script>
+</head>
+<body>
+<main data-v="peak">
+<section id="map" aria-label="3D view"><canvas id="c" tabindex="0" aria-label="The mountain in 3D. Drag to turn it, use the arrow keys, plus and minus."></canvas><div id="row" tabindex="-1"><div id="stage"><div class="lvl" style="--n:3"><b>3,000 m</b></div><div class="lvl" style="--n:4"><b>4,000 m</b></div><div class="lvl zero"><b id="zero">Sea level</b></div><img data-m="monte-rosa" alt="" width="884" height="799" decoding="async" loading="lazy" src="/swiss-mountains/data/monte-rosa/cut.webp" style="--i:0;z-index:2"><img data-m="matterhorn" alt="" width="884" height="799" decoding="async" loading="lazy" src="/swiss-mountains/data/matterhorn/cut.webp" style="--i:1;z-index:3"><img data-m="finsteraarhorn" alt="" width="884" height="799" decoding="async" loading="lazy" src="/swiss-mountains/data/finsteraarhorn/cut.webp" style="--i:2;z-index:4"><img data-m="jungfrau" alt="" width="884" height="799" decoding="async" loading="lazy" src="/swiss-mountains/data/jungfrau/cut.webp" style="--i:3;z-index:5"><img data-m="piz-bernina" alt="" width="884" height="799" decoding="async" loading="lazy" src="/swiss-mountains/data/piz-bernina/cut.webp" style="--i:4;z-index:6"><img data-m="eiger" alt="" width="884" height="799" decoding="async" loading="lazy" src="/swiss-mountains/data/eiger/cut.webp" style="--i:5;z-index:7"><img data-m="dents-du-midi" alt="" width="884" height="799" decoding="async" loading="lazy" src="/swiss-mountains/data/dents-du-midi/cut.webp" style="--i:6;z-index:8"><img data-m="titlis" alt="" width="884" height="799" decoding="async" loading="lazy" src="/swiss-mountains/data/titlis/cut.webp" style="--i:7;z-index:9"><img data-m="schilthorn" alt="" width="884" height="799" decoding="async" loading="lazy" src="/swiss-mountains/data/schilthorn/cut.webp" style="--i:0.5;z-index:40"><img data-m="saentis" alt="" width="884" height="799" decoding="async" loading="lazy" src="/swiss-mountains/data/saentis/cut.webp" style="--i:1.5;z-index:41"><img data-m="niesen" alt="" width="884" height="799" decoding="async" loading="lazy" src="/swiss-mountains/data/niesen/cut.webp" style="--i:2.5;z-index:42"><img data-m="stockhorn" alt="" width="884" height="799" decoding="async" loading="lazy" src="/swiss-mountains/data/stockhorn/cut.webp" style="--i:3.5;z-index:43"><img data-m="pilatus" alt="" width="884" height="799" decoding="async" loading="lazy" src="/swiss-mountains/data/pilatus/cut.webp" style="--i:4.5;z-index:44"><img data-m="mythen" alt="" width="884" height="799" decoding="async" loading="lazy" src="/swiss-mountains/data/mythen/cut.webp" style="--i:5.5;z-index:45"><img data-m="rigi" alt="" width="884" height="799" decoding="async" loading="lazy" src="/swiss-mountains/data/rigi/cut.webp" style="--i:6.5;z-index:46"><a href="/swiss-mountains/monte-rosa/" data-go="monte-rosa" data-k="monte-rosa" style="--i:0;--h:4.634"><em></em><span>Monte Rosa<small>4,634 m</small></span></a><a href="/swiss-mountains/matterhorn/" data-go="matterhorn" data-k="matterhorn" style="--i:1;--h:4.478"><em></em><span>Matterhorn<small>4,478 m</small></span></a><a href="/swiss-mountains/finsteraarhorn/" data-go="finsteraarhorn" data-k="finsteraarhorn" style="--i:2;--h:4.274"><em></em><span>Finsteraarhorn<small>4,274 m</small></span></a><a href="/swiss-mountains/jungfrau/" data-go="jungfrau" data-k="jungfrau" style="--i:3;--h:4.158"><em></em><span>Jungfrau<small>4,158 m</small></span></a><a href="/swiss-mountains/piz-bernina/" data-go="piz-bernina" data-k="piz-bernina" style="--i:4;--h:4.048"><em></em><span>Piz Bernina<small>4,048 m</small></span></a><a href="/swiss-mountains/eiger/" data-go="eiger" data-k="eiger" style="--i:5;--h:3.967"><em></em><span>Eiger<small>3,967 m</small></span></a><a href="/swiss-mountains/dents-du-midi/" data-go="dents-du-midi" data-k="dents-du-midi" style="--i:6;--h:3.257"><em></em><span>Dents du Midi<small>3,257 m</small></span></a><a href="/swiss-mountains/titlis/" data-go="titlis" data-k="titlis" style="--i:7;--h:3.238"><em></em><span>Titlis<small>3,238 m</small></span></a><a href="/swiss-mountains/schilthorn/" data-go="schilthorn" data-k="schilthorn" class="low" style="--i:0.5;--h:2.969"><em></em><span>Schilthorn<small>2,969 m</small></span></a><a href="/swiss-mountains/saentis/" data-go="saentis" data-k="saentis" class="low" style="--i:1.5;--h:2.502"><em></em><span>Säntis<small>2,502 m</small></span></a><a href="/swiss-mountains/niesen/" data-go="niesen" data-k="niesen" class="low" style="--i:2.5;--h:2.362"><em></em><span>Niesen<small>2,362 m</small></span></a><a href="/swiss-mountains/stockhorn/" data-go="stockhorn" data-k="stockhorn" class="low" style="--i:3.5;--h:2.19"><em></em><span>Stockhorn<small>2,190 m</small></span></a><a href="/swiss-mountains/pilatus/" data-go="pilatus" data-k="pilatus" class="low" style="--i:4.5;--h:2.128"><em></em><span>Mount Pilatus<small>2,128 m</small></span></a><a href="/swiss-mountains/mythen/" data-go="mythen" data-k="mythen" class="low" style="--i:5.5;--h:1.898"><em></em><span>Grosser Mythen<small>1,898 m</small></span></a><a href="/swiss-mountains/rigi/" data-go="rigi" data-k="rigi" class="low" style="--i:6.5;--h:1.797"><em></em><span>Rigi<small>1,797 m</small></span></a></div></div><div id="labels"></div><div id="head"><nav id="allmaps" aria-label="Swiss Maps"><a href="/">All Swiss maps</a><a href="/about/">About</a><a href="/de/schweizer-berge/pilatus/" lang="de" hreflang="de" onclick="this.hash=location.hash">Deutsch</a></nav><h1 id="title">How high is Mount Pilatus?</h1><p id="big" aria-live="polite">2,128 m</p></div><p id="busy" role="status" hidden></p><div id="knobs"><button id="in" type="button" aria-label="Closer"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button><button id="out" type="button" aria-label="Further away"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button></div><div id="load"><picture><source media="(max-width:699px)" srcset="start-phone.webp"><img src="start.webp" alt="" fetchpriority="high"></picture><p role="status"><span class="w">The map is loading</span> <span class="n"></span><i><b class="b"></b></i></p></div></section>
+<section id="panel"><nav id="pick" aria-label="Mountains"><a href="/swiss-mountains/" data-go="" class="all"><img alt="" width="176" height="132" loading="lazy" decoding="async" src="/swiss-mountains/data/all.webp"><span>All mountains</span></a><a href="/swiss-mountains/monte-rosa/" data-go="monte-rosa"><img alt="" width="176" height="132" loading="lazy" decoding="async" src="/swiss-mountains/data/monte-rosa/small.webp"><span>Monte Rosa</span></a><a href="/swiss-mountains/matterhorn/" data-go="matterhorn"><img alt="" width="176" height="132" loading="lazy" decoding="async" src="/swiss-mountains/data/matterhorn/small.webp"><span>Matterhorn</span></a><a href="/swiss-mountains/finsteraarhorn/" data-go="finsteraarhorn"><img alt="" width="176" height="132" loading="lazy" decoding="async" src="/swiss-mountains/data/finsteraarhorn/small.webp"><span>Finsteraar&shy;horn</span></a><a href="/swiss-mountains/jungfrau/" data-go="jungfrau"><img alt="" width="176" height="132" loading="lazy" decoding="async" src="/swiss-mountains/data/jungfrau/small.webp"><span>Jungfrau</span></a><a href="/swiss-mountains/piz-bernina/" data-go="piz-bernina"><img alt="" width="176" height="132" loading="lazy" decoding="async" src="/swiss-mountains/data/piz-bernina/small.webp"><span>Piz Bernina</span></a><a href="/swiss-mountains/eiger/" data-go="eiger"><img alt="" width="176" height="132" loading="lazy" decoding="async" src="/swiss-mountains/data/eiger/small.webp"><span>Eiger</span></a><a href="/swiss-mountains/dents-du-midi/" data-go="dents-du-midi"><img alt="" width="176" height="132" loading="lazy" decoding="async" src="/swiss-mountains/data/dents-du-midi/small.webp"><span>Dents du Midi</span></a><a href="/swiss-mountains/titlis/" data-go="titlis"><img alt="" width="176" height="132" loading="lazy" decoding="async" src="/swiss-mountains/data/titlis/small.webp"><span>Titlis</span></a><a href="/swiss-mountains/schilthorn/" data-go="schilthorn"><img alt="" width="176" height="132" loading="lazy" decoding="async" src="/swiss-mountains/data/schilthorn/small.webp"><span>Schilthorn</span></a><a href="/swiss-mountains/saentis/" data-go="saentis"><img alt="" width="176" height="132" loading="lazy" decoding="async" src="/swiss-mountains/data/saentis/small.webp"><span>Säntis</span></a><a href="/swiss-mountains/niesen/" data-go="niesen"><img alt="" width="176" height="132" loading="lazy" decoding="async" src="/swiss-mountains/data/niesen/small.webp"><span>Niesen</span></a><a href="/swiss-mountains/stockhorn/" data-go="stockhorn"><img alt="" width="176" height="132" loading="lazy" decoding="async" src="/swiss-mountains/data/stockhorn/small.webp"><span>Stockhorn</span></a><a href="/swiss-mountains/pilatus/" data-go="pilatus" aria-current="page"><img alt="" width="176" height="132" loading="lazy" decoding="async" src="/swiss-mountains/data/pilatus/small.webp"><span>Mount Pilatus</span></a><a href="/swiss-mountains/mythen/" data-go="mythen"><img alt="" width="176" height="132" loading="lazy" decoding="async" src="/swiss-mountains/data/mythen/small.webp"><span>Grosser Mythen</span></a><a href="/swiss-mountains/rigi/" data-go="rigi"><img alt="" width="176" height="132" loading="lazy" decoding="async" src="/swiss-mountains/data/rigi/small.webp"><span>Rigi</span></a></nav><div id="body"><div id="tell"><p id="txt">The steepest cog railway in the world has gone up here since 1889. It climbs up to 48 m on every 100 m. <a href="https://pilatus.ch/en/railway-cableways/cogwheel-railway">Source</a></p><p id="first"></p></div>
+<div id="base"><h2>Measured from</h2><p class="two"><button type="button" data-b="sea" aria-pressed="true">the sea</button><button type="button" data-b="town" aria-pressed="false">the place below</button></p><p id="why"></p></div>
+<div id="light"><h2><label for="t">Move the sun</label><output id="clock" for="t"></output></h2><div id="track"><input id="t" type="range" min="0" max="1" step="0.001" value="0.3"><button id="rise" type="button"></button><button id="day" type="button"></button><button id="set" type="button"></button></div></div>
+<div id="do"><p class="two"><button type="button" data-s="0" aria-pressed="true">Summer</button><button type="button" data-s="1" aria-pressed="false">Winter</button></p><p><button id="ways" type="button" aria-pressed="false">Show railways and cable cars</button></p><p><button id="save" type="button">Save as a poster</button></p></div></div></section>
+</main>
+<div id="more"><section><h2>Is the Matterhorn the second highest?</h2><p>No. After Monte Rosa come the Dom (4,546 m), the Liskamm (4,532 m), the Weisshorn (4,505 m) and the Täschhorn (4,491 m).</p><p>This page shows 15 mountains that many people look for, not the 15 highest.</p></section>
+<section><h2>When does the summit glow?</h2><p>In the first and last minutes of sun the light is orange. The summit catches it while the valley still lies in the shade.</p><p>The times are calculated, with every mountain that stands in the way. Clouds are not.</p><p>Each picture opens on a day when the light suits the mountain. Tap Today to see the sun of today.</p></section>
+<section><h2>What is real, what is drawn?</h2><p>The shape of every mountain is real. It comes from the <a href="https://www.swisstopo.admin.ch/en/height-model-swissalti3d">height model of swisstopo</a>, with a point every 2 m.</p><p>The colours are drawn like an old travel poster. The snow of the winter view is drawn too.</p><p>Where all mountains stand together, each one is cut out of its surroundings, so the slopes at its edges are drawn.</p><p>Houses and single trees are missing.</p></section>
+<section><h2>Where the data comes from</h2><p>Heights, names, photos and railways are from swisstopo.</p><p>Forest and meadows are from <a href="https://esa-worldcover.org/">ESA WorldCover</a> (CC BY 4.0), with Copernicus data from 2021.</p></section></div>
+<script>(() => {
+  const L = document.getElementById('load'), $ = s => L.querySelector(s), ALL = 1179087 || 4e6, F = window.fetch, val = {}; let got = 0, on = true, typed = null, hit = null;
+  const say = t => { $('.w').textContent = t }, key = b => b.id ? '#' + b.id : b.textContent.replace(/\s+/g, ' ').trim();
+  const add = window.mapBytes = n => { got += n; if (on) { const p = Math.min(99, Math.round(got / ALL * 100)) + '%'; $('.b').style.width = p; $('.n').textContent = p } };
+  window.fetch = async (u, o) => { if (!on) return F(u, o); let r; for (let k = 0; ; k++) try { r = await F(u, o); break } catch (e) { if (k > 2 || o) throw e; await new Promise(r => setTimeout(r, 500 * (k + 1))) } if (!r.ok || !r.body || !on) return r; return new Response(r.body.pipeThrough(new TransformStream({ transform(c, k) { add(c.byteLength); k.enqueue(c) } })), { status: r.status, headers: r.headers }) };
+  const inp = e => { if (on && e.target.id) typed = { id: e.target.id, v: e.target.value } }, sub = e => { if (on) { e.preventDefault(); e.stopPropagation(); say('The map is loading, then you can go on') } }, clk = e => { if (!on || !e.isTrusted) return; const b = e.target.closest('button'); if (!b || L.contains(b)) return; e.preventDefault(); e.stopPropagation(); hit = key(b); say('The map is loading, then this opens') };
+  addEventListener('input', inp, true); addEventListener('submit', sub, true); addEventListener('click', clk, true);
+  const end = () => { if (!on) return; on = false; window.fetch = F; removeEventListener('input', inp, true); removeEventListener('submit', sub, true); removeEventListener('click', clk, true); $('.b').style.width = '100%';
+    requestAnimationFrame(() => requestAnimationFrame(() => { L.classList.add('gone'); setTimeout(() => L.remove(), 600); if (typed?.v) { const e = document.getElementById(typed.id); if (e) { e.focus({ preventScroll: true }); e.value = typed.v; e.dispatchEvent(new Event('input', { bubbles: true })) } } else if (hit) [...document.querySelectorAll('button')].find(b => key(b) === hit)?.click() })) };
+  for (const k of ['ready', 'loaded']) Object.defineProperty(window, k, { configurable: true, get: () => val[k], set(v) { val[k] = v; if (v) end() } });
+  window.noMap = () => { if (on) { say('The map could not load. Reload the page to try again.'); $('.n').textContent = ''; $('i').remove() } };
+})();</script>
+<script type="module" src="/swiss-mountains/app.js?my6hy5cp"></script>
+</body>
+</html>
