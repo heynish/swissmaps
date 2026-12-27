@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Polarlichter heute in St. Gallen, der echte Blick nach Norden</title>
+<meta property="og:locale" content="de_CH">
+<meta name="description" content="Schau von St. Gallen aus über die echten Hügel nach Norden und sieh, wie hoch die Polarlichter heute oder bei einem starken Sturm stehen.">
+<meta name="theme-color" content="#0c0a1e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230c0a1e'/%3E%3Cpath d='M4 21c4-6 8-2 12-6s8-3 12-7v9c-4 4-8 2-12 5s-8 1-12 5z' fill='%23ff4f86'/%3E%3Cpath d='M4 27c4-4 8 0 12-4s8-1 12-5v4c-4 3-8 1-12 4s-8 0-12 3z' fill='%237df0b4'/%3E%3C/svg%3E">
+<meta name="live" content="https://data-production-e0570fcf.up.railway.app/">
+<meta name="pages" content="/de/polarlichter/">
+<meta name="other" content="/northern-lights/">
+<meta name="root" content="/northern-lights/">
+<link rel="alternate" hreflang="en" href="https://swissmaps.org/northern-lights/st-gallen/">
+<link rel="alternate" hreflang="de" href="https://swissmaps.org/de/polarlichter/st-gallen/">
+<link rel="alternate" hreflang="x-default" href="https://swissmaps.org/northern-lights/st-gallen/">
+<link rel="canonical" href="https://swissmaps.org/de/polarlichter/st-gallen/">
+<meta property="og:site_name" content="Swiss Maps">
+<meta property="og:title" content="Sieht man heute Polarlichter in St. Gallen?">
+<meta property="og:description" content="Schau von St. Gallen aus über die echten Hügel nach Norden und sieh, wie hoch die Polarlichter heute oder bei einem starken Sturm stehen.">
+<meta property="og:image" content="https://swissmaps.org/northern-lights/share.jpg">
+<meta property="og:url" content="https://swissmaps.org/de/polarlichter/st-gallen/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/northern-lights/fam.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Fam;src:url(/northern-lights/fam.woff2) format('woff2');font-weight:400 700;font-display:swap}
+:root{--night:#0c0a1e;--line:#3a3466;--mint:#8ff0bd;--rasp:#ff7fa3;--amber:#ffc95c}
+*{box-sizing:border-box}
+html{background:var(--night)}
+body{margin:0;font:400 17px/1.42 Fam,"Helvetica Neue",Arial,sans-serif;color:#fff;background:var(--night);-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer;text-align:left}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
+p,h1,h2{margin:0}
+:focus-visible{outline:3px solid var(--mint);outline-offset:3px;border-radius:3px}
+[hidden]{display:none!important}
+main{display:grid;grid-template-rows:minmax(0,1fr) auto;height:100vh;height:100svh;min-height:600px}
+#map{position:relative;overflow:hidden;isolation:isolate;background:#07061a}
+#c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+#c:active{cursor:grabbing}
+[data-v=stand] #c{cursor:crosshair}
+#over,#labels{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;pointer-events:none}
+#over path{fill:none;stroke:#fff;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:1 7}
+#head{position:absolute;left:34px;top:24px;max-width:min(690px,60vw);z-index:4;pointer-events:none;text-shadow:0 1px 14px rgba(7,6,26,.75)}
+h1{font-weight:700;font-size:clamp(38px,3.6vw,54px);line-height:.98;letter-spacing:-.018em;text-wrap:balance}
+#big{font-weight:600;font-size:clamp(21px,1.75vw,26px);line-height:1.2;margin-top:13px;max-width:25em;color:var(--mint);text-wrap:balance}
+#big.yes,[data-v=stand] #big{color:#fff}
+#map::after{content:'';position:absolute;left:0;top:0;width:min(1000px,96vw);height:min(470px,78%);background:radial-gradient(ellipse at 0 0,rgba(7,6,26,.62),rgba(7,6,26,.34) 48%,transparent 71%);pointer-events:none;z-index:3;opacity:0;transition:opacity .6s}
+[data-v=stand] #map::after,[data-v=place] #map::after{opacity:1}
+.lab{position:absolute;left:0;top:0;white-space:nowrap;font-weight:600;font-size:16px;line-height:1.1;opacity:0;transition:opacity .3s;will-change:transform;text-shadow:0 0 6px #07061a,0 0 3px #07061a,0 1px 2px #07061a}
+.lab.on{opacity:1}
+.lab span{position:absolute;left:0;bottom:9px;translate:-50% 0}
+.lab.low span{bottom:auto;top:9px}
+.lab.side span{bottom:auto;top:-9px;left:11px;translate:0 0}
+.lab::before{content:'';position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #07061a}
+.lab.km::before,.lab.az::before{display:none}
+.lab.km span{font-size:22px;font-weight:700;top:-13px;left:13px;bottom:auto;translate:0 0}
+.lab.az span{font-size:15px;bottom:-24px}
+.lab.tap{pointer-events:auto;cursor:pointer}
+.lab.tap::after{content:'';position:absolute;left:-20px;top:-22px;width:40px;height:40px}
+.lab.tap:hover span{text-decoration:underline;text-underline-offset:3px}
+.lab.free::before{background:var(--amber)}
+#keyb{position:absolute;right:20px;top:24px;z-index:4;display:none;font-size:15px;line-height:1.2;background:var(--night);padding:10px 13px 11px;border-radius:7px}
+#keyb i{display:block;width:100%;height:12px;border-radius:3px;margin-bottom:6px;background:linear-gradient(90deg,#3a3170,#a82a62 45%,#e0496a 68%,#ffcb5c)}
+#keyb div{display:flex;justify-content:space-between;gap:20px}
+[data-v=stand] #keyb{display:block}
+#knobs{position:absolute;right:20px;bottom:20px;display:grid;gap:7px;z-index:4}
+#knobs button{height:44px;width:44px;background:#1c1840;border-radius:7px;display:grid;place-items:center}
+#knobs button:hover{background:#231d4d}
+#knobs svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round}
+#panel{display:grid;grid-template-columns:minmax(290px,1.02fr) minmax(280px,1fr) minmax(330px,1.25fr);gap:14px 52px;padding:0 34px 20px;align-items:start}
+#go{grid-column:1/-1;display:flex;align-items:center;gap:30px;border-top:1px solid var(--line)}
+#go a{text-decoration:none;font-weight:600;font-size:18px;padding:13px 0 12px;margin-top:-1px;border-top:4px solid transparent}
+#go a:hover{border-color:#6a61a8}
+#go a[aria-current]{border-color:var(--rasp)}
+#find{position:relative;margin-left:auto;width:290px}
+#find input{width:100%;height:42px;background:#1c1840;border:1px solid #6a61a8;border-radius:7px;padding:0 13px 1px;font-size:17px}
+#find input::placeholder{color:#c9c4ee;opacity:1}
+#hits{position:absolute;left:0;right:0;bottom:48px;z-index:9;background:#fff;color:var(--night);border-radius:7px;overflow:hidden;box-shadow:0 6px 30px rgba(7,6,26,.6)}
+#hits button{display:block;width:100%;padding:9px 13px 10px;font-weight:500}
+#hits button:hover,#hits [aria-selected=true]{background:#e4dffb}
+#body{display:contents}
+h2{font-weight:600;font-size:18px;line-height:1.25}
+#tell{display:grid;gap:5px;min-height:122px;align-content:start}
+#track{position:relative;height:44px;margin-top:22px}
+#now{position:absolute;top:-19px;translate:-50% 0;font-size:15px;line-height:18px;white-space:nowrap;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+#now::after{content:'';position:absolute;left:50%;top:21px;width:2px;height:11px;margin-left:-1px;background:#fff}
+#k{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer;display:block}
+#k::-webkit-slider-runnable-track{height:14px;border-radius:7px;background:linear-gradient(90deg,#1d5a48,#57d79a 34%,#c98aa0 62%,#ff4f86 84%,#ff2f6e)}
+#k::-moz-range-track{height:14px;border-radius:7px;background:linear-gradient(90deg,#1d5a48,#57d79a 34%,#c98aa0 62%,#ff4f86 84%,#ff2f6e)}
+#k::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-8px;border-radius:50%;background:#fff;border:5px solid var(--night);box-shadow:0 0 0 2px #fff}
+#k::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:5px solid var(--night);box-shadow:0 0 0 2px #fff}
+#bars{height:86px;margin-top:8px;cursor:pointer;touch-action:pan-y;position:relative}
+#bars svg{width:100%;height:100%;display:block;overflow:visible}
+#bars text{fill:#fff;font:400 14px Fam,sans-serif}
+#which{margin-top:4px;max-height:4.4em;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#6a61a8 transparent}
+#which button{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;white-space:nowrap}
+#which [aria-pressed=true]{color:#ffb3c7;font-weight:600;text-decoration-thickness:2px}
+#more{border-top:1px solid var(--line);margin:0 34px;padding:34px 0 60px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 52px}
+#more h2{font-size:23px;line-height:1.15;margin-bottom:9px;letter-spacing:-.005em}
+#more p+p{margin-top:9px}
+#more nav{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 24px;align-items:baseline}
+#more nav h2{font-size:18px;margin:0}
+#more nav a{padding:5px 0}
+@media(max-height:760px) and (min-width:981px){h1{font-size:36px}#big{font-size:20px;margin-top:9px}#tell{min-height:100px}#bars{height:66px}}
+@media(max-width:1180px) and (min-width:981px){#panel{gap:14px 34px;grid-template-columns:minmax(250px,1fr) minmax(230px,.9fr) minmax(300px,1.1fr)}#go{gap:22px}}
+@media(max-width:980px){main{display:block;height:auto;min-height:0}#map{height:66vh;height:66svh;min-height:430px;max-height:760px}#head{left:18px;right:18px;top:15px;max-width:620px}h1{font-size:clamp(31px,8.6vw,50px)}#big{font-size:clamp(18.5px,5vw,25px);margin-top:9px}#panel{display:flex;flex-direction:column;align-items:stretch;gap:20px;padding:0 18px 26px}#go{flex-wrap:wrap;gap:0 22px;justify-content:flex-start}#go a{font-size:17px;padding:11px 0 10px}#find{width:100%;margin:2px 0 0}#find input{height:46px}#hits{bottom:auto;top:51px}#tell{min-height:0;order:2}#years{order:3}#more{margin:0 18px;grid-template-columns:1fr;padding:26px 0 44px;gap:28px}#knobs{right:12px;bottom:12px}#keyb{top:auto;bottom:12px;left:12px;right:auto;padding:8px 11px 9px}.lab{font-size:15px}.lab.km span{font-size:19px}}
+@media(max-width:400px){#go{gap:0 16px}#go a{font-size:16.5px}}
+@media(max-width:340px){#go{gap:0 13px}#go a{font-size:15.5px}}
+@media(prefers-reduced-motion:reduce){.lab{transition:none}}
+</style>
+<style>
+#load{position:absolute;inset:0;z-index:9;background:#07061a;color:#ffffff;transition:opacity .45s}
+#load.gone{opacity:0;pointer-events:none}
+#load img{position:absolute;object-fit:fill}
+
+#load p{position:absolute;left:calc(0px + 20px);right:20px;bottom:92px;margin:0;text-align:center;font-size:17px;font-weight:500;line-height:1.4}
+#load .n{font-variant-numeric:tabular-nums}
+#load i{display:block;position:relative;width:260px;max-width:80%;height:6px;margin:10px auto 0;border-radius:3px;overflow:hidden}
+#load i:before{content:'';position:absolute;inset:0;background:#ffffff;opacity:.25}
+#load .b{display:block;position:relative;width:3%;height:100%;border-radius:3px;background:#ffffff;transition:width .3s}
+@media (max-width:699px){#load{background:#07061a}
+
+#load p{left:10px;right:10px;bottom:84px}}
+@media (prefers-reduced-motion:reduce){#load,#load .b{transition:none}}
+#load{container-type:size;z-index:2}#load img{left:50%;top:0;translate:-50% 0;max-width:none;height:100%;width:calc(100cqh*2.9688)}@media(max-width:699px){#load img{width:calc(100cqh*1.2321)}}#load p{width:max-content;max-width:90%;left:50%;right:auto;translate:-50% 0;background:#1c1840;border-radius:7px;padding:10px 17px 13px;font-size:16px}#load i{max-width:100%}</style>
+<style>#allmaps{display:flex;flex-wrap:wrap;gap:0 20px;order:-4;position:relative;pointer-events:auto;margin:-8px 0 2px;padding:0;font-size:16px;line-height:1.2;font-weight:500;letter-spacing:0;color:inherit}#allmaps a{display:block;padding:8px 0;color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}</style>
+<script src="/count.js" defer></script>
+</head>
+<body>
+<main data-v="space">
+<section id="map" aria-label="Ansicht in 3D"><canvas id="c" tabindex="0" aria-label="Die Erde bei Nacht mit den Polarlichtern. Zieh zum Drehen oder nimm die Pfeiltasten, Plus und Minus."></canvas><svg id="over" aria-hidden="true"><path/></svg><div id="labels"></div><div id="head"><nav id="allmaps" aria-label="Swiss Maps"><a href="/">Alle Karten</a><a href="/de/about/">Über die Karten</a><a href="/northern-lights/st-gallen/" lang="en" hreflang="en" onclick="this.hash=location.hash">English</a></nav><h1 id="title">Sieht man heute Polarlichter in St. Gallen?</h1><p id="big" aria-live="polite">Dafür müssen sie näher als etwa 1’000 km kommen.</p></div><div id="keyb"><i></i><div><span>Berge im Weg</span><span>freie Sicht</span></div></div><div id="knobs"><button id="in" type="button" aria-label="Näher"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button><button id="out" type="button" aria-label="Weiter weg"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button></div><div id="load"><picture><source media="(max-width:699px)" srcset="/northern-lights/st-gallen/start-phone.webp"><img src="/northern-lights/st-gallen/start.webp" alt="" fetchpriority="high"></picture><p role="status"><span class="w">Die Karte lädt</span> <span class="n"></span><i><b class="b"></b></i></p></div></section>
+<section id="panel"><div id="go"><a href="/de/polarlichter/" data-go="space">Aus dem All</a><a href="/de/polarlichter/beste-orte/" data-go="stand">Beste Orte</a><a href="/de/polarlichter/bern/" data-go="place" aria-current="true">Dein Ort</a><form id="find" role="search"><input id="q" type="text" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="search" placeholder="Dein Ort" aria-label="Dein Ort"><div id="hits" role="listbox" hidden></div></form></div><div id="body"><div id="tell"><p id="txt">Schau von St. Gallen aus über die echten Hügel nach Norden und sieh, wie hoch die Polarlichter heute oder bei einem starken Sturm stehen.</p><p id="sky2"></p></div>
+<div id="storm"><h2 id="sl">Mach den Sturm stärker</h2><div id="track"><button id="now" type="button">gerade jetzt</button><input id="k" type="range" min="0" max="9" step="0.05" value="1.5" aria-labelledby="sl"></div><p id="often"></p></div>
+<div id="years"><h2>Nächte mit Chance in der Schweiz, pro Jahr</h2><div id="bars" role="slider" tabindex="0" aria-label="Jahr" aria-valuemin="1932" aria-valuemax="2026" aria-valuenow="2024"></div><p id="which"></p></div></div></section>
+</main>
+<div id="more"><section><h2>Warum sind sie in der Schweiz rot?</h2><p>Das grüne Licht leuchtet etwa 100 km über dem Boden. Das rote leuchtet höher, zwischen 200 und 600 km.</p><p>Von der Schweiz aus liegt der grüne Teil meist hinter dem Horizont. Wir sehen nur den roten oberen Rand, wie <a href="https://www.srf.ch/news/schweiz/aurora-borealis-das-muessen-sie-ueber-die-schweizer-polarlichter-wissen">SRF Meteo erklärt</a>.</p></section>
+<section><h2>Wann ist die beste Zeit?</h2><p>Mehr als die Hälfte der starken Nächte seit 1932 lag im März, April, September oder Oktober.</p><p>Die Sonne hat einen Rhythmus von etwa elf Jahren. Von 2018 bis 2022 war keine einzige Nacht stark genug. 2024 waren es sieben.</p><p>Geh zwischen 22 und 2 Uhr nach draussen, weg von Strassenlampen, und schau nach Norden.</p></section>
+<section><h2>So funktioniert die Karte</h2><p>Der Ring der Lichter kommt vom <a href="https://www.swpc.noaa.gov/products/aurora-30-minute-forecast">amerikanischen Wetterdienst NOAA</a> und ist alle paar Minuten neu. Seine Vorhersage reicht drei Tage weit.</p><p>Die Stärke eines Sturms geht von 0 bis 9. Die Werte seit 1932 stammen vom <a href="https://kp.gfz.de/">GFZ in Potsdam</a> (CC BY 4.0). Wir zählen eine Nacht ab Stärke 7, denn ab dann sind Lichter in der Schweiz zu sehen.</p><p>Für andere Nächte und für den Regler schätzen wir den Ring aus der Stärke, nach einer <a href="https://www.swpc.noaa.gov/content/tips-viewing-aurora">Regel der NOAA</a>. In einer echten Nacht kann er ein paar hundert Kilometer weiter nördlich oder südlich liegen.</p><p>Die Hügel sind echt, von swisstopo. Bäume und Häuser fehlen. Die Falten und Strahlen der Lichter sind gezeichnet, so hell wie auf einem Handyfoto. Von Auge sind sie blasser.</p><p>Die Wolken sind von MeteoSchweiz. Stadtlichter und Erde sind Bilder der NASA, die Küsten sind von Natural Earth.</p></section>
+<nav aria-label="Weitere Seiten"><h2>Weitere Seiten</h2><a href="/de/polarlichter/basel/" data-town="basel">Basel</a><a href="/de/polarlichter/zuerich/" data-town="zurich">Zürich</a><a href="/de/polarlichter/bern/" data-town="bern">Bern</a><a href="/de/polarlichter/luzern/" data-town="lucerne">Luzern</a><a href="/de/polarlichter/st-gallen/" data-town="st-gallen">St. Gallen</a><a href="/de/polarlichter/genf/" data-town="geneva">Genf</a><a href="/de/polarlichter/beste-orte/" data-go="stand">Die besten Orte</a><a href="/de/polarlichter/grosse-naechte/" data-page="nights">Alle grossen Nächte</a></nav></div>
+<script>(() => {
+  const L = document.getElementById('load'), $ = s => L.querySelector(s), ALL = 7494499 || 4e6, F = window.fetch, val = {}; let got = 0, on = true, typed = null, hit = null;
+  const say = t => { $('.w').textContent = t }, key = b => b.id ? '#' + b.id : b.textContent.replace(/\s+/g, ' ').trim();
+  const add = window.mapBytes = n => { got += n; if (on) { const p = Math.min(99, Math.round(got / ALL * 100)) + '%'; $('.b').style.width = p; $('.n').textContent = p } };
+  window.fetch = async (u, o) => { if (!on) return F(u, o); let r; for (let k = 0; ; k++) try { r = await F(u, o); break } catch (e) { if (k > 2 || o) throw e; await new Promise(r => setTimeout(r, 500 * (k + 1))) } if (!r.ok || !r.body || !on) return r; return new Response(r.body.pipeThrough(new TransformStream({ transform(c, k) { add(c.byteLength); k.enqueue(c) } })), { status: r.status, headers: r.headers }) };
+  const inp = e => { if (on && e.target.id) typed = { id: e.target.id, v: e.target.value } }, sub = e => { if (on) { e.preventDefault(); e.stopPropagation(); say('Die Karte lädt, dann geht es weiter') } }, clk = e => { if (!on || !e.isTrusted) return; const b = e.target.closest('button'); if (!b || L.contains(b)) return; e.preventDefault(); e.stopPropagation(); hit = key(b); say('Die Karte lädt, dann öffnet sich das') };
+  addEventListener('input', inp, true); addEventListener('submit', sub, true); addEventListener('click', clk, true);
+  const end = () => { if (!on) return; on = false; window.fetch = F; removeEventListener('input', inp, true); removeEventListener('submit', sub, true); removeEventListener('click', clk, true); $('.b').style.width = '100%';
+    requestAnimationFrame(() => requestAnimationFrame(() => { L.classList.add('gone'); setTimeout(() => L.remove(), 600); if (typed?.v) { const e = document.getElementById(typed.id); if (e) { e.focus({ preventScroll: true }); e.value = typed.v; e.dispatchEvent(new Event('input', { bubbles: true })) } } else if (hit) [...document.querySelectorAll('button')].find(b => key(b) === hit)?.click() })) };
+  for (const k of ['ready', 'loaded']) Object.defineProperty(window, k, { configurable: true, get: () => val[k], set(v) { val[k] = v; if (v) end() } });
+  window.noMap = () => { if (on) { say('Die Karte konnte nicht geladen werden. Lade die Seite neu.'); $('.n').textContent = ''; $('i').remove() } };
+})();</script>
+<script type="module" src="/northern-lights/app.js?my6fvxpe"></script>
+</body>
+</html>
