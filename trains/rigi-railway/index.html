@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rigi Railway, which side should you sit on?</title>
+<meta name="description" content="Sit on the left from Vitznau. You get Lake Lucerne. Ride along the whole route in 3D and see both sides.">
+<meta name="theme-color" content="#b3121c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b3121c'/%3E%3Crect x='5' y='7' width='22' height='13' rx='4' fill='%23bfe3f5'/%3E%3Cpath d='M5 20l7-8 5 5 3-3 7 6z' fill='%231f5f4c'/%3E%3Crect x='4' y='24' width='24' height='2.5' fill='%23fff'/%3E%3C/svg%3E">
+<meta name="packed" content="yes">
+<meta name="pages" content="/trains/">
+<meta name="ride" content="rigi">
+<meta name="root" content="/trains/">
+<link rel="alternate" hreflang="en" href="https://swissmaps.org/trains/rigi-railway/">
+<link rel="alternate" hreflang="de" href="https://swissmaps.org/de/bahnfahrten/rigibahn/">
+<link rel="alternate" hreflang="x-default" href="https://swissmaps.org/trains/rigi-railway/">
+<link rel="canonical" href="https://swissmaps.org/trains/rigi-railway/">
+<meta property="og:site_name" content="Swiss Maps">
+<meta property="og:title" content="Where should you sit in the Rigi Railway?">
+<meta property="og:description" content="Sit on the left from Vitznau. You get Lake Lucerne. Ride along the whole route in 3D and see both sides.">
+<meta property="og:image" content="https://swissmaps.org/trains/share.jpg">
+<meta property="og:url" content="https://swissmaps.org/trains/rigi-railway/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/trains/barlow500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/trains/barlow700.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Barlow;src:url(/trains/barlow500.woff2) format('woff2');font-weight:400 500;font-display:swap}
+@font-face{font-family:Barlow;src:url(/trains/barlow700.woff2) format('woff2');font-weight:600 700;font-display:swap}
+:root{--col:#1c4f91;--sand:#f6dba6;--rub:#14171a;--ink:#1c1a18;--lake:#4db4ea}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:500 17px/1.38 Barlow,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:#f4f2ee;-webkit-font-smoothing:antialiased}
+button,select,input{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;text-align:left;cursor:pointer}
+a{color:inherit;text-underline-offset:4px}
+p,h1,h2,ul{margin:0;padding:0}
+ul{list-style:none}
+:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:4px}
+[hidden]{display:none!important}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#car{overflow-x:clip;background:var(--col);color:#fff;height:100vh;height:100svh;min-height:600px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:0 24px;transition:background .5s}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 28px;padding:15px 6px 12px}
+header #allmaps{order:9;margin:0}
+h1{font:700 38px/1.12 Barlow,sans-serif;letter-spacing:-.012em}
+#pick{position:relative;display:inline-block;border-bottom:3px solid #fff;padding-right:29px;line-height:1.05}
+#pick::after{content:'';position:absolute;right:5px;top:.3em;width:10px;height:10px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg)}
+#ride{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:17px;color:#000}
+#pick:focus-within{outline:3px solid #fff;outline-offset:4px;border-radius:4px}
+#map{position:relative;overflow:hidden;border-radius:34px;background:#a9cbe2;isolation:isolate}
+#map::after{content:'';position:absolute;inset:0;z-index:10;border-radius:34px;box-shadow:inset 0 0 0 7px var(--rub),inset 0 0 0 8.5px rgba(255,255,255,.32);pointer-events:none}
+#map canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+#map canvas:active{cursor:grabbing}
+#labels{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.lab{position:absolute;left:0;top:0;white-space:nowrap;will-change:transform;transition:opacity .35s}
+.lab>span{display:block;translate:-50% -100%;text-align:center;font:600 15px/1.15 Barlow,sans-serif;color:#fff;text-shadow:0 0 2px rgba(8,28,48,.9),0 1px 5px rgba(8,28,48,.75),0 0 12px rgba(8,28,48,.4)}
+.lab small{display:block;font:500 13.5px/1.1 Barlow,sans-serif}
+.side>span{text-align:left}
+.peak>span::after{content:'';display:block;width:1.5px;height:17px;margin:3px auto 0;background:#fff;box-shadow:0 0 3px rgba(8,28,48,.7)}
+.stop>span,.sight>span{background:#fff;color:var(--ink);text-shadow:none;border-radius:4px;padding:5px 9px 6px;margin-top:-15px}
+.sight>span{font-size:17px}
+.stop::after,.sight::after{content:'';position:absolute;left:-1px;top:-15px;width:2px;height:15px;background:#fff}
+#now{position:absolute;z-index:7;left:24px;bottom:23px;background:var(--rub);color:#fff;border-radius:9px;padding:9px 15px 10px;max-width:min(420px,calc(100% - 210px));font-size:16px;line-height:1.25}
+#now b{display:block;font:700 21px/1.18 Barlow,sans-serif}
+#knobs{position:absolute;z-index:7;right:24px;bottom:23px;display:flex;gap:7px}
+#knobs button,#snow{background:var(--rub);color:#fff;border-radius:9px;height:44px;min-width:44px;display:grid;place-items:center}
+#knobs button:hover,#snow:hover{background:#39434c}
+#knobs svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round}
+#snow{position:absolute;z-index:7;right:24px;top:23px;padding:0 15px;font-weight:600;font-size:16px}
+#foot{display:grid;grid-template-columns:356px minmax(0,1fr);gap:0 34px;padding:13px 6px 14px}
+#answer{font:700 58px/1 Barlow,sans-serif;letter-spacing:-.022em;margin-bottom:9px}
+#why{display:grid;gap:5px;font-size:16px;line-height:1.32}
+#line{display:grid;grid-template-columns:104px minmax(0,1fr);grid-template-rows:auto 196px;min-width:0}
+#way{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:2px 22px;font-size:16px;margin-bottom:3px}
+#way b{font-weight:700}
+#way button,#way a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+#way i{font-style:normal;margin-left:auto}
+#seats{display:grid;grid-template-rows:1fr 1fr;margin:20px 0;gap:4px}
+#seats button{border:2px solid rgba(255,255,255,.75);padding:7px 11px;font:600 17px/1.1 Barlow,sans-serif;display:flex;flex-direction:column;justify-content:space-between;color:#fff}
+#seats button:first-child{border-radius:16px 16px 4px 4px;flex-direction:column}
+#seats button:last-child{border-radius:4px 4px 16px 16px;flex-direction:column-reverse}
+#seats button svg{width:78px;height:15px;fill:rgba(255,255,255,.45)}
+#seats button:hover{background:rgba(255,255,255,.14)}
+#seats [aria-pressed=true]{background:var(--sand);border-color:var(--sand);color:var(--ink)}
+#seats [aria-pressed=true] svg{fill:var(--col)}
+#strip{position:relative;min-width:0;margin-left:14px}
+#strip canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#at{position:absolute;left:0;right:0;top:22px;bottom:22px;width:100%;height:calc(100% - 44px);margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+#train{position:absolute;left:0;top:50%;pointer-events:none;will-change:transform}
+#train svg{display:block;width:58px;height:26px;translate:-50% -50%;overflow:visible}
+#at:focus-visible~#train svg{outline:3px solid #fff;outline-offset:4px;border-radius:8px}
+.mark{position:absolute;font:500 15px/20px Barlow,sans-serif;white-space:nowrap;color:#fff}
+.mark:hover,.mark.on{text-decoration:underline;text-underline-offset:3px}
+.mark.on{font-weight:700}
+#more{max-width:1180px;margin:0 auto;padding:54px 30px 70px;display:grid;grid-template-columns:1fr 1fr;gap:46px 70px}
+#more h2{font:700 30px/1.12 Barlow,sans-serif;letter-spacing:-.01em;margin-bottom:16px;color:var(--col)}
+#more :focus-visible{outline-color:var(--col)}
+#rows li,#all a{display:grid;grid-template-columns:148px 1fr auto;gap:14px;align-items:baseline;padding:9px 0 10px;border-bottom:1px solid #d8d3ca}
+#rows button{font-weight:700;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+#all a{grid-template-columns:26px 1fr auto 104px;text-decoration:none;align-items:center}
+#all i{width:26px;height:15px;border-radius:4px 7px 3px 3px}
+#all span{font-weight:700}
+#all a:hover span,#all [aria-current] span{text-decoration:underline;text-underline-offset:4px}
+#all small{font-size:15px}
+#how{grid-column:1/-1;max-width:720px}
+#how p{margin-bottom:11px}
+@media(max-height:760px) and (min-width:861px){h1{font-size:32px}#answer{font-size:46px}#why{font-size:15px}#line{grid-template-rows:auto 164px}header{padding:9px 6px 8px}#foot{padding:9px 6px 10px}}
+@media(max-width:1380px) and (min-width:861px){#way{gap:2px 16px;font-size:15px}}
+@media(max-width:1180px) and (min-width:861px){#foot{grid-template-columns:296px minmax(0,1fr);gap:0 24px}#answer{font-size:46px}#why{font-size:15.5px}h1{font-size:32px}#way i{display:none}}
+@media(max-width:860px){#car{height:auto;min-height:0;display:block;padding:0 10px}header{padding:9px 6px 11px;display:block}h1{font-size:29px}#map{height:40vh;height:40svh;min-height:250px;border-radius:24px}#map::after{border-radius:24px;box-shadow:inset 0 0 0 5px var(--rub),inset 0 0 0 6px rgba(255,255,255,.32)}#now{left:14px;bottom:14px;padding:7px 11px 8px;font-size:15px;max-width:calc(100% - 178px)}#now b{font-size:17px}#knobs{right:14px;bottom:14px;gap:5px}#snow{right:14px;top:14px}
+#foot{display:block;padding:11px 6px 16px}#answer{font-size:42px;margin-bottom:6px}#line{margin-top:12px;grid-template-columns:62px minmax(0,1fr);grid-template-rows:auto 176px}#seats button{padding:7px 8px;font-size:16px}#seats svg{display:none}#strip{margin-left:9px}#way i{margin:0;flex-basis:100%;font-size:15px}#down{display:none}#way{margin-bottom:8px;gap:7px 20px}
+#more{grid-template-columns:1fr;padding:34px 18px 50px;gap:38px}#more h2{font-size:26px}#rows li{grid-template-columns:1fr auto;gap:1px 12px}#rows li span{grid-column:1/-1;font-size:15px}.lab>span{font-size:14px}.sight>span{font-size:15px}}
+@media(max-width:420px){#train svg{width:46px;height:21px}#now b{hyphens:auto;overflow-wrap:anywhere}#all a{grid-template-columns:26px 1fr auto}#all small{grid-column:2/-1;margin-top:-8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#car,.lab{transition:none}}
+</style>
+<style>
+#load{position:absolute;inset:0;z-index:9;background:#a9cbe2;color:#14171a;transition:opacity .45s}
+#load.gone{opacity:0;pointer-events:none}
+#load img{position:absolute;object-fit:cover}
+#load img{left:calc(0px + 0px);top:calc(0px);width:calc(100% - 0px - 0px);height:calc(100% - (0px) - (0px))}
+#load p{position:absolute;left:calc(0px + 20px);right:20px;bottom:27px;margin:0;text-align:center;font-size:17px;font-weight:500;line-height:1.4;text-shadow:0 0 8px #a9cbe2,0 0 3px #a9cbe2}
+#load .n{font-variant-numeric:tabular-nums}
+#load i{display:block;position:relative;width:260px;max-width:80%;height:6px;margin:10px auto 0;border-radius:3px;overflow:hidden}
+#load i:before{content:'';position:absolute;inset:0;background:#14171a;opacity:.25}
+#load .b{display:block;position:relative;width:3%;height:100%;border-radius:3px;background:#14171a;transition:width .3s}
+@media (max-width:860px){#load{background:#a9cbe2}
+#load img{left:calc(0px + 0px);top:calc(0px);width:calc(100% - 0px - 0px);height:calc(100% - (0px) - (0px))}
+#load p{left:10px;right:10px;bottom:18px}}
+@media (prefers-reduced-motion:reduce){#load,#load .b{transition:none}}
+</style>
+<style>#allmaps{display:flex;flex-wrap:wrap;gap:0 20px;order:-4;position:relative;pointer-events:auto;margin:-8px 0 2px;padding:0;font-size:16px;line-height:1.2;font-weight:500;letter-spacing:0;color:inherit}#allmaps a{display:block;padding:8px 0;color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}</style>
+<script src="/count.js" defer></script>
+</head>
+<body>
+<main>
+<div id="car">
+<header><nav id="allmaps" aria-label="Swiss Maps"><a href="/">All Swiss maps</a><a href="/about/">About</a><a href="/de/bahnfahrten/rigibahn/" lang="de" hreflang="de" onclick="this.hash=location.hash">Deutsch</a></nav><h1><span id="pre">Where should you sit in the</span> <span id="pick"><span id="name">Rigi Railway</span><label class="vh" for="ride">Train</label><select id="ride"><option value="bernina">Bernina Express</option><option value="glacier">Glacier Express</option><option value="goldenpass">GoldenPass Express</option><option value="gotthard">Gotthard Panorama Express</option><option value="brunig">Luzern–Interlaken Express</option><option value="gornergrat">Gornergrat Railway</option><option value="rigi" selected>Rigi Railway</option><option value="pilatus">Pilatus Railway</option><option value="rothorn">Brienz Rothorn Railway</option></select></span><span id="post">?</span></h1></header>
+<div id="map"><canvas id="c" tabindex="0" aria-label="The train in the landscape in 3D. Drag to look around, use the arrow keys to move along the line."></canvas><div id="labels" aria-hidden="true"></div><p id="now" hidden></p><button id="snow" type="button">Show winter</button><div id="knobs"><button id="play" type="button" aria-label="Stop the train"></button><button id="out" type="button" aria-label="Further away"><svg viewBox="0 0 20 20"><path d="M3 10h14"/></svg></button><button id="in" type="button" aria-label="Closer"><svg viewBox="0 0 20 20"><path d="M3 10h14M10 3v14"/></svg></button></div><div id="load"><picture><source media="(max-width:860px)" srcset="start-phone.webp"><img src="start.webp" alt="" fetchpriority="high"></picture><p role="status"><span class="w">The map is loading</span> <span class="n"></span><i><b class="b"></b></i></p></div></div>
+<div id="foot">
+<div><p id="answer">On the left.</p><div id="why"><p>Lake Lucerne is on this side.</p><p>On the other side you mostly look at the hill.</p></div></div>
+<div id="line"><div id="way"><b id="ends">From Vitznau to Rigi Kulm</b><button id="turn" type="button">Other direction</button><a href="#more" id="down">What you see on the way</a><i id="key">High hill, wide view. Blue is lake, white is glacier.</i></div>
+<div id="seats" role="group" aria-label="Your seat"><button type="button" aria-pressed="false"><span>Left</span><svg viewBox="0 0 78 15" aria-hidden="true"><path d="M0 3a3 3 0 0 1 3-3h7v15H3a3 3 0 0 1-3-3zM17 3a3 3 0 0 1 3-3h7v15h-7a3 3 0 0 1-3-3zM34 3a3 3 0 0 1 3-3h7v15h-7a3 3 0 0 1-3-3zM51 3a3 3 0 0 1 3-3h7v15h-7a3 3 0 0 1-3-3zM68 3a3 3 0 0 1 3-3h7v15h-7a3 3 0 0 1-3-3z"/></svg></button><button type="button" aria-pressed="true"><span>Right</span><svg viewBox="0 0 78 15" aria-hidden="true"><path d="M0 3a3 3 0 0 1 3-3h7v15H3a3 3 0 0 1-3-3zM17 3a3 3 0 0 1 3-3h7v15h-7a3 3 0 0 1-3-3zM34 3a3 3 0 0 1 3-3h7v15h-7a3 3 0 0 1-3-3zM51 3a3 3 0 0 1 3-3h7v15h-7a3 3 0 0 1-3-3zM68 3a3 3 0 0 1 3-3h7v15h-7a3 3 0 0 1-3-3z"/></svg></button></div>
+<div id="strip"><canvas id="s"></canvas><input id="at" type="range" min="0" max="1000" value="0" aria-label="Place along the line"><div id="train"><svg viewBox="-29 -13 58 26"><path d="M-27-9h41q11 2 13 9-2 7-13 9h-41z" fill="#fff" stroke="#14171a" stroke-width="2.5"/><path id="me" d="M-20-6h30v4h-30z" fill="#14171a"/></svg></div><div id="marks"></div></div></div>
+</div>
+</div>
+<div id="more">
+<section><h2 id="h-rows">What you see on the way</h2><ul id="rows"><li><span>At the start</span><button type="button" data-km="0">Vitznau</button><b>Stop</b></li><li><span>After 1 min</span><button type="button" data-km="0.4">Lake Lucerne</button><b>Left</b></li><li><span>After 3 min</span><button type="button" data-km="1.2">Mittlerschwanden</button><b>Stop</b></li><li><span>After 6 min</span><button type="button" data-km="2.1">Grubisbalm</button><b>Stop</b></li><li><span>After 8 min</span><button type="button" data-km="2.6">Freibergen</button><b>Stop</b></li><li><span>After 11 min</span><button type="button" data-km="3.4">Romiti Felsentor</button><b>Stop</b></li><li><span>After 20 min</span><button type="button" data-km="4.5">Rigi Kaltbad-First</button><b>Stop</b></li><li><span>After 22 min</span><button type="button" data-km="5">Rigi Staffelhöhe</button><b>Stop</b></li><li><span>After 27 min</span><button type="button" data-km="5.9">Rigi Staffel</button><b>Stop</b></li><li><span>After 32 min</span><button type="button" data-km="6.9">Rigi Kulm</button><b>Stop</b></li></ul></section>
+<section><h2 id="h-all">The best side in every train</h2><ul id="all"><li><a href="/trains/bernina-express/" data-i="bernina"><i style="background:#b3121c"></i><span>Bernina Express</span><b>Right</b><small>from Chur</small></a></li><li><a href="/trains/glacier-express/" data-i="glacier"><i style="background:#a5182b"></i><span>Glacier Express</span><b>Right</b><small>from Zermatt</small></a></li><li><a href="/trains/goldenpass-express/" data-i="goldenpass"><i style="background:#1d3a68"></i><span>GoldenPass Express</span><b>Both sides</b><small>from Interlaken</small></a></li><li><a href="/trains/gotthard-panorama-express/" data-i="gotthard"><i style="background:#8c1d2f"></i><span>Gotthard Panorama Express</span><b>Right</b><small>from Flüelen</small></a></li><li><a href="/trains/luzern-interlaken-express/" data-i="brunig"><i style="background:#1f5f4c"></i><span>Luzern–Interlaken Express</span><b>Right</b><small>from Luzern</small></a></li><li><a href="/trains/gornergrat-railway/" data-i="gornergrat"><i style="background:#6d4426"></i><span>Gornergrat Railway</span><b>Right</b><small>from Zermatt</small></a></li><li><a href="/trains/rigi-railway/" data-i="rigi" aria-current="page"><i style="background:#1c4f91"></i><span>Rigi Railway</span><b>Left</b><small>from Vitznau</small></a></li><li><a href="/trains/pilatus-railway/" data-i="pilatus"><i style="background:#b0341f"></i><span>Pilatus Railway</span><b>Right</b><small>from Alpnachstad</small></a></li><li><a href="/trains/brienz-rothorn-railway/" data-i="rothorn"><i style="background:#57211c"></i><span>Brienz Rothorn Railway</span><b>Left</b><small>from Brienz</small></a></li></ul></section>
+<section id="how"><h2>How did we find out?</h2><p>We took the height map of Switzerland and looked out of the train every 100 metres, once to the left and once to the right. Hills, forests and houses block the view, just as they do on the real ride. A view counts as wide when land more than 400 metres away fills a good part of the window.</p><p>The times come from the timetable. Some trains in the timetable skip stops, so your ride can be a little shorter or longer.</p><p>The picture is drawn from public data and is not a photo. Summer shows the usual snow in July, winter the usual snow in January. The clouds are invented.</p><p>This page does not belong to any of the railways. Please check the side again when you book, because seat plans do not always show which way the train goes.</p><p>Data from <a href="https://www.swisstopo.admin.ch/en" target="_blank" rel="noopener">swisstopo</a>, <a href="https://opentransportdata.swiss/en/" target="_blank" rel="noopener">opentransportdata.swiss</a>, <a href="https://www.meteoswiss.admin.ch/" target="_blank" rel="noopener">MeteoSwiss</a> and <a href="https://esa-worldcover.org/en" target="_blank" rel="noopener">ESA WorldCover 2021</a>.</p></section>
+</div>
+</main>
+<script>(() => {
+  const L = document.getElementById('load'), $ = s => L.querySelector(s), ALL = 1387213 || 4e6, F = window.fetch, val = {}; let got = 0, on = true, typed = null, hit = null;
+  const say = t => { $('.w').textContent = t }, key = b => b.id ? '#' + b.id : b.textContent.replace(/\s+/g, ' ').trim();
+  const add = window.mapBytes = n => { got += n; if (on) { const p = Math.min(99, Math.round(got / ALL * 100)) + '%'; $('.b').style.width = p; $('.n').textContent = p } };
+  window.fetch = async (u, o) => { if (!on) return F(u, o); let r; for (let k = 0; ; k++) try { r = await F(u, o); break } catch (e) { if (k > 2 || o) throw e; await new Promise(r => setTimeout(r, 500 * (k + 1))) } if (!r.ok || !r.body || !on) return r; return new Response(r.body.pipeThrough(new TransformStream({ transform(c, k) { add(c.byteLength); k.enqueue(c) } })), { status: r.status, headers: r.headers }) };
+  const inp = e => { if (on && e.target.id) typed = { id: e.target.id, v: e.target.value } }, sub = e => { if (on) { e.preventDefault(); e.stopPropagation(); say('The map is loading, then you can go on') } }, clk = e => { if (!on || !e.isTrusted) return; const b = e.target.closest('button'); if (!b || L.contains(b)) return; e.preventDefault(); e.stopPropagation(); hit = key(b); say('The map is loading, then this opens') };
+  addEventListener('input', inp, true); addEventListener('submit', sub, true); addEventListener('click', clk, true);
+  const end = () => { if (!on) return; on = false; window.fetch = F; removeEventListener('input', inp, true); removeEventListener('submit', sub, true); removeEventListener('click', clk, true); $('.b').style.width = '100%';
+    requestAnimationFrame(() => requestAnimationFrame(() => { L.classList.add('gone'); setTimeout(() => L.remove(), 600); if (typed?.v) { const e = document.getElementById(typed.id); if (e) { e.focus({ preventScroll: true }); e.value = typed.v; e.dispatchEvent(new Event('input', { bubbles: true })) } } else if (hit) [...document.querySelectorAll('button')].find(b => key(b) === hit)?.click() })) };
+  for (const k of ['ready', 'loaded']) Object.defineProperty(window, k, { configurable: true, get: () => val[k], set(v) { val[k] = v; if (v) end() } });
+  window.noMap = () => { if (on) { say('The map could not load. Reload the page to try again.'); $('.n').textContent = ''; $('i').remove() } };
+})();</script>
+<script type="module" src="/trains/app.js?my67xgm6"></script>
+</body>
+</html>
