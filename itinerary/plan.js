@@ -1,0 +1,28 @@
+// The planner: which places, how many nights, in which order, and what to do on every day. The same file runs in the page and while the pages are built.
+export let T = null; export const use = t => { T = t };
+export const go = (a, b) => { const g = T.go[`${T.n.indexOf(a)},${T.n.indexOf(b)}`]; return g || [0, []] };
+export const openIn = (i, m) => !T.i[i].m || T.i[i].m.includes(m);
+export const price = (i, m) => { const c = T.i[i].c; return c ? c[m] || c[0] : null };
+// what you can do from a place in a month, best first. A long way costs points
+export const ideas = (b, m) => { const L = T.near[b].filter(([i]) => openIn(i, m)).map(([i, t]) => ({ i, t, s: T.i[i].v - Math.max(0, t - 45) / 60 * 2 - (T.i[i].k === 'museum' ? 1 : 0) })); if (T.b[b].ski && (m >= 11 || m <= 2)) L.push({ i: 'ski', t: 0, s: 7.6 }); return L.sort((x, y) => y.s - x.s) };
+const HOUR = 1.15, FIRST = 1.12, VAR = 1.5; // two mountains in a row are worth a bit less
+export function fill(stops, m, swap = {}) { // stops [[place, nights]] -> for every stop the full days
+  const used = new Set(), out = stops.map(() => []); stops.forEach(([b, n], s) => { for (let d = 0; d < n - 1; d++) { const w = swap[`${b}${d}`]; if (w && (w === 'ski' ? T.b[b].ski && (m >= 11 || m <= 2) : T.i[w] && openIn(w, m)) && !used.has(w)) { out[s][d] = w; used.add(w) } } });
+  const all = stops.map(([b]) => ideas(b, m)), near = {}; all.forEach(L => { for (const x of L) if (x.i !== 'ski') near[x.i] = Math.min(near[x.i] ?? 999, x.t) }); stops.forEach(([b, n], s) => { const L = all[s].filter(x => x.i === 'ski' || x.t <= near[x.i] + 8 && x.t <= 105); for (let d = 0; d < n - 1; d++) { if (out[s][d]) continue; let best = null, bs = -9; const last = d ? out[s][d - 1] : null, k = last && last !== 'ski' ? T.i[last].k : last; for (const x of L) { if (used.has(x.i)) continue; const kk = x.i === 'ski' ? 'ski' : T.i[x.i].k, v = x.s - (kk === k ? VAR : 0); if (v > bs) { bs = v; best = x.i } } out[s][d] = best; if (best) used.add(best) } }); return out }
+const perms = L => L.length < 2 ? [L] : L.flatMap((x, i) => perms([...L.slice(0, i), ...L.slice(i + 1)]).map(p => [x, ...p])), PM = []; for (let n = 0; n <= 6; n++) PM.push(perms([...Array(n).keys()]));
+export const way = (L, a, z) => { let t = go(a, L[0])[0] * FIRST; for (let i = 1; i < L.length; i++) t += go(L[i - 1], L[i])[0]; return t + go(L.at(-1), z)[0] }
+export const hours = (L, a, z) => { let t = go(a, L[0])[0] + go(L.at(-1), z)[0]; for (let i = 1; i < L.length; i++) t += go(L[i - 1], L[i])[0]; return t };;
+export function order(L, a, z) { let best = null, bt = 1e9; for (const p of PM[Math.min(6, L.length)]) { const q = p.map(i => L[i]).concat(L.slice(6)), t = way(q.map(x => x[0]), a, z); if (t < bt - .5) { bt = t; best = q } } return best }
+const REGION = { interlaken: 1, lauterbrunnen: 1, grindelwald: 1, montreux: 2, lausanne: 2, engelberg: 3, luzern: 3, locarno: 4, lugano: 4, schaffhausen: 5, zurich: 5, davos: 6, chur: 6 };
+// the suggestion: all sets of places are tried, the one with the most good days and the least time on trains wins
+export function suggest(days, m, a, z) {
+  const K = days - 1, most = K < 3 ? 1 : K < 5 ? 2 : K < 8 ? 3 : K < 10 ? 4 : K < 13 ? 5 : 6, IDX = {}, B = Object.keys(T.b).map(b => { const L = ideas(b, m), val = [0, 0]; let s = 0; for (let n = 2; n <= 6; n++) { s += Math.max(0, (L[n - 2]?.s ?? 0)) * (1 - .17 * (n - 2)); val[n] = s } return { b, L, val: val.map((v, n) => n ? v + T.b[b].v * 1.25 : 0) } }).sort((x, y) => y.val[3] - x.val[3]).slice(0, 13);
+  // the quickest order for every set of places at once: ready[set][last place], built up place by place
+  const n = B.length, t = B.map(x => B.map(y => x === y ? 0 : go(x.b, y.b)[0])), first = B.map(x => go(a, x.b)[0] * FIRST), home = B.map(x => go(x.b, z)[0]), D = new Float32Array((1 << n) * n).fill(1e9), from = new Int8Array((1 << n) * n).fill(-1), bits = new Uint8Array(1 << n); for (let i = 0; i < n; i++) D[(1 << i) * n + i] = first[i];
+  let bs = -1e9, bm = 0, bl = 0, bn = null; for (let M = 1; M < 1 << n; M++) { const k = bits[M] = bits[M >> 1] + (M & 1); if (k > most) continue; let e = 1e9, el = 0; for (let l = 0; l < n; l++) { const d = D[M * n + l]; if (!(M >> l & 1) || d > 1e8) continue; if (d + home[l] < e) { e = d + home[l]; el = l } if (k < most) for (let j = 0; j < n; j++) if (!(M >> j & 1)) { const q = (M | 1 << j) * n + j, v = d + t[l][j]; if (v < D[q]) { D[q] = v; from[q] = l } } }
+    if (k > Math.ceil(K / 2)) continue; const S = []; let ok = true; const reg = {}; for (let i = 0; i < n; i++) if (M >> i & 1) { const r = REGION[B[i].b]; if (r) { if (reg[r]) { ok = false; break } reg[r] = 1 } S.push(B[i]) } if (!ok) continue;
+    // nights: two each (one where there are too few), the others one by one where the next day is best
+    const N = S.map(() => Math.min(2, K)); let left = K - N.reduce((x, y) => x + y, 0); while (left < 0) { let g = 1e9, gi = 0; S.forEach((x, i) => { const v = N[i] > 1 ? x.val[N[i]] - x.val[1] : 1e8; if (v < g) { g = v; gi = i } }); N[gi]--; left++ } while (left-- > 0) { let g = -1e8, gi = 0; S.forEach((x, i) => { const v = N[i] >= 5 ? -5 : x.val[N[i] + 1] - x.val[N[i]]; if (v > g) { g = v; gi = i } }); N[gi]++ }
+    let s = -k * 1.2 - e / 60 * HOUR * (1 + .9 / K); S.forEach((x, i) => { s += x.val[Math.min(6, N[i])] - (N[i] < 2 && K > 1 ? 2 : 0) }); if (s > bs) { bs = s; bm = M; bl = el; bn = new Map(S.map((x, i) => [x.b, N[i]])) } }
+  const L = []; for (let M = bm, l = bl; l >= 0;) { L.unshift([B[l].b, bn.get(B[l].b)]); const f = from[M * n + l]; M &= ~(1 << l); l = f } return L }
+export const nights = S => S.reduce((s, x) => s + x[1], 0);
