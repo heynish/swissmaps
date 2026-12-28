@@ -1,0 +1,15 @@
+// how the paraglider flies. Plain numbers of a tandem glider: 37 km/h, about 1.15 metres down every second, turns by leaning. No drawing here, so it can be tested on its own
+// s = { x, y, z metres, h direction in radians (0 = north, clockwise), b lean, l and r = how far each brake is pulled (0 to 1), t seconds in the air }
+const cl = (v, a, b) => Math.max(a, Math.min(b, v)), turn = (a, b) => { let d = (b - a) % (2 * Math.PI); if (d > Math.PI) d -= 2 * Math.PI; if (d < -Math.PI) d += 2 * Math.PI; return d };
+export const SPEED = 10.3, SINK = 1.15, G = 9.81;
+export const begin = (x, y, z, h) => ({ x, y, z, h, b: 0, l: 0, r: 0, v: SPEED, w: -SINK, t: 0, hold: 0, way: 0 });
+// L and R = the brakes the hand asks for. down = a fixed sink rate, only the pilot who flies by himself uses it
+export function step(s, dt, L, R, down) { const f = 1 - Math.exp(-dt / .28); s.l += (L - s.l) * f; s.r += (R - s.r) * f; const both = Math.min(s.l, s.r), lean = cl((s.r - s.l) * .66, -.62, .62); s.b += (lean - s.b) * (1 - Math.exp(-dt / .75)); s.hold = both > .55 ? s.hold + dt : Math.max(0, s.hold - dt * 2);
+  const v = SPEED - 3.4 * both; s.v += (v - s.v) * (1 - Math.exp(-dt / .7)); s.h += G * Math.tan(s.b) / s.v * dt; const lift = both > .55 ? .72 * Math.exp(-s.hold / 2.2) : 0, sink = down ?? (SINK + .55 * both) / Math.pow(Math.cos(s.b), 1.6) * (1 - lift); s.w += (-sink - s.w) * (1 - Math.exp(-dt / .35)); s.x += Math.sin(s.h) * s.v * dt; s.y += Math.cos(s.h) * s.v * dt; s.z += s.w * dt; s.t += dt; s.way += s.v * dt; return s }
+// the pilot. T = { x, y, z } the middle of the meadow, way = places to fly over first. Gives back the two brakes and, near the end, how fast to come down
+const ROUND = 62;
+export function pilot(s, T, way) { let g = null; const H = s.z - T.z, far = (x, y) => Math.hypot(x - s.x, y - s.y), rest = i => { let d = 0, x = s.x, y = s.y; for (const p of [...way.slice(i), [T.x, T.y]]) { d += Math.hypot(p[0] - x, p[1] - y); x = p[0]; y = p[1] } return d };
+  while (way.length && (far(...way[0]) < 130 || rest(0) > (H - 90) * 8.2)) way.shift(); if (way.length) g = way[0];
+  let down, to; if (g) to = Math.atan2(g[0] - s.x, g[1] - s.y); else { // a circle over the meadow whose last point is the middle
+    const cx = T.x, cy = T.y + ROUND, d = far(cx, cy); if (d > ROUND * 2.2) { to = Math.atan2(cx - s.x, cy - s.y); if (H < d / 8) to = Math.atan2(T.x - s.x, T.y - s.y) } else { const a = Math.atan2(s.x - cx, s.y - cy), out = cl((d - ROUND) / 45, -1, 1); to = a + Math.PI / 2 + out * .9; let arc = (Math.PI - a) % (2 * Math.PI); if (arc < 0) arc += 2 * Math.PI; const m = arc * ROUND, all = 2 * Math.PI * ROUND, n = Math.max(0, Math.round((H * SPEED / 1.3 - m) / all)), L = m + n * all; if (d < ROUND * 1.5) down = cl(H / Math.max(4, L) * s.v, .35, 2.1) } }
+  const e = turn(s.h, to), p = cl(e * 1.1, -.62, .62) - s.b * .35, near = H < 5 ? cl((5 - H) / 4, 0, 1) * .85 : 0; return { l: cl(-p, 0, .9) + near * (p > 0 ? .8 : 1), r: cl(p, 0, .9) + near * (p < 0 ? .8 : 1), down, left: way.length } }
