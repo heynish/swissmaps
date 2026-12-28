@@ -1,5 +1,5 @@
 // every word on the page, in English and in Swiss German spelling. Used by the build and in the browser
-import { P } from './places.js?my7ogt8f'; import * as L from './plan.js?my7ogt8f'; import { sun, nth, zone } from './sun.js?my7ogt8f';
+import { P } from './places.js?my7onf4p'; import * as L from './plan.js?my7onf4p'; import { sun, nth, zone } from './sun.js?my7onf4p';
 export const K = Object.keys(P), clock = v => `${Math.floor(v / 60) % 24}:${String(Math.round(v) % 60).padStart(2, '0')}`, esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const MON = { en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], de: ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'] }, DAY = { en: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], de: ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'] };
 const w = de => de ? 'de' : 'en'; export const date = (iso, de, year) => { const [y, m, d] = iso.split('-').map(Number), n = MON[w(de)][m - 1]; return (de ? `${d}. ${n}` : `${d} ${n}`) + (year ? ` ${y}` : '') }, weekday = (iso, de) => DAY[w(de)][new Date(iso + 'T12:00Z').getUTCDay()];

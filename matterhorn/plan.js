@@ -1,5 +1,5 @@
 // What the trains and lifts do on a day, and what the light does. Everything is counted in minutes of Swiss time
-import { edge, zone, nth, part } from './sun.js?my7ogt8f';
+import { edge, zone, nth, part } from './sun.js?my7onf4p';
 let RING, LIT; export const use = (r, l) => { RING = r; LIT = l };
 const m = t => { const [a, b] = t.split(':'); return +a * 60 + +b }, in_ = (T, iso) => T.find(r => iso >= r[0] && iso <= r[1]);
 // Gornergrat railway: from, to, first train up, last train down from the top. Timetable year 2027
