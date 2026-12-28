@@ -1,0 +1,12 @@
+// the weather at the top station: the forecast of MeteoSwiss, hour by hour, from the same live data as the other maps of this site
+const SYM = {}; for (const [l, mm] of [[[6, 7, 8], .1], [[14, 15, 16], .15], [[29, 31, 30], .15], [[9, 10, 11], .4], [[17, 18, 19], .45], [[32, 33, 34], .5], [[20, 21, 22], 1.8], [[12, 0, 0], .5], [[13, 0, 0], 1], [[23, 24, 25], 2], [[36, 37, 38], .5], [[39, 40, 41], 1]]) l.forEach((s, i) => { if (s) SYM[s] = [i + 1, mm] }); SYM[42] = [3, 1];
+let W = null, job = null;
+export const load = LIVE => job ||= Promise.all([fetch(LIVE + 'live/trips.json').then(r => r.json()), fetch(LIVE + 'live/trips.bin').then(r => r.arrayBuffer())]).then(([j, b]) => { if (j.places !== 318) throw Error('other list of places'); W = { ...j, H: new Uint8Array(b, 0, j.places * j.n * 5), S: new Uint16Array(b.slice(j.places * j.n * 5)) }; return W }).catch(e => { job = null; throw e });
+const midnight = iso => { const d = Date.parse(iso), p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Zurich', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(new Date(d + 432e5)).map(q => [q.type, +q.value])); return d - (p.hour * 60 + p.minute - 720) * 6e4 };
+// the middle of the day, 10 to 15 o'clock at the top station: how much sun comes through, rain or snow, the warmest hour and gusts. null means no forecast for that day
+export function noon(i, iso) { if (!W) return null; const at = Math.round((midnight(iso) / 1000 - W.t0) / 3600), g = (h, c) => { const q = at + h; return q < 0 || q >= W.n ? null : W.H[(i * W.n + q) * 5 + c] }; let sun = 0, wet = 0, white = 0, t = null, gust = 0, n = 0;
+  for (let h = 10; h < 15; h++) { const v = g(h + 1, 0); if (v === null) continue; t = Math.max(t ?? -99, v - 60); const [kind, much] = SYM[g(h + 1, 4)] || [0, 0], mm = Math.max(g(h + 1, 2) / 10, much), snow = kind ? kind === 3 || kind === 2 && v < 61.2 : v < 61.2; n++; sun += g(h + 1, 1); if (mm >= .1) snow ? white += mm : wet += mm; gust = Math.max(gust, g(h + 1, 3)) }
+  return n < 5 ? null : { face: wet > .8 ? 'rain' : white > .8 ? 'snow' : sun >= 180 ? 'sun' : sun >= 70 ? 'part' : 'cloud', t, gust } }
+
+// one hour of the forecast: minutes of sun, temperature, gust. null means no forecast
+export function hour(i, iso, h) { if (!W) return null; const q = Math.round((midnight(iso) / 1000 - W.t0) / 3600) + h + 1; if (q < 0 || q >= W.n) return null; const k = (i * W.n + q) * 5; return { s: W.H[k + 1], t: W.H[k] - 60, g: W.H[k + 3] } }
