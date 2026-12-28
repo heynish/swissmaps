@@ -28,7 +28,7 @@ const SHADE = GL + WIDE + `uniform vec3 uL; uniform float uK; uniform vec2 uFar;
 const LANDV = GL + `float fall(vec2 a,vec2 b){vec2 d=a-b;return dot(d,d)*6.83e-8;}uniform sampler2D tH; uniform vec4 uB; uniform mat4 uM; uniform vec3 uE; layout(location=0) in vec3 aP; out vec3 P; out vec2 U;
 void main(){vec2 k=vec2(float(gl_VertexID%35),float(gl_VertexID/35))-1.,c=clamp(k,vec2(0.),vec2(32.))/32.;bool edge=any(lessThan(k,vec2(0.)))||any(greaterThan(k,vec2(32.)));vec2 xy=vec2(aP.x+c.x*aP.z,aP.y-c.y*aP.z);U=vec2(xy.x-uB.x,uB.y-xy.y)/uB.zw;float h=bil(tH,U);if(edge)h-=aP.z*.04+2.;h-=fall(xy,uE.xy);P=vec3(xy,h);gl_Position=uM*vec4(P,1.);}`;
 const LIGHT = `uniform vec3 uE,uL,uSun,uAmb,uZen,uHor,uGlo,uBel;uniform vec2 uHow;uniform float uHz,uHk;
-vec3 sky(vec3 d){float h=max(d.z,0.);vec2 s=normalize(uL.xy);float a=dot(normalize(vec3(d.xy,1e-4)).xy,s)*.5+.5;vec3 c=mix(uHor,uZen,1.-exp(-h*3.4));c=mix(c,uGlo,pow(a,3.)*exp(-h*4.6)*uHow.x);float q=(h-.13)/.09;c=mix(c,uBel,exp(-q*q)*pow(1.-a,.9)*uHow.y);c*=1.-.30*uHow.y*(1.-a)*exp(-h*h/.0022);return c;}
+vec3 sky(vec3 d){float h=max(d.z,0.);vec2 s=normalize(uL.xy);float a=clamp(dot(normalize(vec3(d.xy,1e-4)).xy,s)*.5+.5,0.,1.);vec3 c=mix(uHor,uZen,1.-exp(-h*3.4));c=mix(c,uGlo,pow(a,3.)*exp(-h*4.6)*uHow.x);float q=(h-.13)/.09;c=mix(c,uBel,exp(-q*q)*pow(1.-a,.9)*uHow.y);c*=1.-.30*uHow.y*(1.-a)*exp(-h*h/.0022);return c;}
 vec3 haze(vec3 c,vec3 p){float d=length(p-uE);vec3 r=normalize(p-uE);float f=1.-exp(-max(0.,d-uHz)/uHk*mix(1.5,.5,smoothstep(1500.,3800.,p.z)));return mix(c,sky(vec3(r.xy,.03)),clamp(f,0.,.9));}
 vec3 film(vec3 c){float l=dot(c,vec3(.3,.55,.15));vec3 d=c*(1.+c*.10)/(1.+c*.52)*1.20;return mix(d,c*((1.+l*.10)/(1.+l*.52)*1.20),.35);}
 `;

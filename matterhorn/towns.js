@@ -1,5 +1,5 @@
 // where the visitor starts: the town box with its suggestions, the nearest town, travel times by train and by car. Everything stays in the browser
-import { esc } from './say.js?my7onf4p';
+import { esc } from './say.js?my7qa6rl';
 const de = document.documentElement.lang === 'de', AT = document.body.dataset.at, plain = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''), keep = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v) } catch { return null } };
 const ALIAS = { geneva: 'geneve', genf: 'geneve', lucerne: 'luzern', berne: 'bern', basle: 'basel', bale: 'basel', neuenburg: 'neuchatel', freiburg: 'fribourg', bienne: 'biel', coire: 'chur', saint: 'st.', sankt: 'st.' };
 // until somebody chooses a town, the page counts from Zürich. Those numbers are already in it: minutes by train to Zermatt, by car to Täsch
