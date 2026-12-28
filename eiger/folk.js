@@ -1,0 +1,9 @@
+// people at their real size, about 1.8 metres: helmet, jacket, trousers, rucksack, an axe in each hand. list = [{ p: [x, y, height], o: [east, north] away from the rock, c: colour of the jacket }]
+export function folk(list, cx, cy) { const V = [], I = [], n3 = a => { const l = Math.hypot(...a) || 1; return a.map(v => v / l) };
+  for (const { p, o, c } of list) { const r = [-o[1], o[0]], at = (s, u, f) => [p[0] - cx + r[0] * s + o[0] * f, p[1] - cy + r[1] * s + o[1] * f, p[2] + u];
+    const ball = (s, u, f, a, b, d, col) => { const N = 8, M = 5, k = V.length / 10; for (let j = 0; j <= M; j++) for (let i = 0; i <= N; i++) { const t = Math.PI * j / M, q = 2 * Math.PI * i / N, x = Math.sin(t) * Math.cos(q), y = Math.sin(t) * Math.sin(q), z = Math.cos(t), w = at(s + x * a, u + z * d, f + y * b), m = n3([r[0] * x / a + o[0] * y / b, r[1] * x / a + o[1] * y / b, z / d]); V.push(...w, ...m, ...col, 0) } for (let j = 0; j < M; j++) for (let i = 0; i < N; i++) { const e = k + j * (N + 1) + i; I.push(e, e + 1, e + N + 1, e + 1, e + N + 2, e + N + 1) } };
+    const limb = (a, b, w, col) => { const n = 4; for (let i = 0; i <= n; i++) { const t = i / n; ball(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t, w, w, w * 1.35, col) } }, dark = [.13, .14, .18];
+    ball(0, 1.12, .34, .21, .15, .34, c); ball(0, 1.62, .33, .125, .14, .14, [.95, .95, .93]); ball(0, 1.16, .56, .15, .11, .25, [.16, .20, .30]);
+    limb([-.12, .82, .32], [-.24, .42, .22], .085, dark); limb([-.24, .42, .22], [-.2, .02, .12], .07, dark); limb([.12, .82, .32], [.2, .55, .2], .085, dark); limb([.2, .55, .2], [.22, .2, .12], .07, dark);
+    limb([-.2, 1.36, .3], [-.36, 1.62, .18], .06, c); limb([-.36, 1.62, .18], [-.3, 1.95, .06], .05, c); limb([.2, 1.36, .3], [.36, 1.48, .16], .06, c); limb([.36, 1.48, .16], [.34, 1.74, .05], .05, c) }
+  return { V: new Float32Array(V), I: new Uint16Array(I) } }
