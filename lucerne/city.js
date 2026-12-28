@@ -1,4 +1,4 @@
-import { sun } from './sun.js?my7kmxlk';
+import { sun } from './sun.js?my7mt5mz';
 // the 3D city: houses, land, trees, bridges and water of Lucerne, with the sun of any hour, shadows, a mirror in the water and lit windows
 const PI = Math.PI, H = `#version 300 es
 precision highp float;precision highp int;precision highp sampler2DShadow;`, cl = (v, a, b) => Math.max(a, Math.min(b, v)), mix = (a, b, k) => a + (b - a) * k, sm = (a, b, v) => { const k = cl((v - a) / (b - a), 0, 1); return k * k * (3 - 2 * k) };

@@ -1,5 +1,5 @@
 // all words of the page, English and German
-import { S, LENS, STARTS } from './plan.js?my7kmxlk';
+import { S, LENS, STARTS } from './plan.js?my7mt5mz';
 export const T = t => `${String(Math.floor(t / 60) % 24).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`;
 const K = (n, de) => 'CHF ' + (Number.isInteger(n) ? n : n.toFixed(2)), M = ['January Januar', 'February Februar', 'March März', 'April April', 'May Mai', 'June Juni', 'July Juli', 'August August', 'September September', 'October Oktober', 'November November', 'December Dezember'].map(x => x.split(' '));
 export const month = (m, de) => M[m - 1][de ? 1 : 0], dist = (m, de) => m < 950 ? Math.max(10, Math.round(m / 10) * 10) + (de ? ' m' : ' m') : (m / 1000).toFixed(1).replace('.', de ? ',' : '.') + ' km';

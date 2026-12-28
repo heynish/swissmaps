@@ -1,5 +1,5 @@
 // the walk: which sights fit into the time you have, when you get there, what is open and what it costs
-import { sunset } from './sun.js?my7kmxlk';
+import { sunset } from './sun.js?my7mt5mz';
 let W = {}; export const use = w => { W = w };
 export const NOON = [15, 46, 74, 105, 135, 166, 196, 227, 258, 288, 319, 349];
 const warm = m => m >= 4 && m <= 10;
