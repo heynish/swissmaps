@@ -1,0 +1,5 @@
+const PI = Math.PI;
+// where the sun stands over Lucerne. day 1 to 365, hour in Swiss clock time of that day (summer time from the last Sunday in March to the last in October)
+export const summer = day => day >= 87 && day < 304;
+export function sun(day, hour) { const r = PI / 180, la = 47.05 * r, B = (day - 81) * 2 * PI / 365, eq = 9.87 * Math.sin(2 * B) - 7.53 * Math.cos(B) - 1.5 * Math.sin(B), de = 23.44 * r * Math.sin(2 * PI * (day - 80.6) / 365.24), st = hour - (summer(day) ? 2 : 1) + 8.31 / 15 + eq / 60, w = (st - 12) * 15 * r, e = Math.asin(Math.sin(la) * Math.sin(de) + Math.cos(la) * Math.cos(de) * Math.cos(w)), a = Math.atan2(-Math.sin(w) * Math.cos(de), Math.cos(la) * Math.sin(de) - Math.sin(la) * Math.cos(de) * Math.cos(w)); return { e: e / r, a: a / r, v: [Math.cos(e) * Math.sin(a), Math.cos(e) * Math.cos(a), Math.sin(e)] } }
+export function sunset(day) { let a = 12, b = 23; for (let i = 0; i < 24; i++) { const m = (a + b) / 2; sun(day, m).e > -.83 ? a = m : b = m } return a }
